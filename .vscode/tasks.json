@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1. Run Terminal Weather App",
+            "type": "shell",
+            "command": "py weather.py",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "2. Run Streamlit Web App",
+            "type": "shell",
+            "command": "py -m streamlit run app.py",
+            "problemMatcher": []
+        },
+        {
+            "label": "3. Run Mobile PWA Web App",
+            "type": "shell",
+            "command": "py pwa_app.py",
+            "problemMatcher": []
+        },
+        {
+            "label": "4. Run Unit Tests",
+            "type": "shell",
+            "command": "py -m unittest test_weather.py -v",
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "🌤️ Weather CLI (Interactive 5 Modes)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/weather.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "🌐 Streamlit Web App (5 Glassmorphic Tabs)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": ["run", "${workspaceFolder}/app.py"],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "📱 Mobile PWA Backend (Starlette + Uvicorn)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/pwa_app.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "🧪 Run All Unit Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_weather.py",
+            "console": "integratedTerminal"
+        }
+    ]
+}

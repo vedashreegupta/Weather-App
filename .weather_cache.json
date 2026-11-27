@@ -2,261 +2,315 @@
   "s\u012bt\u0101marhi": {
     "name": "S\u012bt\u0101marhi",
     "country": "India",
-    "temp": 27.2,
-    "feels_like": 28.9,
-    "humidity": 54,
-    "wind": 5.2,
+    "temp": 25.0,
+    "feels_like": 25.7,
+    "humidity": 50,
+    "wind": 4.0,
     "condition": "Clear sky",
     "icon": "\u2600\ufe0f",
     "art_key": "sun",
-    "rain_prob": 57,
-    "aqi": 193,
-    "uv": 2.4,
-    "sunrise": "06:05 AM",
-    "sunset": "04:58 PM",
-    "hourly": [
-      {
-        "time": "1PM",
-        "temp": 27,
-        "rain": 53,
-        "icon": "\ud83c\udf26\ufe0f"
-      },
-      {
-        "time": "3PM",
-        "temp": 27,
-        "rain": 43,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "5PM",
-        "temp": 24,
-        "rain": 2,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "7PM",
-        "temp": 23,
-        "rain": 0,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "9PM",
-        "temp": 21,
-        "rain": 0,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "11PM",
-        "temp": 20,
-        "rain": 0,
-        "icon": "\u2601\ufe0f"
-      }
-    ],
-    "daily": [
-      {
-        "date": "13 Nov",
-        "day": "Today",
-        "condition": "Light drizzle",
-        "icon": "\ud83c\udf26\ufe0f",
-        "temp_max": 27.2,
-        "temp_min": 18.5,
-        "rain_prob": 57
-      },
-      {
-        "date": "14 Nov",
-        "day": "Sat",
-        "condition": "Light drizzle",
-        "icon": "\ud83c\udf26\ufe0f",
-        "temp_max": 27.5,
-        "temp_min": 18.0,
-        "rain_prob": 4
-      },
-      {
-        "date": "15 Nov",
-        "day": "Sun",
-        "condition": "Clear sky",
-        "icon": "\u2600\ufe0f",
-        "temp_max": 27.7,
-        "temp_min": 17.9,
-        "rain_prob": 0
-      },
-      {
-        "date": "16 Nov",
-        "day": "Mon",
-        "condition": "Clear sky",
-        "icon": "\u2600\ufe0f",
-        "temp_max": 28.6,
-        "temp_min": 17.0,
-        "rain_prob": 0
-      },
-      {
-        "date": "17 Nov",
-        "day": "Tue",
-        "condition": "Clear sky",
-        "icon": "\u2600\ufe0f",
-        "temp_max": 26.4,
-        "temp_min": 14.5,
-        "rain_prob": 0
-      }
-    ],
-    "cached_at": "13 Nov, 01:11 PM"
-  },
-  "pune": {
-    "name": "Pune",
-    "country": "India",
-    "temp": 29.5,
-    "feels_like": 30.0,
-    "humidity": 32,
-    "wind": 8.2,
-    "condition": "Overcast",
-    "icon": "\u2601\ufe0f",
-    "art_key": "cloud",
     "rain_prob": 0,
-    "aqi": null,
-    "uv": 6.8,
-    "sunrise": "06:39 AM",
-    "sunset": "05:57 PM",
+    "aqi": 199,
+    "uv": 3.5,
+    "sunrise": "06:15 AM",
+    "sunset": "04:54 PM",
     "hourly": [
       {
-        "time": "1PM",
-        "temp": 30,
-        "rain": 0,
-        "icon": "\u2601\ufe0f"
-      },
-      {
-        "time": "3PM",
-        "temp": 30,
-        "rain": 0,
-        "icon": "\u2601\ufe0f"
-      },
-      {
-        "time": "5PM",
-        "temp": 28,
-        "rain": 0,
-        "icon": "\u2601\ufe0f"
-      },
-      {
-        "time": "7PM",
+        "time": "12PM",
         "temp": 25,
         "rain": 0,
-        "icon": "\ud83c\udf24\ufe0f"
+        "icon": "\u2600\ufe0f"
       },
       {
-        "time": "9PM",
-        "temp": 24,
+        "time": "2PM",
+        "temp": 25,
         "rain": 0,
         "icon": "\u2600\ufe0f"
       },
       {
-        "time": "11PM",
+        "time": "4PM",
         "temp": 22,
         "rain": 0,
-        "icon": "\u26c5"
-      }
-    ],
-    "daily": [
-      {
-        "date": "13 Nov",
-        "day": "Today",
-        "condition": "Overcast",
-        "icon": "\u2601\ufe0f",
-        "temp_max": 30.0,
-        "temp_min": 18.1,
-        "rain_prob": 0
+        "icon": "\u2600\ufe0f"
       },
       {
-        "date": "14 Nov",
-        "day": "Sat",
-        "condition": "Overcast",
-        "icon": "\u2601\ufe0f",
-        "temp_max": 30.2,
-        "temp_min": 17.7,
-        "rain_prob": 0
+        "time": "6PM",
+        "temp": 19,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
       },
-      {
-        "date": "15 Nov",
-        "day": "Sun",
-        "condition": "Overcast",
-        "icon": "\u2601\ufe0f",
-        "temp_max": 30.5,
-        "temp_min": 17.1,
-        "rain_prob": 0
-      },
-      {
-        "date": "16 Nov",
-        "day": "Mon",
-        "condition": "Mainly clear",
-        "icon": "\ud83c\udf24\ufe0f",
-        "temp_max": 30.6,
-        "temp_min": 18.2,
-        "rain_prob": 0
-      },
-      {
-        "date": "17 Nov",
-        "day": "Tue",
-        "condition": "Clear sky",
-        "icon": "\u2600\ufe0f",
-        "temp_max": 30.6,
-        "temp_min": 18.2,
-        "rain_prob": 0
-      }
-    ],
-    "cached_at": "13 Nov, 01:10 PM"
-  },
-  "patna": {
-    "name": "Patna",
-    "country": "India",
-    "temp": 22.2,
-    "feels_like": 25.1,
-    "humidity": 83,
-    "wind": 3.8,
-    "condition": "Clear sky",
-    "icon": "\u2600\ufe0f",
-    "art_key": "sun",
-    "rain_prob": 0,
-    "aqi": 195,
-    "uv": 0.0,
-    "sunrise": "06:04 AM",
-    "sunset": "05:02 PM",
-    "hourly": [
       {
         "time": "8PM",
-        "temp": 22,
+        "temp": 17,
         "rain": 0,
         "icon": "\u2600\ufe0f"
       },
       {
         "time": "10PM",
+        "temp": 16,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 25.2,
+        "temp_min": 14.0,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 25.4,
+        "temp_min": 13.4,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 25.8,
+        "temp_min": 13.9,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 25.0,
+        "temp_min": 12.9,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 24.5,
+        "temp_min": 12.8,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 12:52 PM"
+  },
+  "pune": {
+    "name": "Pune",
+    "country": "India",
+    "lat": 18.51957,
+    "lon": 73.85535,
+    "temp": 25.8,
+    "feels_like": 24.8,
+    "humidity": 33,
+    "wind": 3.8,
+    "wind_dir": 287,
+    "wind_cardinal": "WNW",
+    "condition": "Clear sky",
+    "icon": "\ud83c\udf19",
+    "art_key": "moon",
+    "is_day": 0,
+    "rain_prob": 0,
+    "aqi": null,
+    "uv": 6.4,
+    "sunrise": "06:47 AM",
+    "sunset": "05:56 PM",
+    "hourly": [
+      {
+        "time": "8PM",
+        "temp": 26,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "10PM",
+        "temp": 24,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "12AM",
+        "temp": 23,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "2AM",
+        "temp": 22,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "4AM",
         "temp": 21,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "6AM",
+        "temp": 20,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 32.3,
+        "temp_min": 20.4,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Light drizzle",
+        "icon": "\ud83c\udf26\ufe0f",
+        "temp_max": 32.1,
+        "temp_min": 19.9,
+        "rain_prob": 2
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 31.9,
+        "temp_min": 21.5,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 31.2,
+        "temp_min": 20.8,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 30.2,
+        "temp_min": 19.3,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 08:27 PM"
+  },
+  "patna": {
+    "name": "Patna",
+    "country": "India",
+    "lat": 25.5941,
+    "lon": 85.1376,
+    "temp": 24.4,
+    "feels_like": 24.7,
+    "humidity": 47,
+    "wind": 3.0,
+    "condition": "Clear sky",
+    "icon": "\u2600\ufe0f",
+    "art_key": "sun",
+    "rain_prob": 0,
+    "aqi": 205,
+    "uv": 2.4,
+    "sunrise": "06:15 AM",
+    "sunset": "04:58 PM",
+    "hourly": [
+      {
+        "time": "2PM",
+        "temp": 24,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "4PM",
+        "temp": 22,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "6PM",
+        "temp": 19,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "8PM",
+        "temp": 18,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "10PM",
+        "temp": 16,
         "rain": 0,
         "icon": "\u2600\ufe0f"
       },
       {
         "time": "12AM",
-        "temp": 20,
-        "rain": 0,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "2AM",
-        "temp": 20,
-        "rain": 0,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "4AM",
-        "temp": 19,
-        "rain": 0,
-        "icon": "\u2600\ufe0f"
-      },
-      {
-        "time": "6AM",
-        "temp": 19,
+        "temp": 16,
         "rain": 0,
         "icon": "\u2600\ufe0f"
       }
     ],
-    "cached_at": "12 Nov, 08:02 PM"
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 24.5,
+        "temp_min": 14.6,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 24.4,
+        "temp_min": 14.0,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 24.5,
+        "temp_min": 14.4,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 24.2,
+        "temp_min": 13.8,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 23.6,
+        "temp_min": 13.5,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 02:24 PM"
   },
   "majorganj": {
     "name": "Majorganj",
@@ -461,5 +515,740 @@
       }
     ],
     "cached_at": "12 Nov, 10:20 PM"
+  },
+  "london": {
+    "name": "London",
+    "country": "United Kingdom",
+    "temp": 2.1,
+    "feels_like": -2.0,
+    "humidity": 80,
+    "wind": 13.0,
+    "condition": "Overcast",
+    "icon": "\u2601\ufe0f",
+    "art_key": "cloud",
+    "rain_prob": 33,
+    "aqi": 63,
+    "uv": 0.0,
+    "sunrise": "07:37 AM",
+    "sunset": "03:58 PM",
+    "hourly": [
+      {
+        "time": "5AM",
+        "temp": 2,
+        "rain": 0,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "7AM",
+        "temp": 2,
+        "rain": 0,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "9AM",
+        "temp": 3,
+        "rain": 2,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "11AM",
+        "temp": 3,
+        "rain": 3,
+        "icon": "\ud83c\udf26\ufe0f"
+      },
+      {
+        "time": "1PM",
+        "temp": 4,
+        "rain": 12,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "3PM",
+        "temp": 4,
+        "rain": 25,
+        "icon": "\u2601\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Light drizzle",
+        "icon": "\ud83c\udf26\ufe0f",
+        "temp_max": 4.5,
+        "temp_min": 2.0,
+        "rain_prob": 33
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Moderate rain",
+        "icon": "\ud83c\udf27\ufe0f",
+        "temp_max": 10.1,
+        "temp_min": 4.5,
+        "rain_prob": 94
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Light drizzle",
+        "icon": "\ud83c\udf26\ufe0f",
+        "temp_max": 9.8,
+        "temp_min": 5.7,
+        "rain_prob": 12
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 11.4,
+        "temp_min": 7.5,
+        "rain_prob": 25
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Light drizzle",
+        "icon": "\ud83c\udf26\ufe0f",
+        "temp_max": 10.2,
+        "temp_min": 8.0,
+        "rain_prob": 45
+      }
+    ],
+    "cached_at": "27 Nov, 11:16 AM"
+  },
+  "tokyo": {
+    "name": "Tokyo",
+    "country": "Japan",
+    "temp": 16.0,
+    "feels_like": 14.4,
+    "humidity": 54,
+    "wind": 4.7,
+    "condition": "Clear sky",
+    "icon": "\u2600\ufe0f",
+    "art_key": "sun",
+    "rain_prob": 24,
+    "aqi": 165,
+    "uv": 1.2,
+    "sunrise": "06:28 AM",
+    "sunset": "04:28 PM",
+    "hourly": [
+      {
+        "time": "2PM",
+        "temp": 16,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "4PM",
+        "temp": 15,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "6PM",
+        "temp": 14,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "8PM",
+        "temp": 13,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "10PM",
+        "temp": 12,
+        "rain": 11,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "12AM",
+        "temp": 11,
+        "rain": 39,
+        "icon": "\ud83c\udf26\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 16.1,
+        "temp_min": 6.3,
+        "rain_prob": 24
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Moderate rain",
+        "icon": "\ud83c\udf27\ufe0f",
+        "temp_max": 20.9,
+        "temp_min": 9.6,
+        "rain_prob": 99
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 12.6,
+        "temp_min": 6.6,
+        "rain_prob": 20
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 12.9,
+        "temp_min": 4.6,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 17.5,
+        "temp_min": 3.8,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 11:16 AM"
+  },
+  "coalescecity": {
+    "name": "CoalesceCity",
+    "temp": 28.0,
+    "condition": "Sunny",
+    "cached_at": "27 Nov, 08:44 PM"
+  },
+  "pa": {
+    "name": "Pa",
+    "country": "Burkina Faso",
+    "lat": 12.66667,
+    "lon": -3.95,
+    "temp": 29.5,
+    "feels_like": 29.5,
+    "humidity": 34,
+    "wind": 3.7,
+    "condition": "Mainly clear",
+    "icon": "\ud83c\udf24\ufe0f",
+    "art_key": "sun",
+    "rain_prob": 0,
+    "aqi": 90,
+    "uv": 1.2,
+    "sunrise": "06:19 AM",
+    "sunset": "05:47 PM",
+    "hourly": [
+      {
+        "time": "8AM",
+        "temp": 26,
+        "rain": 0,
+        "icon": "\u26c5"
+      },
+      {
+        "time": "10AM",
+        "temp": 34,
+        "rain": 0,
+        "icon": "\ud83c\udf24\ufe0f"
+      },
+      {
+        "time": "12PM",
+        "temp": 36,
+        "rain": 0,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "2PM",
+        "temp": 37,
+        "rain": 0,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "4PM",
+        "temp": 36,
+        "rain": 0,
+        "icon": "\u2601\ufe0f"
+      },
+      {
+        "time": "6PM",
+        "temp": 31,
+        "rain": 0,
+        "icon": "\u2601\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 37.0,
+        "temp_min": 21.6,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 37.5,
+        "temp_min": 23.4,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 36.2,
+        "temp_min": 21.4,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 36.6,
+        "temp_min": 22.1,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 36.3,
+        "temp_min": 20.8,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 02:16 PM"
+  },
+  "naogaon": {
+    "name": "Naogaon",
+    "country": "Bangladesh",
+    "lat": 24.7745,
+    "lon": 88.8155,
+    "temp": 26.5,
+    "feels_like": 27.6,
+    "humidity": 52,
+    "wind": 5.8,
+    "condition": "Clear sky",
+    "icon": "\u2600\ufe0f",
+    "art_key": "sun",
+    "rain_prob": 0,
+    "aqi": 175,
+    "uv": 2.8,
+    "sunrise": "06:29 AM",
+    "sunset": "05:15 PM",
+    "hourly": [
+      {
+        "time": "2PM",
+        "temp": 27,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "4PM",
+        "temp": 26,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "6PM",
+        "temp": 22,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "8PM",
+        "temp": 20,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "10PM",
+        "temp": 19,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "12AM",
+        "temp": 19,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 26.6,
+        "temp_min": 17.5,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 27.0,
+        "temp_min": 16.7,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Partly cloudy",
+        "icon": "\u26c5",
+        "temp_max": 27.7,
+        "temp_min": 16.6,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 26.9,
+        "temp_min": 16.5,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Partly cloudy",
+        "icon": "\u26c5",
+        "temp_max": 26.2,
+        "temp_min": 16.2,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 02:17 PM"
+  },
+  "dumra": {
+    "name": "Dumra",
+    "country": "India",
+    "lat": 26.5942,
+    "lon": 85.4893,
+    "temp": 17.7,
+    "feels_like": 18.3,
+    "humidity": 81,
+    "wind": 6.0,
+    "wind_dir": 265,
+    "wind_cardinal": "W",
+    "condition": "Clear sky",
+    "icon": "\u2600\ufe0f",
+    "art_key": "sun",
+    "rain_prob": 0,
+    "aqi": 206,
+    "uv": 0.0,
+    "sunrise": "06:15 AM",
+    "sunset": "04:54 PM",
+    "hourly": [
+      {
+        "time": "8PM",
+        "temp": 17,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "10PM",
+        "temp": 17,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "12AM",
+        "temp": 16,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "2AM",
+        "temp": 15,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "4AM",
+        "temp": 14,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "6AM",
+        "temp": 14,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 25.5,
+        "temp_min": 14.0,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 25.6,
+        "temp_min": 13.9,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 26.0,
+        "temp_min": 13.9,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 25.2,
+        "temp_min": 13.1,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 24.3,
+        "temp_min": 12.1,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 08:05 PM"
+  },
+  "lucknow": {
+    "name": "Lucknow",
+    "country": "India",
+    "lat": 26.83928,
+    "lon": 80.92313,
+    "temp": 24.2,
+    "feels_like": 24.0,
+    "humidity": 45,
+    "wind": 4.6,
+    "condition": "Clear sky",
+    "icon": "\u2600\ufe0f",
+    "art_key": "sun",
+    "rain_prob": 0,
+    "aqi": 219,
+    "uv": 2.4,
+    "sunrise": "06:34 AM",
+    "sunset": "05:12 PM",
+    "hourly": [
+      {
+        "time": "2PM",
+        "temp": 24,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "4PM",
+        "temp": 23,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "6PM",
+        "temp": 21,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "8PM",
+        "temp": 18,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "10PM",
+        "temp": 17,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      },
+      {
+        "time": "12AM",
+        "temp": 16,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 24.3,
+        "temp_min": 13.4,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 23.8,
+        "temp_min": 13.3,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 23.9,
+        "temp_min": 12.8,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 23.5,
+        "temp_min": 12.5,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 23.5,
+        "temp_min": 12.0,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 02:24 PM"
+  },
+  "madhubani": {
+    "name": "Madhubani",
+    "country": "India",
+    "lat": 26.3537,
+    "lon": 86.0717,
+    "temp": 17.7,
+    "feels_like": 18.5,
+    "humidity": 85,
+    "wind": 6.1,
+    "wind_dir": 282,
+    "wind_cardinal": "WNW",
+    "condition": "Clear sky",
+    "icon": "\ud83c\udf19",
+    "art_key": "moon",
+    "is_day": 0,
+    "rain_prob": 0,
+    "aqi": 203,
+    "uv": 0.0,
+    "sunrise": "06:13 AM",
+    "sunset": "04:53 PM",
+    "hourly": [
+      {
+        "time": "8PM",
+        "temp": 18,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "10PM",
+        "temp": 17,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "12AM",
+        "temp": 16,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "2AM",
+        "temp": 16,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "4AM",
+        "temp": 15,
+        "rain": 0,
+        "icon": "\ud83c\udf19"
+      },
+      {
+        "time": "6AM",
+        "temp": 14,
+        "rain": 0,
+        "icon": "\u2600\ufe0f"
+      }
+    ],
+    "daily": [
+      {
+        "date": "27 Nov",
+        "day": "Today",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 25.6,
+        "temp_min": 14.7,
+        "rain_prob": 0
+      },
+      {
+        "date": "28 Nov",
+        "day": "Sat",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 25.6,
+        "temp_min": 14.5,
+        "rain_prob": 0
+      },
+      {
+        "date": "29 Nov",
+        "day": "Sun",
+        "condition": "Overcast",
+        "icon": "\u2601\ufe0f",
+        "temp_max": 25.9,
+        "temp_min": 14.6,
+        "rain_prob": 0
+      },
+      {
+        "date": "30 Nov",
+        "day": "Mon",
+        "condition": "Clear sky",
+        "icon": "\u2600\ufe0f",
+        "temp_max": 25.1,
+        "temp_min": 13.9,
+        "rain_prob": 0
+      },
+      {
+        "date": "01 Dec",
+        "day": "Tue",
+        "condition": "Mainly clear",
+        "icon": "\ud83c\udf24\ufe0f",
+        "temp_max": 24.4,
+        "temp_min": 12.9,
+        "rain_prob": 0
+      }
+    ],
+    "cached_at": "27 Nov, 08:45 PM"
   }
 }
