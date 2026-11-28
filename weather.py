@@ -11,6 +11,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+try:
+    import radar_client
+except ImportError:
+    radar_client = None
+
+try:
+    import db
+except ImportError:
+    db = None
+
 CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".weather_cache.json")
 
 # ANSI Colors for a vibrant terminal UI
@@ -277,7 +287,14 @@ def load_cache(key):
 
 
 def detect_my_location():
-    """Auto-detect approximate GPS coordinates & city via IP geolocation (no key needed)."""
+    """Auto-detect approximate GPS coordinates & city via Radar IP Geocode with fallback."""
+    if radar_client and radar_client.is_radar_configured():
+        try:
+            loc = radar_client.radar_ip_geocode()
+            if loc:
+                return loc
+        except Exception:
+            pass
     for url in ("https://ipwho.is/", "https://ipapi.co/json/"):
         try:
             data = fetch_json(url, retries=1)
@@ -432,7 +449,14 @@ def build_daily_forecast(data):
 
 
 def reverse_geocode(lat, lon):
-    """Convert GPS coordinates into (city_name, country) using a free keyless endpoint."""
+    """Convert GPS coordinates into (city_name, country) using Radar API with fallback."""
+    if radar_client and radar_client.is_radar_configured():
+        try:
+            city, country = radar_client.radar_reverse_geocode(lat, lon)
+            if city and country != "GPS":
+                return city, country
+        except Exception:
+            pass
     try:
         url = (
             f"https://api.bigdatacloud.net/data/reverse-geocode-client"
@@ -545,6 +569,19 @@ def fetch_weather_by_coords(name, country, lat, lon):
     }
     result = adjust_weather_day_night(result)
     save_cache(name, result)
+    if db:
+        try:
+            db.record_search(
+                city_name=name,
+                country=country,
+                lat=lat,
+                lon=lon,
+                temp_c=result.get("temp"),
+                condition=result.get("condition"),
+                aqi=result.get("aqi")
+            )
+        except Exception:
+            pass
     return result
 
 
@@ -599,9 +636,16 @@ POPULAR_CITIES = [
 
 
 def search_city_suggestions(query, count=6):
-    """Search matching cities for auto-complete suggestions with fast local dictionary & geocoding."""
+    """Search matching cities for auto-complete suggestions with Radar API & fast local dictionary."""
     if not query or len(query.strip()) < 2:
         return []
+    if radar_client and radar_client.is_radar_configured():
+        try:
+            r_suggestions = radar_client.radar_autocomplete(query, count)
+            if r_suggestions:
+                return r_suggestions
+        except Exception:
+            pass
     q = query.strip().lower()
     with _GEO_SEARCH_LOCK:
         if q in _GEO_SEARCH_CACHE:

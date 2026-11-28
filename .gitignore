@@ -1,6 +1,11 @@
 __pycache__/
 *.pyc
 .weather_cache.json
+weather_local.db
+*.db
+.env
+.env.*
+!.env.example
 *.bat
 !run.bat
 !run_web.bat

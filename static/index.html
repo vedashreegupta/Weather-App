@@ -906,6 +906,31 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("topInstallBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("topInstallBtn");
+      if (btn) btn.style.display = "none";
+    });
+
+    function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        alert("To install SkyPulse as a native standalone app (like Instagram):\n\n1. In Chrome / Edge: Click the 'Install' icon (💻) in your address bar.\n2. On Phone: Tap the browser menu (⋮) -> 'Install App' or 'Add to Home screen'.\n\nOnce installed, all URLs, localhost, and port numbers will be completely hidden!");
+      }
+    }
+
     const THEMES = {
       sun: "radial-gradient(circle at 80% 10%, rgba(251, 191, 36, 0.22), transparent 45%), linear-gradient(160deg, #0b132b 0%, #1c2541 50%, #0f172a 100%)",
       partly: "radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.22), transparent 45%), linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0b1120 100%)",
@@ -1409,6 +1434,16 @@
         }
       }
       localStorage.setItem("sp_favs", JSON.stringify(favoriteCities));
+      fetch("/api/favorites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          city: name,
+          country: (lastSingle && lastSingle.country) || "",
+          lat: lastSingle && lastSingle.lat,
+          lon: lastSingle && lastSingle.lon
+        })
+      }).catch(() => {});
       renderChips();
       updatePinButton();
     }
@@ -1416,6 +1451,7 @@
     function unpinCity(name) {
       favoriteCities = favoriteCities.filter(c => c.toLowerCase() !== name.toLowerCase());
       localStorage.setItem("sp_favs", JSON.stringify(favoriteCities));
+      fetch("/api/favorites?city=" + encodeURIComponent(name), { method: "DELETE" }).catch(() => {});
       renderChips();
       updatePinButton();
     }
@@ -2611,6 +2647,30 @@
     renderChips();
     initPullToRefresh();
     loadCity(recentCities[0] || "Pune");
+
+    // Sync favorites and history with Neon PostgreSQL
+    fetch("/api/history")
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.history && d.history.length > 0) {
+          const names = d.history.map(h => h.city);
+          recentCities = Array.from(new Set([...recentCities, ...names])).slice(0, 5);
+          renderChips();
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/favorites")
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.favorites && d.favorites.length > 0) {
+          const favNames = d.favorites.map(f => f.city);
+          favoriteCities = Array.from(new Set([...favoriteCities, ...favNames]));
+          renderChips();
+          updatePinButton();
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>

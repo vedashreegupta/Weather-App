@@ -1,17 +1,20 @@
 """
-SkyPulse Weather - Zero-Flicker Mobile PWA Backend (Starlette + Uvicorn)
-Reuses core Open-Meteo logic from weather.py with 10-minute in-memory caching.
+SkyPulse Weather - Zero-Flicker Mobile PWA & Cloud Backend (Starlette + Uvicorn)
+Integrated with Neon PostgreSQL for persistent history/cache and Radar API for geocoding.
 """
 
 import os
 import threading
 import time
+import json
 import anyio
 from starlette.applications import Starlette
 from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Route
 import uvicorn
 
+import db
+import radar_client
 from weather import (
     NoInternetError,
     adjust_weather_day_night,
@@ -38,10 +41,20 @@ _CONCURRENCY_SEMAPHORE = anyio.Semaphore(40)
 
 
 def _cache_get(key):
+    # 1. In-memory hot cache
     with _MEM_LOCK:
         entry = _MEM_CACHE.get(key)
         if entry and (time.time() - entry["ts"]) < CACHE_TTL:
             return entry["data"]
+    # 2. Neon DB persistent cache
+    try:
+        db_cached = db.get_db_cache(key)
+        if db_cached:
+            with _MEM_LOCK:
+                _MEM_CACHE[key] = {"ts": time.time(), "data": db_cached}
+            return db_cached
+    except Exception:
+        pass
     return None
 
 
@@ -52,6 +65,12 @@ def _cache_set(key, data):
             for old_k, _ in oldest:
                 _MEM_CACHE.pop(old_k, None)
         _MEM_CACHE[key] = {"ts": time.time(), "data": data}
+    
+    # Persist to Neon DB asynchronously or safely
+    try:
+        db.set_db_cache(key, data, ttl_seconds=CACHE_TTL)
+    except Exception:
+        pass
 
 
 def _enrich_weather(w, lang="en"):
@@ -108,11 +127,27 @@ async def api_weather(request):
                 return JSONResponse(cached)
 
             async with _CONCURRENCY_SEMAPHORE:
-                name, country = await anyio.to_thread.run_sync(reverse_geocode, lat, lon)
+                # Use Radar reverse geocoding
+                name, country = await anyio.to_thread.run_sync(radar_client.radar_reverse_geocode, lat, lon)
                 w = await anyio.to_thread.run_sync(fetch_weather_by_coords, name, country, lat, lon)
 
             payload = _enrich_weather(w, lang=lang)
             _cache_set(key, payload)
+            
+            # Record in Neon DB
+            try:
+                db.record_search(
+                    city_name=payload.get("name", name),
+                    country=payload.get("country", country),
+                    lat=payload.get("lat", lat),
+                    lon=payload.get("lon", lon),
+                    temp_c=payload.get("temp"),
+                    condition=payload.get("condition"),
+                    aqi=payload.get("aqi")
+                )
+            except Exception:
+                pass
+
             return JSONResponse(payload)
 
         if not city:
@@ -124,13 +159,39 @@ async def api_weather(request):
             return JSONResponse(cached)
 
         async with _CONCURRENCY_SEMAPHORE:
-            w = await anyio.to_thread.run_sync(fetch_city_weather, city)
+            # Check Radar forward geocoding first if available
+            radar_loc = await anyio.to_thread.run_sync(radar_client.radar_forward_geocode, city)
+            if radar_loc and "lat" in radar_loc and "lon" in radar_loc:
+                w = await anyio.to_thread.run_sync(
+                    fetch_weather_by_coords,
+                    radar_loc.get("name", city),
+                    radar_loc.get("country", ""),
+                    radar_loc["lat"],
+                    radar_loc["lon"]
+                )
+            else:
+                w = await anyio.to_thread.run_sync(fetch_city_weather, city)
 
         if not w:
             return JSONResponse({"error": f"City '{city}' not found."}, status_code=404)
 
         payload = _enrich_weather(w, lang=lang)
         _cache_set(key, payload)
+
+        # Record in Neon DB
+        try:
+            db.record_search(
+                city_name=payload.get("name", city),
+                country=payload.get("country", ""),
+                lat=payload.get("lat"),
+                lon=payload.get("lon"),
+                temp_c=payload.get("temp"),
+                condition=payload.get("condition"),
+                aqi=payload.get("aqi")
+            )
+        except Exception:
+            pass
+
         return JSONResponse(payload)
 
     except ValueError:
@@ -145,7 +206,10 @@ async def api_auto_location(request):
     lang = request.query_params.get("lang", "en").strip().lower()
     try:
         async with _CONCURRENCY_SEMAPHORE:
-            loc = await anyio.to_thread.run_sync(detect_my_location)
+            # Use Radar IP Geocode first with fallback
+            loc = await anyio.to_thread.run_sync(radar_client.radar_ip_geocode)
+            if not loc:
+                loc = await anyio.to_thread.run_sync(detect_my_location)
             if not loc:
                 return JSONResponse({"error": "Could not auto-detect location."}, status_code=404)
             w = await anyio.to_thread.run_sync(fetch_weather_by_coords, loc["name"], loc["country"], loc["lat"], loc["lon"])
@@ -188,10 +252,64 @@ async def api_city_search(request):
     if not q or len(q) < 2:
         return JSONResponse({"results": []})
     try:
-        suggestions = await anyio.to_thread.run_sync(search_city_suggestions, q)
+        # Use Radar autocomplete first
+        suggestions = await anyio.to_thread.run_sync(radar_client.radar_autocomplete, q, 6)
+        if not suggestions:
+            suggestions = await anyio.to_thread.run_sync(search_city_suggestions, q)
         return JSONResponse({"results": suggestions})
     except Exception as e:
         return JSONResponse({"results": [], "error": str(e)})
+
+
+async def api_status(request):
+    """Healthcheck endpoint reporting Neon DB, Radar API, and server metrics."""
+    db_stat = db.get_db_status()
+    radar_stat = radar_client.get_radar_status()
+    return JSONResponse({
+        "status": "healthy",
+        "service": "SkyPulse Weather API",
+        "timestamp": time.time(),
+        "database": db_stat,
+        "radar_api": radar_stat,
+        "memory_cache_entries": len(_MEM_CACHE)
+    })
+
+
+async def api_history(request):
+    """Return recent search history stored in Neon DB."""
+    limit = int(request.query_params.get("limit", 8))
+    history = db.get_recent_searches(limit=limit)
+    return JSONResponse({"history": history})
+
+
+async def api_favorites(request):
+    """Get, add, or delete favorite cities in Neon DB."""
+    if request.method == "GET":
+        favorites = db.get_favorites()
+        return JSONResponse({"favorites": favorites})
+    
+    if request.method == "POST":
+        try:
+            body = await request.json()
+            city = body.get("city", "").strip()
+            country = body.get("country", "")
+            lat = body.get("lat")
+            lon = body.get("lon")
+            if not city:
+                return JSONResponse({"error": "City name required"}, status_code=400)
+            success = db.add_favorite(city, country, lat, lon)
+            return JSONResponse({"success": success})
+        except Exception as e:
+            return JSONResponse({"error": str(e)}, status_code=400)
+
+    if request.method == "DELETE":
+        city = request.query_params.get("city", "").strip()
+        if not city:
+            return JSONResponse({"error": "City name required"}, status_code=400)
+        success = db.remove_favorite(city)
+        return JSONResponse({"success": success})
+
+    return JSONResponse({"error": "Method not allowed"}, status_code=405)
 
 
 app = Starlette(
@@ -204,14 +322,13 @@ app = Starlette(
         Route("/api/auto-location", api_auto_location),
         Route("/api/compare", api_compare),
         Route("/api/city-search", api_city_search),
+        Route("/api/status", api_status),
+        Route("/api/history", api_history),
+        Route("/api/favorites", api_favorites, methods=["GET", "POST", "DELETE"]),
     ]
 )
 
 if __name__ == "__main__":
-    import sys
     port = int(os.environ.get("PORT", 8000))
-    for idx, arg in enumerate(sys.argv):
-        if arg == "--port" and idx + 1 < len(sys.argv):
-            port = int(sys.argv[idx + 1])
-    print(f"🚀 Starting SkyPulse Mobile PWA at http://localhost:{port}")
+    print(f"🚀 SkyPulse Cloud Server listening on port {port}")
     uvicorn.run(app, host="0.0.0.0", port=port)
