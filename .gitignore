@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.weather_cache.json
+*.bat
+!run.bat
+!run_web.bat
+!RUN_MY_WEATHER_APP.bat
