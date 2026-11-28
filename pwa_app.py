@@ -30,7 +30,23 @@ from weather import (
     search_city_suggestions,
 )
 
-STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_STATIC_CANDIDATES = [
+    os.path.join(_BASE_DIR, "public"),
+    os.path.join(_BASE_DIR, "static"),
+    _BASE_DIR,
+]
+
+
+def _get_static_path(filename):
+    for candidate in _STATIC_CANDIDATES:
+        p = os.path.join(candidate, filename)
+        if os.path.isfile(p):
+            return p
+    return os.path.join(_BASE_DIR, "static", filename)
+
+
+STATIC_DIR = os.path.join(_BASE_DIR, "static")
 _MEM_CACHE = {}
 _MEM_LOCK = threading.Lock()
 CACHE_TTL = 600  # 10 minutes
@@ -96,19 +112,19 @@ def _enrich_weather(w, lang="en"):
 
 
 async def serve_index(request):
-    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
+    return FileResponse(_get_static_path("index.html"))
 
 
 async def serve_manifest(request):
-    return FileResponse(os.path.join(STATIC_DIR, "manifest.json"), media_type="application/manifest+json")
+    return FileResponse(_get_static_path("manifest.json"), media_type="application/manifest+json")
 
 
 async def serve_sw(request):
-    return FileResponse(os.path.join(STATIC_DIR, "sw.js"), media_type="application/javascript")
+    return FileResponse(_get_static_path("sw.js"), media_type="application/javascript")
 
 
 async def serve_icon(request):
-    return FileResponse(os.path.join(STATIC_DIR, "icon.svg"), media_type="image/svg+xml")
+    return FileResponse(_get_static_path("icon.svg"), media_type="image/svg+xml")
 
 
 async def api_weather(request):
