@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import unicodedata
@@ -194,14 +195,21 @@ def save_cache(key, weather_obj):
     """Save last successful weather report locally for offline fallback."""
     try:
         with CACHE_LOCK:
+            target = CACHE_FILE
+            parent = os.path.dirname(os.path.abspath(target)) or "."
+            if os.environ.get("VERCEL") or not os.access(parent, os.W_OK):
+                target = os.path.join(tempfile.gettempdir(), ".weather_cache.json")
             cache = {}
-            if os.path.exists(CACHE_FILE):
+            if os.path.exists(target):
+                with open(target, "r", encoding="utf-8") as f:
+                    cache = json.load(f)
+            elif target != CACHE_FILE and os.path.exists(CACHE_FILE):
                 with open(CACHE_FILE, "r", encoding="utf-8") as f:
                     cache = json.load(f)
             weather_copy = dict(weather_obj)
             weather_copy["cached_at"] = datetime.now().strftime("%d %b, %I:%M %p")
             cache[key.lower()] = weather_copy
-            with open(CACHE_FILE, "w", encoding="utf-8") as f:
+            with open(target, "w", encoding="utf-8") as f:
                 json.dump(cache, f, indent=2)
     except Exception:
         pass
@@ -274,13 +282,15 @@ def load_cache(key):
     """Load cached weather if offline."""
     try:
         with CACHE_LOCK:
-            if os.path.exists(CACHE_FILE):
-                with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                    cache = json.load(f)
-                val = cache.get(key.lower())
-                if val:
-                    return adjust_weather_day_night(val)
-                return None
+            tmp_cache = os.path.join(tempfile.gettempdir(), ".weather_cache.json")
+            for candidate in (tmp_cache, CACHE_FILE):
+                if os.path.exists(candidate):
+                    with open(candidate, "r", encoding="utf-8") as f:
+                        cache = json.load(f)
+                    val = cache.get(key.lower())
+                    if val:
+                        return adjust_weather_day_night(val)
+            return None
     except Exception:
         pass
     return None
@@ -420,8 +430,8 @@ def c_to_f(temp_c):
     return round((temp_c * 9 / 5) + 32, 1)
 
 
-def build_daily_forecast(data):
-    """Extract 5-day daily forecast cards from Open-Meteo daily payload."""
+def build_daily_forecast(data, max_days=7):
+    """Extract up to 7-day daily forecast cards from Open-Meteo daily payload."""
     daily = data.get("daily", {})
     dates = daily.get("time", [])
     codes = daily.get("weather_code", [])
@@ -430,7 +440,7 @@ def build_daily_forecast(data):
     probs = daily.get("precipitation_probability_max", [])
 
     cards = []
-    for idx in range(min(5, len(dates))):
+    for idx in range(min(max_days, len(dates))):
         dt = datetime.fromisoformat(dates[idx])
         day_label = "Today" if idx == 0 else dt.strftime("%a")
         code = codes[idx] if idx < len(codes) else 0
@@ -489,7 +499,7 @@ def fetch_weather_by_coords(name, country, lat, lon):
         f"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m"
         f"&hourly=temperature_2m,precipitation_probability,weather_code,is_day"
         f"&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max"
-        f"&timezone=auto&forecast_days=5"
+        f"&timezone=auto&forecast_days=7"
     )
     aq_url = (
         f"https://air-quality-api.open-meteo.com/v1/air-quality"

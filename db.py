@@ -8,6 +8,7 @@ Falls back gracefully to SQLite if DATABASE_URL is not yet configured.
 import os
 import json
 import time
+import tempfile
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
@@ -31,7 +32,11 @@ except ImportError:
 import sqlite3
 
 _PG_POOL = None
-_LOCAL_SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "weather_local.db")
+_DB_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if os.environ.get("VERCEL") or not os.access(_DB_BASE_DIR, os.W_OK):
+    _LOCAL_SQLITE_PATH = os.path.join(tempfile.gettempdir(), "weather_local.db")
+else:
+    _LOCAL_SQLITE_PATH = os.path.join(_DB_BASE_DIR, "weather_local.db")
 
 
 def is_neon_configured():

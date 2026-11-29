@@ -178,10 +178,11 @@ def radar_reverse_geocode(lat, lon):
     return f"{lat:.2f}, {lon:.2f}", "GPS"
 
 
-def radar_ip_geocode():
-    """Detect current user's location via Radar IP Geocode API."""
+def radar_ip_geocode(client_ip=None):
+    """Detect current user's location via Radar IP Geocode API or free IP geolocation."""
     if is_radar_configured():
-        data = _radar_request("geocode/ip")
+        params = {"ip": client_ip} if client_ip else None
+        data = _radar_request("geocode/ip", params)
         if data and "address" in data:
             addr = data["address"]
             city = addr.get("city") or addr.get("locality")
@@ -197,8 +198,13 @@ def radar_ip_geocode():
                     "source": "Radar API (IP)"
                 }
 
-    # Fallback to ipwho.is / ipapi.co
-    for url in ("https://ipwho.is/", "https://ipapi.co/json/"):
+    # Fallback to free ipwho.is / ipapi.co
+    ip_seg = f"{urllib.parse.quote(client_ip)}" if client_ip else ""
+    urls = (
+        f"https://ipwho.is/{ip_seg}",
+        f"https://ipapi.co/{ip_seg}/json/" if ip_seg else "https://ipapi.co/json/",
+    )
+    for url in urls:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "SkyPulse/2.0"})
             with urllib.request.urlopen(req, timeout=4) as resp:

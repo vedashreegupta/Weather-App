@@ -83,15 +83,15 @@ class TestWeatherCore(unittest.TestCase):
     def test_build_daily_forecast(self):
         payload = {
             "daily": {
-                "time": ["2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17"],
-                "weather_code": [0, 2, 61, 3, 95, 0],
-                "temperature_2m_max": [30.1, 29.5, 26.0, 28.0, 27.4, 31.0],
-                "temperature_2m_min": [18.2, 17.9, 16.5, 17.0, 18.0, 19.0],
-                "precipitation_probability_max": [0, None, 75, 20, 85, 5],
+                "time": ["2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18"],
+                "weather_code": [0, 2, 61, 3, 95, 0, 1],
+                "temperature_2m_max": [30.1, 29.5, 26.0, 28.0, 27.4, 31.0, 30.5],
+                "temperature_2m_min": [18.2, 17.9, 16.5, 17.0, 18.0, 19.0, 18.4],
+                "precipitation_probability_max": [0, None, 75, 20, 85, 5, 10],
             }
         }
         cards = weather.build_daily_forecast(payload)
-        self.assertEqual(len(cards), 5)
+        self.assertEqual(len(cards), 7)
         self.assertEqual(cards[0]["day"], "Today")
         self.assertEqual(cards[1]["rain_prob"], 0)
         self.assertEqual(cards[2]["condition"], "Light rain")

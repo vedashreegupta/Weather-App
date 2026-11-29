@@ -116,8 +116,9 @@ class TestRadarIntegration(unittest.TestCase):
 
 class TestCloudApiRoutes(unittest.TestCase):
     def test_api_status_endpoint(self):
-        status, _, raw = run_async(asgi_request(app, "GET", "/api/status"))
+        status, headers, raw = run_async(asgi_request(app, "GET", "/api/status"))
         self.assertEqual(status, 200)
+        self.assertEqual(headers.get("cache-control"), "no-store, max-age=0")
         data = json.loads(raw.decode("utf-8"))
         self.assertEqual(data.get("status"), "healthy")
         self.assertIn("database", data)
@@ -163,9 +164,11 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertIn('id="citySearchForm"', html)
         self.assertIn('id="clearSearchBtn"', html)
         self.assertIn('enterkeyhint="search"', html)
-        self.assertIn('id="topInstallBtn"', html)
         self.assertIn('id="topNotifBtn"', html)
         self.assertIn('chooseSuggestion(', html)
+        self.assertIn('fetchOpenMeteoDirectWeather', html)
+        self.assertNotIn('id="topInstallBtn"', html)
+        self.assertNotIn('triggerPwaInstall', html)
 
 
 if __name__ == "__main__":

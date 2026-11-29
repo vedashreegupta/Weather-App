@@ -9,9 +9,11 @@ import time
 import json
 import anyio
 from starlette.applications import Starlette
+from starlette.middleware import Middleware
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Route
-import uvicorn
 
 import db
 import radar_client
@@ -223,10 +225,14 @@ async def api_weather(request):
 
 async def api_auto_location(request):
     lang = request.query_params.get("lang", "en").strip().lower()
+    fwd = request.headers.get("x-forwarded-for", "")
+    client_ip = (fwd.split(",")[0].strip() if fwd else "") or request.headers.get("x-real-ip", "").strip()
+    if client_ip in ("127.0.0.1", "::1", "localhost"):
+        client_ip = ""
     try:
         async with _CONCURRENCY_SEMAPHORE:
             # Use Radar IP Geocode first with fallback
-            loc = await anyio.to_thread.run_sync(radar_client.radar_ip_geocode)
+            loc = await anyio.to_thread.run_sync(radar_client.radar_ip_geocode, client_ip or None)
             if not loc:
                 loc = await anyio.to_thread.run_sync(detect_my_location)
             if not loc:
@@ -331,7 +337,24 @@ async def api_favorites(request):
     return JSONResponse({"error": "Method not allowed"}, status_code=405)
 
 
+class _ApiNoStoreMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store, max-age=0")
+        return response
+
+
 app = Starlette(
+    middleware=[
+        Middleware(
+            CORSMiddleware,
+            allow_origins=["*"],
+            allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+            allow_headers=["*"],
+        ),
+        Middleware(_ApiNoStoreMiddleware),
+    ],
     routes=[
         Route("/", serve_index),
         Route("/manifest.json", serve_manifest),
@@ -344,10 +367,13 @@ app = Starlette(
         Route("/api/status", api_status),
         Route("/api/history", api_history),
         Route("/api/favorites", api_favorites, methods=["GET", "POST", "DELETE"]),
-    ]
+    ],
 )
 
+
 if __name__ == "__main__":
+    import uvicorn
+
     port = int(os.environ.get("PORT", 8000))
     print(f"🚀 SkyPulse Cloud Server listening on port {port}")
     uvicorn.run(app, host="0.0.0.0", port=port)

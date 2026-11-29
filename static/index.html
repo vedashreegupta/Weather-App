@@ -932,7 +932,7 @@
         max-width: 96px;
       }
       .btn-label-hide-xs {
-        display: none; /* Keeps topbar compact while preserving Alerts & Install buttons */
+        display: none; /* Keeps topbar compact while preserving Alerts button */
       }
       .top-actions .btn {
         padding: 6px 8px;
@@ -1132,7 +1132,6 @@
           <div id="activeModeTitle" class="active-mode-badge">📍 Single Place</div>
         </div>
         <div class="top-actions">
-          <button id="topInstallBtn" class="btn" onclick="triggerPwaInstall()" style="display:none;" title="Install App">📲 <span class="btn-label-hide-xs">Install</span></button>
           <button id="topNotifBtn" class="btn" onclick="togglePushNotifications()" title="Push Weather Alerts">🔔 <span class="btn-label-hide-xs">Alerts</span></button>
           <button id="topUnitBtn" class="btn" onclick="toggleUnit()" title="Toggle °C / °F">°C ⇄ °F</button>
           <button id="topLangBtn" class="btn" onclick="cycleLanguage()" title="Cycle Language">🌐 EN</button>
@@ -1219,30 +1218,10 @@
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    let deferredInstallPrompt = null;
+    // Suppress automatic browser PWA install prompts/banners
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
-      deferredInstallPrompt = e;
-      const btn = document.getElementById("topInstallBtn");
-      if (btn) btn.style.display = "inline-flex";
     });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      const btn = document.getElementById("topInstallBtn");
-      if (btn) btn.style.display = "none";
-    });
-
-    function triggerPwaInstall() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.then(() => {
-          deferredInstallPrompt = null;
-        });
-      } else {
-        alert("To install SkyPulse as a native standalone app (like Instagram):\n\n1. In Chrome / Edge: Click the 'Install' icon (💻) in your address bar.\n2. On Phone: Tap the browser menu (⋮) -> 'Install App' or 'Add to Home screen'.\n\nOnce installed, all URLs, localhost, and port numbers will be completely hidden!");
-      }
-    }
 
     const THEMES = {
       sun: "radial-gradient(circle at 80% 10%, rgba(251, 191, 36, 0.22), transparent 45%), linear-gradient(160deg, #0b132b 0%, #1c2541 50%, #0f172a 100%)",
@@ -1277,7 +1256,7 @@
         powered: "⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 6 Languages",
         feelsLike: "Feels like",
         upcomingHours: "🕒 Upcoming Hours",
-        forecast5Day: "📅 5-Day Forecast",
+        forecast5Day: "📅 7-Day Forecast",
         humidity: "💧 Humidity",
         rainChance: "🌧️ Rain Chance",
         wind: "💨 Wind",
@@ -1339,7 +1318,7 @@
         powered: "⚡ उच्च-समवर्ती रॉक-सॉलिड बैकएंड<br/>आवाज • रडार • व्हाट्सएप • 6 भाषाएं",
         feelsLike: "महसूस",
         upcomingHours: "🕒 आगामी 6 घंटे का पूर्वानुमान",
-        forecast5Day: "📅 5-दिवसीय मौसम पूर्वानुमान",
+        forecast5Day: "📅 7-दिवसीय मौसम पूर्वानुमान",
         humidity: "💧 नमी (Humidity)",
         rainChance: "🌧️ बारिश की संभावना",
         wind: "💨 हवा की गति",
@@ -1401,7 +1380,7 @@
         powered: "⚡ हाय-कॉन्करन्सी सुरक्षित सिस्टीम<br/>आवाज • रडार • व्हॉट्सअ‍ॅप • ६ भाषा",
         feelsLike: "जाणवणारे तापमान",
         upcomingHours: "🕒 पुढील ६ तासांचा अंदाज",
-        forecast5Day: "📅 ५-दिवसीय हवामान अंदाज",
+        forecast5Day: "📅 ७-दिवसीय हवामान अंदाज",
         humidity: "💧 हवेतील आर्द्रता",
         rainChance: "🌧️ पावसाची शक्यता",
         wind: "💨 वाऱ्याचा वेग",
@@ -1463,7 +1442,7 @@
         powered: "⚡ Backend Resiliente de Alta Concurrencia<br/>Voz • Radar • WhatsApp • 6 Idiomas",
         feelsLike: "Sensación",
         upcomingHours: "🕒 Próximas Horas",
-        forecast5Day: "📅 Pronóstico a 5 Días",
+        forecast5Day: "📅 Pronóstico a 7 Días",
         humidity: "💧 Humedad",
         rainChance: "🌧️ Prob. de Lluvia",
         wind: "💨 Viento",
@@ -1525,7 +1504,7 @@
         powered: "⚡ হাই-কনকারেন্সি ব্যাকএন্ড<br/>ভয়েস • রাডার • হোয়াটসঅ্যাপ • ৬টি ভাষা",
         feelsLike: "অনুভূত তাপমাত্রা",
         upcomingHours: "🕒 আগামী ৬ ঘণ্টার পূর্বাভাস",
-        forecast5Day: "📅 ৫ দিনের আবহাওয়া পূর্বাভাস",
+        forecast5Day: "📅 ৭ দিনের আবহাওয়া পূর্বাভাস",
         humidity: "💧 বাতাসের আর্দ্রতা",
         rainChance: "🌧️ বৃষ্টির সম্ভাবনা",
         wind: "💨 বাতাসের গতি",
@@ -1587,7 +1566,7 @@
         powered: "⚡ ઉચ્ચ કાર્યક્ષમ સિસ્ટમ<br/>અવાજ • રડાર • વોટ્સએપ • 6 ભાષાઓ",
         feelsLike: "અનુભવાતું તાપમાન",
         upcomingHours: "🕒 આગામી 6 કલાકનું પૂર્વાનુમાન",
-        forecast5Day: "📅 5-દિવસીય હવામાન આગાહી",
+        forecast5Day: "📅 7-દિવસીય હવામાન આગાહી",
         humidity: "💧 હવામાં ભેજનું પ્રમાણ",
         rainChance: "🌧️ વરસાદની શક્યતા",
         wind: "💨 પવનની ઝડપ",
@@ -1706,34 +1685,297 @@
       });
     }
 
+    /* -------------------------------------------------------------
+       Resilient API Client + Free Open-Meteo Direct Fallback
+    ------------------------------------------------------------- */
+    const WMO_CODES = {
+      0: ["Clear sky", "☀️", "sun"], 1: ["Mainly clear", "🌤️", "sun"],
+      2: ["Partly cloudy", "⛅", "partly"], 3: ["Overcast", "☁️", "cloud"],
+      45: ["Fog", "🌫️", "fog"], 48: ["Haze", "🌫️", "fog"],
+      51: ["Light drizzle", "🌦️", "rain"], 53: ["Drizzle", "🌦️", "rain"],
+      55: ["Dense drizzle", "🌧️", "rain"], 61: ["Light rain", "🌦️", "rain"],
+      63: ["Moderate rain", "🌧️", "rain"], 65: ["Heavy rain", "⛈️", "rain"],
+      71: ["Light snow", "🌨️", "snow"], 73: ["Snow", "❄️", "snow"],
+      75: ["Heavy snow", "❄️", "snow"], 80: ["Rain showers", "🌦️", "rain"],
+      81: ["Heavy showers", "🌧️", "rain"], 95: ["Thunderstorm", "⛈️", "storm"],
+      96: ["Storm with hail", "⛈️", "storm"], 99: ["Severe thunderstorm", "⛈️", "storm"]
+    };
+
+    const POPULAR_FALLBACK_CITIES = [
+      { name: "Pune", country: "India", admin1: "Maharashtra", country_code: "IN", lat: 18.5204, lon: 73.8567 },
+      { name: "Mumbai", country: "India", admin1: "Maharashtra", country_code: "IN", lat: 19.0760, lon: 72.8777 },
+      { name: "Delhi", country: "India", admin1: "Delhi", country_code: "IN", lat: 28.6139, lon: 77.2090 },
+      { name: "Bengaluru", country: "India", admin1: "Karnataka", country_code: "IN", lat: 12.9716, lon: 77.5946 },
+      { name: "Hyderabad", country: "India", admin1: "Telangana", country_code: "IN", lat: 17.3850, lon: 78.4867 },
+      { name: "Chennai", country: "India", admin1: "Tamil Nadu", country_code: "IN", lat: 13.0827, lon: 80.2707 },
+      { name: "Kolkata", country: "India", admin1: "West Bengal", country_code: "IN", lat: 22.5726, lon: 88.3639 },
+      { name: "Patna", country: "India", admin1: "Bihar", country_code: "IN", lat: 25.5941, lon: 85.1376 },
+      { name: "Jaipur", country: "India", admin1: "Rajasthan", country_code: "IN", lat: 26.9124, lon: 75.7873 },
+      { name: "Ahmedabad", country: "India", admin1: "Gujarat", country_code: "IN", lat: 23.0225, lon: 72.5714 },
+      { name: "London", country: "United Kingdom", admin1: "England", country_code: "GB", lat: 51.5074, lon: -0.1278 },
+      { name: "Tokyo", country: "Japan", admin1: "Tokyo", country_code: "JP", lat: 35.6762, lon: 139.6503 },
+      { name: "New York", country: "United States", admin1: "New York", country_code: "US", lat: 40.7128, lon: -74.0060 },
+      { name: "Dubai", country: "United Arab Emirates", admin1: "Dubai", country_code: "AE", lat: 25.2048, lon: 55.2708 },
+      { name: "Paris", country: "France", admin1: "Île-de-France", country_code: "FR", lat: 48.8566, lon: 2.3522 },
+      { name: "Singapore", country: "Singapore", admin1: "Central", country_code: "SG", lat: 1.3521, lon: 103.8198 }
+    ];
+
+    async function apiFetchJson(url, options = {}) {
+      const ctrl = new AbortController();
+      const timeoutMs = options.timeoutMs || 10000;
+      const extSig = options.signal;
+      let timedOut = false;
+      const onExtAbort = () => ctrl.abort();
+      if (extSig) {
+        if (extSig.aborted) ctrl.abort();
+        else extSig.addEventListener("abort", onExtAbort, { once: true });
+      }
+      const timer = setTimeout(() => { timedOut = true; ctrl.abort(); }, timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" }, signal: ctrl.signal });
+        const ct = (res.headers.get("content-type") || "").toLowerCase();
+        if (!ct.includes("application/json")) {
+          const err = new Error(`Unexpected response (${res.status})`);
+          err.status = res.status;
+          err.isNonJson = true;
+          throw err;
+        }
+        const data = await res.json();
+        return { ok: res.ok, status: res.status, data };
+      } catch (err) {
+        if (timedOut) {
+          const te = new Error("Request timed out");
+          te.isTimeout = true;
+          throw te;
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+        if (extSig) extSig.removeEventListener("abort", onExtAbort);
+      }
+    }
+
+    function fmtIsoTime12(isoStr) {
+      if (!isoStr || !isoStr.includes("T")) return "N/A";
+      const [hrS, mnS] = isoStr.split("T")[1].split(":");
+      let hr = parseInt(hrS, 10);
+      const ap = hr >= 12 ? "PM" : "AM";
+      hr = hr % 12 || 12;
+      return `${hr}:${mnS} ${ap}`;
+    }
+
+    function degToCard(deg) {
+      if (deg == null) return "SW";
+      const dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+      return dirs[Math.round(Number(deg) / 22.5) % 16];
+    }
+
+    function buildClientEnrichment(w) {
+      const cond = (w.condition || "").toLowerCase();
+      const rainy = /rain|drizzle|shower|thunderstorm/.test(cond);
+      if (rainy || w.rain_prob >= 50) w.umbrella = `☔ Carry an umbrella today! (${w.condition}, ${w.rain_prob}% rain risk)`;
+      else if (w.rain_prob >= 25) w.umbrella = `🌂 Keep a small umbrella handy (${w.rain_prob}% rain chance)`;
+      else w.umbrella = "😎 No umbrella needed today!";
+
+      const alerts = [];
+      if (cond.includes("thunderstorm")) alerts.push("Severe Thunderstorm Alert — stay indoors.");
+      if (w.temp >= 36) alerts.push(`Heatwave Alert (${w.temp}°C) — hydrate frequently.`);
+      else if (w.temp <= 8) alerts.push(`Cold Wave Alert (${w.temp}°C) — wear warm layers.`);
+      if (w.wind >= 30) alerts.push(`High Wind Warning (${w.wind} km/h).`);
+      if (w.aqi != null && w.aqi > 150) alerts.push(`Hazardous Air Quality (AQI ${w.aqi}) — wear a mask.`);
+      if (w.uv != null && w.uv >= 8) alerts.push(`Extreme UV (${w.uv}) — use SPF 50+ sunscreen.`);
+      w.alerts = alerts;
+
+      const dList = w.daily || [];
+      const maxT = dList.length ? Math.max(...dList.map(d => d.temp_max)) : w.temp;
+      const minT = dList.length ? Math.min(...dList.map(d => d.temp_min)) : w.temp;
+      const maxR = dList.length ? Math.max(...dList.map(d => d.rain_prob)) : w.rain_prob;
+      const verdict = maxR >= 50 ? "☔ Rainy Outlook — pack waterproof gear" : (minT <= 10 ? "🧥 Chilly Weather — pack warm layers" : (maxT >= 32 ? "☀️ Warm & Sunny — pack light breathable wear" : "🌤️ Pleasant Weather — pack versatile layers"));
+      w.travel_packing = {
+        verdict, max_temp: maxT, min_temp: minT, max_rain: maxR,
+        categories: [
+          { title: "👕 Clothing & Layering", items: minT <= 14 ? ["Warm jacket or fleece", "Full-sleeve layers"] : ["Breathable cotton outfits", "Light evening layer"] },
+          { title: "☔ Weather & Rain Protection", items: maxR >= 30 ? ["Compact windproof umbrella", "Waterproof pouch / poncho"] : ["Light packable umbrella"] },
+          { title: "🕶️ Sun & Health Care", items: ["SPF 50+ sunscreen & sunglasses", "Reusable water bottle"] }
+        ]
+      };
+      w.farmer_advisory = {
+        temp_range: `${minT}°C – ${maxT}°C`,
+        max_rain: maxR,
+        irrig_status: maxR >= 50 ? "PAUSE" : (maxT >= 35 ? "IRRIGATE" : "NORMAL"),
+        irrigation: maxR >= 50 ? "PAUSE IRRIGATION — rain expected; avoid waterlogging." : (maxT >= 35 ? "INCREASE IRRIGATION — schedule early morning/evening watering." : "NORMAL SCHEDULE — standard soil moisture checks."),
+        spray_status: w.wind >= 18 ? "NO" : (maxR >= 45 ? "DELAY" : "IDEAL"),
+        spraying: w.wind >= 18 ? "DO NOT SPRAY — high wind drift risk." : (maxR >= 45 ? "DELAY SPRAYING — rain may wash off chemicals." : "IDEAL WINDOW — calm winds & low wash-off risk."),
+        harvesting: maxR >= 50 ? "POSTPONE HARVESTING — protect cut crops with tarpaulins." : "SAFE HARVESTING WINDOW — good conditions for drying.",
+        stress_alerts: minT <= 5 ? ["Frost Risk — light evening irrigation advised."] : (maxT >= 36 ? ["Heat Stress — mulch soil to retain moisture."] : ["No major crop weather stress detected."])
+      };
+      const hazards = [];
+      if (cond.includes("thunderstorm")) hazards.push({ icon: "⛈️", type: "Thunderstorm", severity: "CRITICAL", headline: "Active thunderstorm risk", action: "Avoid open fields and tall trees." });
+      if (w.temp >= 40) hazards.push({ icon: "🔥", type: "Heatwave", severity: "HIGH", headline: `High temperature (${w.temp}°C)`, action: "Stay hydrated and avoid midday sun." });
+      if (w.wind >= 35) hazards.push({ icon: "💨", type: "Gale Wind", severity: "HIGH", headline: `Strong winds (${w.wind} km/h)`, action: "Secure loose outdoor items." });
+      if (w.aqi != null && w.aqi > 150) hazards.push({ icon: "😷", type: "Air Quality", severity: w.aqi > 200 ? "CRITICAL" : "HIGH", headline: `Unhealthy AQI (${w.aqi})`, action: "Limit outdoor exertion and wear an N95 mask." });
+      w.severe_alerts = { status: hazards.length ? "HAZARD_ACTIVE" : "ALL_CLEAR", count: hazards.length, hazards };
+      return w;
+    }
+
+    async function fetchOpenMeteoDirectSearch(q, signal) {
+      const ql = q.toLowerCase();
+      const local = POPULAR_FALLBACK_CITIES.filter(c => c.name.toLowerCase().includes(ql) || c.country.toLowerCase().includes(ql));
+      try {
+        const { ok, data } = await apiFetchJson(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`, { signal, timeoutMs: 5000 });
+        if (ok && data && Array.isArray(data.results)) {
+          const seen = new Set(local.map(x => x.name.toLowerCase()));
+          const online = data.results.filter(r => !seen.has((r.name || "").toLowerCase())).map(r => ({
+            name: r.name, country: r.country || "", admin1: r.admin1 || "",
+            country_code: (r.country_code || "").toUpperCase(),
+            lat: r.latitude, lon: r.longitude
+          }));
+          return [...local, ...online].slice(0, 6);
+        }
+      } catch {}
+      return local.slice(0, 6);
+    }
+
+    async function fetchOpenMeteoDirectWeather({ city, lat, lon, name, country, signal }) {
+      let placeName = name || city || "Location";
+      let placeCountry = country || "";
+      let pLat = lat, pLon = lon;
+      if (pLat == null || pLon == null) {
+        const cleanCity = String(city || "").split(",")[0].trim();
+        const geo = await apiFetchJson(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cleanCity)}&count=1&language=en&format=json`, { signal, timeoutMs: 7000 });
+        if (!geo.ok || !geo.data.results || !geo.data.results.length) {
+          const nf = new Error(`City '${city}' not found.`);
+          nf.isNotFound = true;
+          throw nf;
+        }
+        const top = geo.data.results[0];
+        placeName = top.name;
+        placeCountry = top.country || "";
+        pLat = top.latitude;
+        pLon = top.longitude;
+      } else if (!name) {
+        try {
+          const rev = await apiFetchJson(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pLat}&longitude=${pLon}&localityLanguage=en`, { signal, timeoutMs: 4000 });
+          if (rev.ok && rev.data) {
+            placeName = rev.data.city || rev.data.locality || rev.data.principalSubdivision || placeName;
+            placeCountry = rev.data.countryName || placeCountry;
+          }
+        } catch {}
+      }
+
+      const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${pLat}&longitude=${pLon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max&timezone=auto&forecast_days=7`;
+      const aqUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${pLat}&longitude=${pLon}&current=us_aqi,uv_index`;
+      const [wRes, aqRes] = await Promise.all([
+        apiFetchJson(wUrl, { signal, timeoutMs: 9000 }),
+        apiFetchJson(aqUrl, { signal, timeoutMs: 5000 }).catch(() => ({ ok: false, data: null }))
+      ]);
+      if (!wRes.ok || !wRes.data || !wRes.data.current) throw new Error("Weather service unavailable");
+      const cur = wRes.data.current;
+      const daily = wRes.data.daily || {};
+      const hourly = wRes.data.hourly || {};
+      const [cond, icon, artKey] = WMO_CODES[cur.weather_code] || ["Unknown", "❓", "cloud"];
+
+      const curHourIso = (cur.time || "").slice(0, 13);
+      const hTimes = hourly.time || [];
+      let startIdx = hTimes.findIndex(t => t.slice(0, 13) >= curHourIso);
+      if (startIdx < 0) startIdx = 0;
+      const hourlyStrip = [];
+      for (let i = startIdx; i < Math.min(startIdx + 6, hTimes.length); i++) {
+        const hr24 = parseInt(hTimes[i].slice(11, 13), 10);
+        const h12 = `${hr24 % 12 || 12}${hr24 >= 12 ? "PM" : "AM"}`;
+        const [, hIcon] = WMO_CODES[(hourly.weather_code || [])[i]] || ["", "🌤️"];
+        hourlyStrip.push({
+          time: h12,
+          temp: Math.round((hourly.temperature_2m || [])[i] ?? cur.temperature_2m),
+          rain: (hourly.precipitation_probability || [])[i] ?? 0,
+          icon: hIcon
+        });
+      }
+
+      const dTimes = daily.time || [];
+      const dailyCards = [];
+      for (let i = 0; i < Math.min(7, dTimes.length); i++) {
+        const dt = new Date(dTimes[i] + "T00:00:00");
+        const [dCond, dIcon] = WMO_CODES[(daily.weather_code || [])[i]] || ["Unknown", "❓"];
+        dailyCards.push({
+          date: dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }),
+          day: i === 0 ? "Today" : dt.toLocaleDateString("en-US", { weekday: "short" }),
+          condition: dCond, icon: dIcon,
+          temp_max: Math.round(((daily.temperature_2m_max || [])[i] ?? cur.temperature_2m) * 10) / 10,
+          temp_min: Math.round(((daily.temperature_2m_min || [])[i] ?? cur.temperature_2m) * 10) / 10,
+          rain_prob: (daily.precipitation_probability_max || [])[i] ?? 0
+        });
+      }
+
+      const aqiVal = aqRes.ok && aqRes.data && aqRes.data.current ? aqRes.data.current.us_aqi : null;
+      const uvVal = (aqRes.ok && aqRes.data && aqRes.data.current && aqRes.data.current.uv_index != null)
+        ? aqRes.data.current.uv_index : ((daily.uv_index_max || [])[0] ?? null);
+
+      return buildClientEnrichment({
+        name: placeName, country: placeCountry, lat: pLat, lon: pLon,
+        temp: cur.temperature_2m,
+        feels_like: cur.apparent_temperature ?? cur.temperature_2m,
+        humidity: cur.relative_humidity_2m,
+        wind: cur.wind_speed_10m,
+        wind_dir: cur.wind_direction_10m ?? 240,
+        wind_cardinal: degToCard(cur.wind_direction_10m),
+        condition: cond, icon, art_key: artKey, is_day: cur.is_day ?? 1,
+        rain_prob: (daily.precipitation_probability_max || [])[0] ?? 0,
+        aqi: aqiVal,
+        uv: uvVal != null ? Math.round(uvVal * 10) / 10 : null,
+        sunrise: fmtIsoTime12((daily.sunrise || [])[0]),
+        sunset: fmtIsoTime12((daily.sunset || [])[0]),
+        hourly: hourlyStrip,
+        daily: dailyCards,
+        source: "🌐 Open-Meteo Direct (Free Fallback)"
+      });
+    }
+
+    async function fetchOpenMeteoDirectIP(signal) {
+      const ipRes = await apiFetchJson("https://ipwho.is/", { signal, timeoutMs: 5000 });
+      if (!ipRes.ok || !ipRes.data || ipRes.data.latitude == null) throw new Error("Location lookup unavailable");
+      const d = await fetchOpenMeteoDirectWeather({
+        lat: ipRes.data.latitude, lon: ipRes.data.longitude,
+        name: ipRes.data.city || "Current Location", country: ipRes.data.country || "", signal
+      });
+      d.source = "🌐 Auto-Detected (IP)";
+      return d;
+    }
+
     async function fetchAndRenderSuggestions(q) {
       if (searchSuggestAbortCtrl) searchSuggestAbortCtrl.abort();
       searchSuggestAbortCtrl = new AbortController();
+      let items = [];
       try {
-        const res = await fetch(`/api/city-search?q=${encodeURIComponent(q)}`, { signal: searchSuggestAbortCtrl.signal });
-        const data = await res.json();
-        const items = data.results || [];
-        if (!items.length || cityInputEl.value.trim().length < 2) {
-          suggBoxEl.classList.add("hidden");
-          return;
-        }
-        suggBoxEl.innerHTML = items.map(it => {
-          const region = it.admin1 || it.state || "";
-          return `
-            <button type="button" class="suggestion-item" role="option" data-city="${esc(it.name)}">
-              <div>
-                <span class="sugg-city">📍 ${esc(it.name)}</span>
-                <span class="sugg-region">${region ? esc(region) + ", " : ""}${esc(it.country || "")}</span>
-              </div>
-              <span style="font-size:0.75rem; color:#60a5fa; font-weight:700;">${esc(it.country_code || "")}</span>
-            </button>
-          `;
-        }).join("");
-        suggBoxEl.classList.remove("hidden");
+        const { ok, data } = await apiFetchJson(`/api/city-search?q=${encodeURIComponent(q)}`, { signal: searchSuggestAbortCtrl.signal, timeoutMs: 4500 });
+        if (ok && data && Array.isArray(data.results)) items = data.results;
       } catch (err) {
         if (err && err.name === "AbortError") return;
-        suggBoxEl.classList.add("hidden");
       }
+      if (!items.length) {
+        try {
+          items = await fetchOpenMeteoDirectSearch(q, searchSuggestAbortCtrl.signal);
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (!items.length || cityInputEl.value.trim().length < 2) {
+        suggBoxEl.classList.add("hidden");
+        return;
+      }
+      suggBoxEl.innerHTML = items.map(it => {
+        const region = it.admin1 || it.state || "";
+        return `
+          <button type="button" class="suggestion-item" role="option" data-city="${esc(it.name)}">
+            <div>
+              <span class="sugg-city">📍 ${esc(it.name)}</span>
+              <span class="sugg-region">${region ? esc(region) + ", " : ""}${esc(it.country || "")}</span>
+            </div>
+            <span style="font-size:0.75rem; color:#60a5fa; font-weight:700;">${esc(it.country_code || "")}</span>
+          </button>
+        `;
+      }).join("");
+      suggBoxEl.classList.remove("hidden");
     }
 
     cityInputEl.addEventListener("input", (e) => {
@@ -2548,7 +2790,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function setLanguage(newLang) {
+    function setLanguage(newLang, opts) {
       if (!I18N[newLang]) newLang = "en";
       lang = newLang;
       localStorage.setItem("sp_lang", lang);
@@ -2580,9 +2822,11 @@
 
       renderChips();
       selectMode(currentTab);
-      const curCity = cityInputEl.value.trim() || recentCities[0] || "Pune";
-      loadCity(curCity);
-      if (currentTab === "compare") loadCompare();
+      if (!(opts && opts.skipFetch)) {
+        const curCity = cityInputEl.value.trim() || recentCities[0] || "Pune";
+        loadCity(curCity);
+        if (currentTab === "compare") loadCompare();
+      }
     }
 
     function cycleLanguage() {
@@ -2924,6 +3168,13 @@
       }
     }
 
+    function showFriendlyWeatherError(targetId, err, fallbackMsg) {
+      const msg = (typeof navigator !== "undefined" && navigator.onLine === false)
+        ? "📶 You appear to be offline. Please check your mobile data or Wi-Fi connection and try again."
+        : (err && err.isNotFound ? `❌ ${err.message}` : fallbackMsg);
+      document.getElementById(targetId).innerHTML = `<div class="banner b-alert">${esc(msg)}</div>`;
+    }
+
     async function loadCity(city) {
       const t = I18N[lang] || I18N.en;
       clearTimeout(searchDebounceTimer);
@@ -2941,12 +3192,24 @@
       document.getElementById("alertOutput").innerHTML = `<div class="loader">${t.loading} ${esc(city)}...</div>`;
 
       try {
-        const res = await fetch(`/api/weather?city=${encodeURIComponent(city)}&lang=${lang}`, { signal: currentAbortCtrl.signal });
-        const data = await res.json();
-        if (!res.ok) {
-          document.getElementById("singleOutput").innerHTML = `<div class="banner b-alert">❌ ${esc(data.error || "Error")}</div>`;
-          return;
+        let data = null;
+        try {
+          const resp = await apiFetchJson(`/api/weather?city=${encodeURIComponent(city)}&lang=${lang}`, { signal: currentAbortCtrl.signal, timeoutMs: 8000 });
+          if (resp.ok) {
+            data = resp.data;
+          } else if (resp.status === 404 && resp.data && resp.data.error) {
+            const nf = new Error(resp.data.error);
+            nf.isNotFound = true;
+            throw nf;
+          }
+        } catch (apiErr) {
+          if (apiErr.name === "AbortError" || apiErr.isNotFound) throw apiErr;
         }
+
+        if (!data) {
+          data = await fetchOpenMeteoDirectWeather({ city, signal: currentAbortCtrl.signal });
+        }
+
         saveRecent(data.name);
         renderSingle(data);
         if (radarMapInstance && data.lat) {
@@ -2954,7 +3217,7 @@
         }
       } catch (err) {
         if (err.name === "AbortError") return;
-        document.getElementById("singleOutput").innerHTML = `<div class="banner b-alert">${t.networkError}</div>`;
+        showFriendlyWeatherError("singleOutput", err, t.networkError);
       }
     }
 
@@ -2970,9 +3233,14 @@
 
       const fallbackIP = async () => {
         try {
-          const r = await fetch(`/api/auto-location?lang=${lang}`, { signal: currentAbortCtrl.signal });
-          const d = await r.json();
-          if (!r.ok) { document.getElementById("singleOutput").innerHTML = `<div class="banner b-alert">❌ ${esc(d.error)}</div>`; return; }
+          let d = null;
+          try {
+            const r = await apiFetchJson(`/api/auto-location?lang=${lang}`, { signal: currentAbortCtrl.signal, timeoutMs: 7000 });
+            if (r.ok) d = r.data;
+          } catch (apiErr) {
+            if (apiErr.name === "AbortError") throw apiErr;
+          }
+          if (!d) d = await fetchOpenMeteoDirectIP(currentAbortCtrl.signal);
           d.source = "🌐 Auto-Detected (IP)";
           cityInputEl.value = d.name;
           syncClearBtn();
@@ -2980,23 +3248,33 @@
           renderSingle(d);
         } catch (err) {
           if (err.name === "AbortError") return;
-          document.getElementById("singleOutput").innerHTML = `<div class="banner b-alert">${t.networkError}</div>`;
+          showFriendlyWeatherError("singleOutput", err, t.networkError);
         }
       };
 
       if (!navigator.geolocation) return fallbackIP();
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
+          const lat = pos.coords.latitude.toFixed(4);
+          const lon = pos.coords.longitude.toFixed(4);
           try {
-            const r = await fetch(`/api/weather?lat=${pos.coords.latitude.toFixed(4)}&lon=${pos.coords.longitude.toFixed(4)}&lang=${lang}`, { signal: currentAbortCtrl.signal });
-            const d = await r.json();
-            if (!r.ok) return fallbackIP();
+            let d = null;
+            try {
+              const r = await apiFetchJson(`/api/weather?lat=${lat}&lon=${lon}&lang=${lang}`, { signal: currentAbortCtrl.signal, timeoutMs: 8000 });
+              if (r.ok) d = r.data;
+            } catch (apiErr) {
+              if (apiErr.name === "AbortError") throw apiErr;
+            }
+            if (!d) d = await fetchOpenMeteoDirectWeather({ lat: Number(lat), lon: Number(lon), signal: currentAbortCtrl.signal });
             d.source = "📡 Exact Browser GPS";
             cityInputEl.value = d.name;
             syncClearBtn();
             saveRecent(d.name);
             renderSingle(d);
-          } catch { fallbackIP(); }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+            fallbackIP();
+          }
         },
         fallbackIP,
         { enableHighAccuracy: false, timeout: 6000, maximumAge: 300000 }
@@ -3053,15 +3331,37 @@
       const t = I18N[lang] || I18N.en;
       document.getElementById("compareOutput").innerHTML = `<div class="loader">⚡ Parallel fetching...</div>`;
       try {
-        const res = await fetch(`/api/compare?cities=${encodeURIComponent(raw)}&lang=${lang}`);
-        const data = await res.json();
-        if (!res.ok) {
-          document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">❌ ${esc(data.error)}</div>`;
-          return;
+        let data = null;
+        try {
+          const resp = await apiFetchJson(`/api/compare?cities=${encodeURIComponent(raw)}&lang=${lang}`, { timeoutMs: 10000 });
+          if (resp.ok) {
+            data = resp.data;
+          } else if (resp.status === 400 && resp.data && resp.data.error) {
+            document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">❌ ${esc(resp.data.error)}</div>`;
+            return;
+          }
+        } catch {}
+
+        if (!data) {
+          const cities = raw.split(",").map(s => s.trim()).filter(Boolean).slice(0, 5);
+          if (!cities.length) {
+            document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">❌ Provide 1 to 5 cities separated by commas.</div>`;
+            return;
+          }
+          const settled = await Promise.all(cities.map(async (c) => {
+            try { return { ok: true, city: c, data: await fetchOpenMeteoDirectWeather({ city: c }) }; }
+            catch (e) { return { ok: false, city: c, err: e }; }
+          }));
+          const results = settled.filter(s => s.ok).map(s => s.data);
+          const missing = settled.filter(s => !s.ok && s.err && s.err.isNotFound).map(s => s.city);
+          if (!results.length && settled.some(s => !s.ok && (!s.err || !s.err.isNotFound))) {
+            throw new Error("Unable to fetch comparison data");
+          }
+          data = { results, missing };
         }
         renderCompare(data);
-      } catch {
-        document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">${t.networkError}</div>`;
+      } catch (err) {
+        showFriendlyWeatherError("compareOutput", err, t.networkError);
       }
     }
 
@@ -3089,7 +3389,7 @@
     document.getElementById("compareBtn").addEventListener("click", loadCompare);
 
     // Initial setup
-    setLanguage(lang);
+    setLanguage(lang, { skipFetch: true });
     renderChips();
     initPullToRefresh();
     loadCity(recentCities[0] || "Pune");
