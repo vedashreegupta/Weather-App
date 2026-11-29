@@ -1,5 +1,5 @@
 """
-Neon PostgreSQL & Database Persistence Layer for SkyPulse Weather
+Neon PostgreSQL & Database Persistence Layer for SkyPlus Weather
 Supports Neon PostgreSQL with automatic schema migration, connection pooling,
 search history, favorite locations, and distributed caching.
 Falls back gracefully to SQLite if DATABASE_URL is not yet configured.

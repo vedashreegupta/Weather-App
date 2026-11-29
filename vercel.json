@@ -16,12 +16,15 @@
       "dest": "/api/index.py"
     },
     {
-      "src": "/(manifest\\.json|sw\\.js|icon\\.svg)",
+      "src": "/(manifest\\.json|sw\\.js|icon\\.svg|og-image\\.png|icon-512\\.png)",
       "dest": "/public/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/public/index.html"
+      "dest": "/public/index.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
     }
   ]
 }

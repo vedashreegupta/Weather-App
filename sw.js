@@ -1,5 +1,5 @@
-const CACHE_NAME = "skyplus-shell-v5";
-const SHELL_FILES = ["/", "/manifest.json", "/icon.svg"];
+const CACHE_NAME = "skyplus-shell-v6";
+const SHELL_FILES = ["/", "/manifest.json", "/icon.svg", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

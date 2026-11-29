@@ -129,6 +129,14 @@ async def serve_icon(request):
     return FileResponse(_get_static_path("icon.svg"), media_type="image/svg+xml")
 
 
+async def serve_icon_png(request):
+    return FileResponse(_get_static_path("icon-512.png"), media_type="image/png")
+
+
+async def serve_og_image(request):
+    return FileResponse(_get_static_path("og-image.png"), media_type="image/png")
+
+
 async def api_weather(request):
     city = request.query_params.get("city", "").strip()
     lat_str = request.query_params.get("lat")
@@ -360,6 +368,8 @@ app = Starlette(
         Route("/manifest.json", serve_manifest),
         Route("/sw.js", serve_sw),
         Route("/icon.svg", serve_icon),
+        Route("/icon-512.png", serve_icon_png),
+        Route("/og-image.png", serve_og_image),
         Route("/api/weather", api_weather),
         Route("/api/auto-location", api_auto_location),
         Route("/api/compare", api_compare),

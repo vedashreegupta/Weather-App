@@ -176,6 +176,34 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertNotIn('id="topInstallBtn"', html)
         self.assertNotIn('triggerPwaInstall', html)
 
+    def test_social_and_pwa_metadata(self):
+        status, _, raw = run_async(asgi_request(app, "GET", "/"))
+        self.assertEqual(status, 200)
+        html = raw.decode("utf-8")
+        for needle in (
+            '<meta property="og:site_name" content="SkyPlus"',
+            '<meta property="og:title" content="SkyPlus',
+            '<meta property="og:description"',
+            '<meta property="og:image" content="https://skypulse-forecast.vercel.app/og-image.png"',
+            '<meta name="twitter:card" content="summary_large_image"',
+            '<meta name="twitter:title" content="SkyPlus',
+            '<meta name="application-name" content="SkyPlus"',
+        ):
+            self.assertIn(needle, html)
+        self.assertNotIn("SkyPulse", html)
+
+        status, _, mraw = run_async(asgi_request(app, "GET", "/manifest.json"))
+        self.assertEqual(status, 200)
+        mjson = json.loads(mraw.decode("utf-8"))
+        self.assertEqual(mjson.get("name"), "SkyPlus Weather")
+        self.assertEqual(mjson.get("short_name"), "SkyPlus")
+        self.assertNotIn("SkyPulse", mraw.decode("utf-8"))
+
+        for img_path in ("/og-image.png", "/icon-512.png"):
+            st, _, body = run_async(asgi_request(app, "GET", img_path))
+            self.assertEqual(st, 200, img_path)
+            self.assertTrue(body.startswith(b"\x89PNG\r\n\x1a\n"), img_path)
+
 
 if __name__ == "__main__":
     unittest.main()
