@@ -1,5 +1,5 @@
 """
-SkyPulse Weather - Zero-Flicker Mobile PWA & Cloud Backend (Starlette + Uvicorn)
+SkyPlus Weather - Zero-Flicker Mobile PWA & Cloud Backend (Starlette + Uvicorn)
 Integrated with Neon PostgreSQL for persistent history/cache and Radar API for geocoding.
 """
 
@@ -292,7 +292,7 @@ async def api_status(request):
     radar_stat = radar_client.get_radar_status()
     return JSONResponse({
         "status": "healthy",
-        "service": "SkyPulse Weather API",
+        "service": "SkyPlus Weather API",
         "timestamp": time.time(),
         "database": db_stat,
         "radar_api": radar_stat,
@@ -375,5 +375,5 @@ if __name__ == "__main__":
     import uvicorn
 
     port = int(os.environ.get("PORT", 8000))
-    print(f"🚀 SkyPulse Cloud Server listening on port {port}")
+    print(f"🚀 SkyPlus Cloud Server listening on port {port}")
     uvicorn.run(app, host="0.0.0.0", port=port)

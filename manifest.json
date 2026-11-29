@@ -1,6 +1,6 @@
 {
-  "name": "SkyPulse Weather",
-  "short_name": "SkyPulse",
+  "name": "SkyPlus Weather",
+  "short_name": "SkyPlus",
   "description": "Fast, free weather forecast, AQI, hourly rain & 5-city comparison",
   "start_url": "/",
   "display": "standalone",

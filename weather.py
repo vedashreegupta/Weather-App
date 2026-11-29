@@ -1803,7 +1803,7 @@ if __name__ == "__main__":
 
     # Parse CLI flags if passed
     import argparse
-    parser = argparse.ArgumentParser(description="SkyPulse Weather & Travel Advisor", add_help=False)
+    parser = argparse.ArgumentParser(description="SkyPlus Weather & Travel Advisor", add_help=False)
     parser.add_argument("cities", nargs="*", help="City names")
     parser.add_argument("--mode", "-m", choices=["1", "2", "3", "4", "5", "single", "pack", "farm", "alert", "compare"])
     parser.add_argument("--pack", "-p", action="store_true")

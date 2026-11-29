@@ -57,7 +57,7 @@ def cached_ip_location():
     return detect_my_location()
 
 st.set_page_config(
-    page_title="SkyPulse Weather",
+    page_title="SkyPlus Weather",
     page_icon="🌤️",
     layout="centered",
     initial_sidebar_state="expanded",
@@ -678,7 +678,7 @@ def render_browser_notification_button(w, lang="en"):
                 document.getElementById('alertPermText').textContent = '✅ Notifications Active';
                 document.getElementById('alertPermBtn').style.borderColor = '#22c55e';
                 document.getElementById('alertPermBtn').style.color = '#86efac';
-                new Notification('🌤️ SkyPulse Weather Alerts Enabled', {{
+                new Notification('🌤️ SkyPlus Weather Alerts Enabled', {{
                   body: 'You will receive desktop alerts for severe weather and storms in {city}.',
                   icon: '/icon.svg'
                 }});
@@ -1130,7 +1130,7 @@ def render_single_city(w, unit="C", lang="en"):
     speak_txt = f"{w['name']} mein vartamaan taapmaan {round(w['temp'])} degree hai. Mausam {w['condition']} hai. {umbrella}" if is_hi else f"Currently in {w['name']}, temperature is {round(w['temp'])} degrees with {w['condition']}. {umbrella}"
     render_voice_tts(speak_txt, lang=lang)
 
-    wa_text = f"🌤️ SkyPulse Weather Update: {w['name']}, {w['country']}\n🌡️ Temp: {fmt_temp(w['temp'], unit)} (Feels {fmt_temp(w['feels_like'], unit)})\n☁️ Sky: {w['condition']}\n💧 Rain: {w['rain_prob']}% • AQI: {w.get('aqi', 'N/A')}\n{umbrella}\n📲 Live radar & forecast: SkyPulse"
+    wa_text = f"🌤️ SkyPlus Weather Update: {w['name']}, {w['country']}\n🌡️ Temp: {fmt_temp(w['temp'], unit)} (Feels {fmt_temp(w['feels_like'], unit)})\n☁️ Sky: {w['condition']}\n💧 Rain: {w['rain_prob']}% • AQI: {w.get('aqi', 'N/A')}\n{umbrella}\n📲 Live radar & forecast: SkyPlus"
     render_whatsapp_share(wa_text, lang=lang)
     render_browser_notification_button(w, lang=lang)
 
@@ -1287,7 +1287,7 @@ def render_travel_packer(w, unit="C", lang="en"):
     # Voice & WhatsApp Share
     pack_voice = f"Trip to {w['name']}. {pack['verdict']}. Max temp {pack['max_temp']} degrees, peak rain risk {pack['max_rain']} percent."
     render_voice_tts(pack_voice, lang=lang)
-    wa_pack = f"🎒 SkyPulse Travel Packing List for {w['name']}:\n🌡️ Outlook: Max {pack['max_temp']}°C / Min {pack['min_temp']}°C, Rain {pack['max_rain']}%\n📋 Verdict: {pack['verdict']}\n📲 Live checklist on SkyPulse"
+    wa_pack = f"🎒 SkyPlus Travel Packing List for {w['name']}:\n🌡️ Outlook: Max {pack['max_temp']}°C / Min {pack['min_temp']}°C, Rain {pack['max_rain']}%\n📋 Verdict: {pack['verdict']}\n📲 Live checklist on SkyPlus"
     render_whatsapp_share(wa_pack, lang=lang)
 
 
@@ -1388,7 +1388,7 @@ def render_farmer_mode(w, unit="C", lang="en"):
     # Voice & WhatsApp Share for Farmers
     farm_voice = f"Kisan Salah for {w['name']}: Sinchai salah: {farm['irrigation']}. Keetnashak chhidkaav: {farm['spraying']}." if is_hi else f"Kisan Advisory for {w['name']}: Irrigation advice: {farm['irrigation']}. Spraying advice: {farm['spraying']}."
     render_voice_tts(farm_voice, lang=lang)
-    wa_farm = f"🌾 किसान मौसम व कृषि सलाह (Kisan Salah) - {w['name']}:\n💧 सिंचाई: {farm['irrig_status']} - {farm['irrigation'][:90]}\n🚜 छिड़काव: {farm['spray_status']} - {farm['spraying'][:90]}\n🌾 कटाई: {farm['harvesting'][:90]}\n📲 स्काईपल्स किसान केंद्र"
+    wa_farm = f"🌾 किसान मौसम व कृषि सलाह (Kisan Salah) - {w['name']}:\n💧 सिंचाई: {farm['irrig_status']} - {farm['irrigation'][:90]}\n🚜 छिड़काव: {farm['spray_status']} - {farm['spraying'][:90]}\n🌾 कटाई: {farm['harvesting'][:90]}\n📲 स्काईप्लस किसान केंद्र"
     render_whatsapp_share(wa_farm, lang=lang)
 
 
@@ -1460,7 +1460,7 @@ def render_alert_mode(w, unit="C", lang="en"):
     # Voice & WhatsApp Share for Alerts
     alert_voice = f"Emergency Alert for {w['name']}. {alerts_data['count']} active severe hazards detected." if alerts_data['status'] != 'ALL_CLEAR' else f"Weather is all clear in {w['name']}. No active hazards."
     render_voice_tts(alert_voice, lang=lang)
-    wa_alert = f"🚨 SkyPulse Severe Weather Alert - {w['name']}:\n⚠️ Active Hazards: {alerts_data['count']}\n📲 Live Emergency Radar: SkyPulse"
+    wa_alert = f"🚨 SkyPlus Severe Weather Alert - {w['name']}:\n⚠️ Active Hazards: {alerts_data['count']}\n📲 Live Emergency Radar: SkyPlus"
     render_whatsapp_share(wa_alert, lang=lang)
 
 
@@ -1492,7 +1492,7 @@ inject_css(get_theme_gradient(st.session_state.bg_art))
 with st.sidebar:
     st.markdown("""
 <div style="margin-bottom: 14px;">
-  <div style="font-size: 1.45rem; font-weight: 800; background: linear-gradient(90deg, #ffffff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🌤️ SkyPulse</div>
+  <div style="font-size: 1.45rem; font-weight: 800; background: linear-gradient(90deg, #ffffff 0%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🌤️ SkyPlus</div>
   <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">Smart Weather & Advisory</div>
 </div>
 """, unsafe_allow_html=True)

@@ -1,5 +1,5 @@
 """
-Radar API Client for SkyPulse Weather
+Radar API Client for SkyPlus Weather
 Provides location search, address autocomplete, forward/reverse geocoding,
 and IP geolocation powered by Radar.io.
 Includes graceful fallback to Open-Meteo & BigDataCloud if RADAR_API_KEY is not set.
@@ -37,7 +37,7 @@ def _radar_request(endpoint, params=None):
         url,
         headers={
             "Authorization": RADAR_API_KEY,
-            "User-Agent": "SkyPulse-Weather/2.0"
+            "User-Agent": "SkyPlus-Weather/2.0"
         }
     )
     try:
@@ -89,7 +89,7 @@ def radar_autocomplete(query, limit=6):
     # Fallback to Open-Meteo Geocoding
     try:
         url = f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(query.strip())}&count={limit}&language=en&format=json"
-        req = urllib.request.Request(url, headers={"User-Agent": "SkyPulse/2.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "SkyPlus/2.0"})
         with urllib.request.urlopen(req, timeout=2.0) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             results = []
@@ -133,7 +133,7 @@ def radar_forward_geocode(query):
     # Fallback to Open-Meteo
     try:
         url = f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(query.strip())}&count=1&language=en&format=json"
-        req = urllib.request.Request(url, headers={"User-Agent": "SkyPulse/2.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "SkyPlus/2.0"})
         with urllib.request.urlopen(req, timeout=2.0) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             res = data.get("results", [])
@@ -166,7 +166,7 @@ def radar_reverse_geocode(lat, lon):
     # Fallback to BigDataCloud
     try:
         url = f"https://api.bigdatacloud.net/data/reverse-geocode-client?latitude={lat}&longitude={lon}&localityLanguage=en"
-        req = urllib.request.Request(url, headers={"User-Agent": "SkyPulse/2.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "SkyPlus/2.0"})
         with urllib.request.urlopen(req, timeout=2.0) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             city = data.get("city") or data.get("locality") or data.get("principalSubdivision")
@@ -206,7 +206,7 @@ def radar_ip_geocode(client_ip=None):
     )
     for url in urls:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "SkyPulse/2.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "SkyPlus/2.0"})
             with urllib.request.urlopen(req, timeout=4) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 lat = data.get("latitude")

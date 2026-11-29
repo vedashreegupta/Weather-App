@@ -1,4 +1,4 @@
-# 🌤️ SkyPulse Weather (5 Modes • Mobile PWA • Streamlit • CLI)
+# 🌤️ SkyPlus Weather (5 Modes • Mobile PWA • Streamlit • CLI)
 
 A fast, free Python weather application powered by the **Open-Meteo API** — **zero API key required**!
 

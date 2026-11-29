@@ -1,4 +1,4 @@
-"""Unit tests for SkyPulse Weather core logic and PWA helpers."""
+"""Unit tests for SkyPlus Weather core logic and PWA helpers."""
 
 import os
 import tempfile

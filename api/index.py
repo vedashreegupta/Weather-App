@@ -1,5 +1,5 @@
 """
-Vercel Serverless Entrypoint for SkyPulse Weather
+Vercel Serverless Entrypoint for SkyPlus Weather
 Exposes Starlette ASGI application with Neon PostgreSQL & Radar API.
 """
 import sys

@@ -165,6 +165,8 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertIn('id="clearSearchBtn"', html)
         self.assertIn('enterkeyhint="search"', html)
         self.assertIn('id="topNotifBtn"', html)
+        self.assertIn('SkyPlus', html)
+        self.assertNotIn('SkyPulse', html)
         self.assertIn('chooseSuggestion(', html)
         self.assertIn('fetchOpenMeteoDirectWeather', html)
         self.assertNotIn('id="topInstallBtn"', html)

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>SkyPulse Weather • 6 Languages • Live Radar • Voice • Auto-Complete</title>
+  <title>SkyPlus Weather • 6 Languages • Live Radar • Voice • Auto-Complete</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon.svg" />
@@ -1102,7 +1102,7 @@
     <!-- Left Side Menu (Sidebar) -->
     <aside id="appSidebar" class="sidebar">
       <div class="sidebar-header">
-        <div class="brand">🌤️ <span id="brandTitle">SkyPulse</span></div>
+        <div class="brand">🌤️ <span id="brandTitle">SkyPlus</span></div>
         <button class="close-drawer-btn" onclick="toggleSidebar(false)" aria-label="Close menu">✕</button>
       </div>
 
@@ -1283,7 +1283,7 @@
     // Full 6-Language Localization Dictionary
     const I18N = {
       en: {
-        brand: "SkyPulse",
+        brand: "SkyPlus",
         langSection: "🌐 Language / भाषा निवडा",
         modesSection: "📋 Mode Navigation / मेनू",
         mSingle: "Single Place",
@@ -1345,7 +1345,7 @@
         radarFrame: "📡 Live Radar Frame"
       },
       hi: {
-        brand: "स्काईपल्स मौसम",
+        brand: "स्काईप्लस मौसम",
         langSection: "🌐 भाषा चुनें / Language",
         modesSection: "📋 मोड मेनू / Navigation",
         mSingle: "एकल स्थान",
@@ -1407,7 +1407,7 @@
         radarFrame: "📡 लाइव रडार फ्रेम"
       },
       mr: {
-        brand: "स्कायपल्स हवामान",
+        brand: "स्कायप्लस हवामान",
         langSection: "🌐 भाषा निवडा / Language",
         modesSection: "📋 मोड मेनू (Navigation)",
         mSingle: "एकल ठिकाण",
@@ -1469,7 +1469,7 @@
         radarFrame: "📡 थेट रडार वेळ"
       },
       es: {
-        brand: "SkyPulse Clima",
+        brand: "SkyPlus Clima",
         langSection: "🌐 Idioma / Language",
         modesSection: "📋 Menú de Navegación",
         mSingle: "Ciudad Única",
@@ -1531,7 +1531,7 @@
         radarFrame: "📡 Cuadro de Radar en Vivo"
       },
       bn: {
-        brand: "স্কাইপালস আবহাওয়া",
+        brand: "স্কাইপ্লাস আবহাওয়া",
         langSection: "🌐 ভাষা নির্বাচন / Language",
         modesSection: "📋 নেভিগেশন মেনু",
         mSingle: "একক স্থান",
@@ -1593,7 +1593,7 @@
         radarFrame: "📡 লাইভ রাডার ফ্রেম"
       },
       gu: {
-        brand: "સ્કાયપલ્સ હવામાન",
+        brand: "સ્કાયપ્લસ હવામાન",
         langSection: "🌐 ભાષા પસંદ કરો / Language",
         modesSection: "📋 મોડ મેનૂ (Navigation)",
         mSingle: "એકલ સ્થળ",
@@ -2234,22 +2234,22 @@
 
       if (type === "farmer" && w.farmer_advisory) {
         const f = w.farmer_advisory;
-        text = `🌾 *SkyPulse Kisan Weather Advisory (${w.name})*\n` +
+        text = `🌾 *SkyPlus Kisan Weather Advisory (${w.name})*\n` +
                `🌡️ Temp: ${w.temp}°C | Rain Risk: ${f.max_rain}%\n` +
                `💧 *Irrigation:* ${f.irrigation}\n` +
                `🚜 *Spraying:* ${f.spraying}\n` +
                `🌾 *Harvest:* ${f.harvesting}\n\n` +
-               `📲 Check live forecast on SkyPulse Weather!`;
+               `📲 Check live forecast on SkyPlus Weather!`;
       } else if (type === "packer" && w.travel_packing) {
         const p = w.travel_packing;
-        text = `🎒 *SkyPulse Travel Checklist for ${w.name}*\n` +
+        text = `🎒 *SkyPlus Travel Checklist for ${w.name}*\n` +
                `✈️ ${p.verdict}\n` +
                `🌡️ Temp Range: ${p.min_temp}°C to ${p.max_temp}°C\n` +
                `☔ Quick Tip: ${w.umbrella}\n\n` +
-               `📲 Shared from SkyPulse Weather App!`;
+               `📲 Shared from SkyPlus Weather App!`;
       } else if (type === "alert" && w.severe_alerts) {
         const a = w.severe_alerts;
-        text = `🚨 *SkyPulse Severe Weather Alert for ${w.name}*\n` +
+        text = `🚨 *SkyPlus Severe Weather Alert for ${w.name}*\n` +
                `⚠️ Hazards Active: ${a.count}\n` +
                (a.hazards || []).map(h => `• ${h.type}: ${h.headline} -> ${h.action}`).join("\n") +
                `\n\n🛡️ Stay safe!`;
@@ -2259,11 +2259,11 @@
                `☁️ Sky: ${w.condition} | 🌧️ Rain: ${w.rain_prob}%\n` +
                `💨 Wind: ${w.wind} km/h | 💧 Humidity: ${w.humidity}%\n` +
                `🎒 Tip: ${w.umbrella}\n\n` +
-               `📲 Shared via SkyPulse Weather App!`;
+               `📲 Shared via SkyPlus Weather App!`;
       }
 
       if (navigator.share && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
-        navigator.share({ title: "SkyPulse Weather", text: text }).catch(() => {});
+        navigator.share({ title: "SkyPlus Weather", text: text }).catch(() => {});
       } else {
         const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
         window.open(url, "_blank");
@@ -2587,7 +2587,7 @@
         return;
       }
       if (Notification.permission === "granted") {
-        new Notification("🔔 SkyPulse Weather Alerts Active", {
+        new Notification("🔔 SkyPlus Weather Alerts Active", {
           body: "You are receiving real-time emergency hazard & storm alerts.",
           icon: "/icon.svg"
         });
@@ -2601,7 +2601,7 @@
           btn.style.color = "#86efac";
           btn.textContent = "🔔 Active";
         }
-        new Notification("🌤️ SkyPulse Weather Alerts Enabled!", {
+        new Notification("🌤️ SkyPlus Weather Alerts Enabled!", {
           body: "You will receive background alerts for severe storms, rain, and heatwaves.",
           icon: "/icon.svg"
         });

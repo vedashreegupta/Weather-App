@@ -1,4 +1,4 @@
-const CACHE_NAME = "skypulse-shell-v4";
+const CACHE_NAME = "skyplus-shell-v5";
 const SHELL_FILES = ["/", "/manifest.json", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
 ------------------------------------------------------------- */
 self.addEventListener("push", (event) => {
   let data = {
-    title: "🌤️ SkyPulse Weather Alert",
+    title: "🌤️ SkyPlus Weather Alert",
     body: "Significant weather changes or emergency warnings detected.",
   };
   if (event.data) {
@@ -48,7 +48,7 @@ self.addEventListener("push", (event) => {
     icon: "/icon.svg",
     badge: "/icon.svg",
     vibrate: [250, 100, 250],
-    tag: "skypulse-weather-alert",
+    tag: "skyplus-weather-alert",
     renotify: true,
     data: { url: "/" },
     actions: [
@@ -80,7 +80,7 @@ self.addEventListener("message", (event) => {
       icon: "/icon.svg",
       badge: "/icon.svg",
       vibrate: [300, 150, 300],
-      tag: "skypulse-severe-hazard",
+      tag: "skyplus-severe-hazard",
       renotify: true,
       data: { url: "/" }
     });
