@@ -231,7 +231,7 @@
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
     }
     .nav-item.active .nav-icon { transform: scale(1.15); }
-    .nav-icon { font-size: 1.18rem; line-height: 1; transition: transform 0.2s; }
+    .nav-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; line-height: 1; transition: transform 0.2s; }
     .nav-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .sidebar-footer {
@@ -1102,48 +1102,54 @@
     <!-- Left Side Menu (Sidebar) -->
     <aside id="appSidebar" class="sidebar">
       <div class="sidebar-header">
-        <div class="brand">🌤️ <span id="brandTitle">SkyPlus</span></div>
+        <div class="brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="15" cy="9" r="4" fill="#fbbf24"/>
+            <path d="M7 18h9.5a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 7.2 12.1 3 3 0 0 0 7 18Z" fill="#e2e8f0"/>
+          </svg>
+          <span id="brandTitle">SkyPlus</span>
+        </div>
         <button class="close-drawer-btn" onclick="toggleSidebar(false)" aria-label="Close menu">✕</button>
       </div>
 
       <!-- Section: 5-Language Switcher -->
       <div class="sidebar-section">
-        <div class="sidebar-section-title" id="lblLang">🌐 Language / भाषा निवडा</div>
+        <div class="sidebar-section-title" id="lblLang">Language / भाषा निवडा</div>
         <div class="lang-grid">
-          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
-          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
-          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">🚩 मराठी</button>
-          <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">🌾 বাংলা</button>
-          <button class="lang-btn" data-lang="gu" onclick="setLanguage('gu')">🚜 ગુજરાતી</button>
+          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+          <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">मराठी</button>
+          <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">বাংলা</button>
+          <button class="lang-btn" data-lang="gu" onclick="setLanguage('gu')">ગુજરાતી</button>
         </div>
       </div>
 
       <!-- Section: 6 Modes Navigation Menu -->
       <div class="sidebar-section" style="flex:1;">
-        <div class="sidebar-section-title" id="lblModes">📋 Mode Navigation / मेनू</div>
+        <div class="sidebar-section-title" id="lblModes">Navigation</div>
         <nav class="side-nav">
           <button class="nav-item active" data-tab="single" onclick="selectMode('single')">
-            <span class="nav-icon">📍</span>
+            <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <span class="nav-text" id="mSingle">Single Place</span>
           </button>
           <button class="nav-item" data-tab="radar" onclick="selectMode('radar')">
-            <span class="nav-icon">🗺️</span>
+            <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span>
             <span class="nav-text" id="mRadar">Live Radar Map</span>
           </button>
           <button class="nav-item" data-tab="packer" onclick="selectMode('packer')">
-            <span class="nav-icon">🎒</span>
+            <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
             <span class="nav-text" id="mPacker">Travel Packer</span>
           </button>
           <button class="nav-item" data-tab="farmer" onclick="selectMode('farmer')">
-            <span class="nav-icon">🌾</span>
+            <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
             <span class="nav-text" id="mFarmer">Farmer Mode</span>
           </button>
           <button class="nav-item" data-tab="alert" onclick="selectMode('alert')">
-            <span class="nav-icon">🚨</span>
+            <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
             <span class="nav-text" id="mAlert">Alert Mode</span>
           </button>
           <button class="nav-item" data-tab="compare" onclick="selectMode('compare')">
-            <span class="nav-icon">🌍</span>
+            <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
             <span class="nav-text" id="mCompare">Compare Mode</span>
           </button>
         </nav>
@@ -1152,7 +1158,7 @@
       <!-- Sidebar Footer -->
       <div class="sidebar-footer">
         <button id="unitBtn" class="unit-btn" onclick="toggleUnit()">°C ⇄ °F</button>
-        <div class="sidebar-caption" id="lblPowered">⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 5 Languages</div>
+        <div class="sidebar-caption" id="lblPowered">Real-Time Weather Intelligence<br/>Voice • Radar • WhatsApp • 5 Languages</div>
       </div>
     </aside>
 
@@ -1173,12 +1179,12 @@
             </span>
             <span id="lblMenu">Menu</span>
           </button>
-          <div id="activeModeTitle" class="active-mode-badge">📍 Single Place</div>
+          <div id="activeModeTitle" class="active-mode-badge">Single Place</div>
         </div>
         <div class="top-actions">
-          <button id="topNotifBtn" class="btn" onclick="togglePushNotifications()" title="Push Weather Alerts">🔔 <span class="btn-label-hide-xs">Alerts</span></button>
+          <button id="topNotifBtn" class="btn" onclick="togglePushNotifications()" title="Push Weather Alerts"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> <span class="btn-label-hide-xs">Alerts</span></button>
           <button id="topUnitBtn" class="btn" onclick="toggleUnit()" title="Toggle °C / °F">°C ⇄ °F</button>
-          <button id="topLangBtn" class="btn" onclick="cycleLanguage()" title="Cycle Language">🌐 EN</button>
+          <button id="topLangBtn" class="btn" onclick="cycleLanguage()" title="Cycle Language"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>EN</span></button>
         </div>
       </div>
 
@@ -1190,8 +1196,8 @@
             <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">✕</button>
             <div id="searchSuggestions" class="suggestions-dropdown hidden" role="listbox" aria-label="City suggestions"></div>
           </div>
-          <button type="submit" id="searchBtn" class="btn" aria-label="Search city">🔎</button>
-          <button type="button" id="gpsBtn" class="btn" aria-label="Current location GPS">📍 <span class="gps-text">GPS</span></button>
+          <button type="submit" id="searchBtn" class="btn" aria-label="Search city"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <button type="button" id="gpsBtn" class="btn" aria-label="Current location GPS"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><circle cx="12" cy="12" r="7"/></svg> <span class="gps-text">GPS</span></button>
         </form>
 
         <!-- Chips Section: Favorites ⭐ & Recent -->
@@ -1209,27 +1215,27 @@
         <div class="radar-container">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
             <div>
-              <div style="font-size:1.25rem; font-weight:800; color:#fff;" id="radarTitle">🗺️ Live Radar & Wind Streamlines</div>
+              <div style="font-size:1.25rem; font-weight:800; color:#fff;" id="radarTitle">Live Radar & Wind Streamlines</div>
               <div style="font-size:0.85rem; color:#94a3b8;" id="radarSub">Animated Doppler Rain + Windy-style animated particle flow</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button id="btnLayerRain" class="btn btn-sm" onclick="setRadarMode('rain')">🌧️ Rain</button>
-              <button id="btnLayerWind" class="btn btn-sm" onclick="setRadarMode('wind')">💨 Wind</button>
-              <button id="btnLayerBoth" class="btn btn-sm active" onclick="setRadarMode('both')">🌀 Both</button>
-              <button id="radarPlayBtn" class="btn btn-sm" onclick="toggleRadarPlayback()">⏸️ Pause</button>
-              <button id="radarCenterBtn" class="btn btn-sm" onclick="centerRadarMap()">📍 Recenter</button>
+              <button id="btnLayerRain" class="btn btn-sm" onclick="setRadarMode('rain')">Rain</button>
+              <button id="btnLayerWind" class="btn btn-sm" onclick="setRadarMode('wind')">Wind</button>
+              <button id="btnLayerBoth" class="btn btn-sm active" onclick="setRadarMode('both')">Both</button>
+              <button id="radarPlayBtn" class="btn btn-sm" onclick="toggleRadarPlayback()">Pause</button>
+              <button id="radarCenterBtn" class="btn btn-sm" onclick="centerRadarMap()">Recenter</button>
             </div>
           </div>
           <div style="position:relative; border-radius:18px; overflow:hidden;">
             <div id="radarMap" class="radar-map"></div>
             <canvas id="windCanvas" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:450;"></canvas>
             <div id="windOverlayBadge" style="position:absolute; top:12px; right:12px; background:rgba(15,23,42,0.88); backdrop-filter:blur(10px); padding:6px 14px; border-radius:12px; border:1px solid rgba(56,189,248,0.4); font-size:0.82rem; color:#7dd3fc; z-index:500; font-weight:700;">
-              💨 Wind: <span id="windBadgeText">-- km/h (--)</span>
+              Wind: <span id="windBadgeText">-- km/h (--)</span>
             </div>
           </div>
           <div class="radar-controls">
-            <div id="radarTimeDisplay" class="radar-time">📡 Live Radar Frame</div>
-            <div style="font-size:0.8rem; color:#94a3b8;">⚡ RainViewer Doppler Radar + Open-Meteo Wind Vector Flow</div>
+            <div id="radarTimeDisplay" class="radar-time">Live Radar Frame</div>
+            <div style="font-size:0.8rem; color:#94a3b8;">RainViewer Doppler Radar + Open-Meteo Wind Vector Flow</div>
           </div>
         </div>
       </div>
@@ -1247,7 +1253,7 @@
       <div id="tab-compare" class="hidden">
         <div class="search-row">
           <input id="compareInput" class="input" type="text" value="Pune, Mumbai, Delhi, London, Tokyo" placeholder="Up to 5 cities separated by commas..." />
-          <button id="compareBtn" class="btn">✨ Compare</button>
+          <button id="compareBtn" class="btn">Compare</button>
         </div>
         <div id="compareOutput"></div>
       </div>
@@ -1283,8 +1289,8 @@
     const I18N = {
       en: {
         brand: "SkyPlus",
-        langSection: "🌐 Language / भाषा निवडा",
-        modesSection: "📋 Mode Navigation / मेनू",
+        langSection: "Language / भाषा निवडा",
+        modesSection: "Navigation / मेनू",
         mSingle: "Single Place",
         mRadar: "Live Radar Map",
         mPacker: "Travel Packer",
@@ -1293,60 +1299,60 @@
         mCompare: "Compare Mode",
         searchPlaceholder: "Search city with auto-complete (e.g. Pune, Tokyo)...",
         comparePlaceholder: "Up to 5 cities separated by commas...",
-        searchBtn: "🔎",
-        gpsBtn: "📍 GPS",
-        compareBtn: "✨ Compare",
+        searchBtn: "Search",
+        gpsBtn: "GPS",
+        compareBtn: "Compare",
         menuBtn: "Menu",
-        powered: "⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 5 Languages",
+        powered: "Real-Time Weather Intelligence<br/>Voice • Radar • WhatsApp • 5 Languages",
         feelsLike: "Feels like",
-        upcomingHours: "🕒 Upcoming Hours",
-        forecast5Day: "📅 7-Day Forecast",
-        humidity: "💧 Humidity",
-        rainChance: "🌧️ Rain Chance",
-        wind: "💨 Wind",
-        airQuality: "😷 Air Quality",
-        uvIndex: "☀️ UV Index",
-        sunCycle: "🌅 Sun Cycle",
-        tripMax: "🔥 Trip Max Temp",
-        tripMin: "❄️ Trip Min Temp",
-        peakRain: "🌧️ Peak Rain Risk",
-        quickTip: "💡 <b>Quick Travel Tip:</b>",
-        packingHeading: "🎒 Travel Packing Checklist",
+        upcomingHours: "Upcoming Hours",
+        forecast5Day: "7-Day Forecast",
+        humidity: "Humidity",
+        rainChance: "Rain Chance",
+        wind: "Wind",
+        airQuality: "Air Quality",
+        uvIndex: "UV Index",
+        sunCycle: "Sun Cycle",
+        tripMax: "Trip Max Temp",
+        tripMin: "Trip Min Temp",
+        peakRain: "Peak Rain Risk",
+        quickTip: "<b>Quick Travel Tip:</b>",
+        packingHeading: "Travel Packing Checklist",
         tripOutlook: "5-Day Trip Outlook",
-        kisanHeading: "🌾 Kisan Weather Advisory (किसान मौसम व फसल सलाह)",
+        kisanHeading: "Kisan Weather Advisory (किसान मौसम व फसल सलाह)",
         agriSupport: "Agri Decision Support",
-        tempRange5Day: "🌡️ 5-Day Temp Range",
-        maxRainRisk: "🌧️ Max Rain Chance",
-        irrigTitle: "💧 Irrigation Advisory (सिंचाई सलाह)",
-        sprayTitle: "🚜 Pesticide & Spraying (कीटनाशक व छिड़काव)",
-        harvestTitle: "🌾 Harvesting & Drying (फसल कटाई व सुखाना)",
-        stressTitle: "⚠️ Crop & Thermal Stress Risks (फसल व पाला जोखिम)",
-        alertMonitorHeading: "🚨 Emergency Severe Weather Monitor",
+        tempRange5Day: "5-Day Temp Range",
+        maxRainRisk: "Max Rain Chance",
+        irrigTitle: "Irrigation Advisory (सिंचाई सलाह)",
+        sprayTitle: "Pesticide & Spraying (कीटनाशक व छिड़काव)",
+        harvestTitle: "Harvesting & Drying (फसल कटाई व सुखाना)",
+        stressTitle: "Crop & Thermal Stress Risks (फसल व पाला जोखिम)",
+        alertMonitorHeading: "Emergency Severe Weather Monitor",
         safetyDashboard: "Safety Dashboard",
-        allClearTitle: "✅ ALL CLEAR — No Severe Weather Hazards",
-        safetyAction: "🛡️ <b>Safety Action:</b>",
-        warmest: "🔥 Warmest",
-        coolest: "❄️ Coolest",
-        mostHumid: "💧 Most Humid",
-        offlineCache: "📶 Offline cache",
+        allClearTitle: "ALL CLEAR — No Severe Weather Hazards",
+        safetyAction: "<b>Safety Action:</b>",
+        warmest: "Warmest",
+        coolest: "Coolest",
+        mostHumid: "Most Humid",
+        offlineCache: "Offline cache",
         loading: "Loading",
-        detectingGps: "📡 Detecting GPS location...",
-        networkError: "❌ Network error connecting to weather server.",
-        pinCity: "⭐ Pin Favorite",
-        unpinCity: "★ Pinned",
-        favsTitle: "⭐ FAVORITE CITIES:",
-        recentsTitle: "🕒 RECENT:",
+        detectingGps: "Detecting GPS location...",
+        networkError: "Network error connecting to weather server.",
+        pinCity: "Pin Favorite",
+        unpinCity: "Pinned",
+        favsTitle: "FAVORITE CITIES:",
+        recentsTitle: "RECENT:",
         listenWeather: "Listen Weather",
         listenKisan: "Listen Kisan Salah",
         shareWhatsApp: "Share on WhatsApp",
-        radarTitle: "🗺️ Live Precipitation & Cloud Radar Map",
+        radarTitle: "Live Precipitation & Cloud Radar Map",
         radarSub: "Animated satellite & rain radar centered on current location",
-        radarFrame: "📡 Live Radar Frame"
+        radarFrame: "Live Radar Frame"
       },
       hi: {
         brand: "स्काईप्लस मौसम",
-        langSection: "🌐 भाषा चुनें / Language",
-        modesSection: "📋 मोड मेनू / Navigation",
+        langSection: "भाषा चुनें / Language",
+        modesSection: "मोड मेनू / Navigation",
         mSingle: "एकल स्थान",
         mRadar: "लाइव रडार मैप",
         mPacker: "यात्रा पैकिंग",
@@ -1355,60 +1361,60 @@
         mCompare: "5 शहरों की तुलना",
         searchPlaceholder: "शहर का नाम खोजें (उदा. पुणे, दिल्ली, मुंबई)...",
         comparePlaceholder: "अधिकतम 5 शहर कॉमा लगाकर लिखें...",
-        searchBtn: "🔎",
-        gpsBtn: "📍 GPS",
-        compareBtn: "✨ तुलना करें",
+        searchBtn: "खोजें",
+        gpsBtn: "GPS",
+        compareBtn: "तुलना करें",
         menuBtn: "मेनू",
-        powered: "⚡ उच्च-समवर्ती रॉक-सॉलिड बैकएंड<br/>आवाज • रडार • व्हाट्सएप • 5 भाषाएं",
+        powered: "रियल-टाइम मौसम इंटेलिजेंस<br/>आवाज • रडार • व्हाट्सएप • 5 भाषाएं",
         feelsLike: "महसूस",
-        upcomingHours: "🕒 आगामी 6 घंटे का पूर्वानुमान",
-        forecast5Day: "📅 7-दिवसीय मौसम पूर्वानुमान",
-        humidity: "💧 नमी (Humidity)",
-        rainChance: "🌧️ बारिश की संभावना",
-        wind: "💨 हवा की गति",
-        airQuality: "😷 वायु गुणवत्ता (AQI)",
-        uvIndex: "☀️ यूवी इंडेक्स",
-        sunCycle: "🌅 सूर्योदय / सूर्यास्त",
-        tripMax: "🔥 अधिकतम तापमान",
-        tripMin: "❄️ न्यूनतम तापमान",
-        peakRain: "🌧️ बारिश का जोखिम",
-        quickTip: "💡 <b>त्वरित यात्रा सलाह:</b>",
-        packingHeading: "🎒 यात्रा पैकिंग चेकलिस्ट (Travel Packing)",
+        upcomingHours: "आगामी 6 घंटे का पूर्वानुमान",
+        forecast5Day: "7-दिवसीय मौसम पूर्वानुमान",
+        humidity: "नमी (Humidity)",
+        rainChance: "बारिश की संभावना",
+        wind: "हवा की गति",
+        airQuality: "वायु गुणवत्ता (AQI)",
+        uvIndex: "यूवी इंडेक्स",
+        sunCycle: "सूर्योदय / सूर्यास्त",
+        tripMax: "अधिकतम तापमान",
+        tripMin: "न्यूनतम तापमान",
+        peakRain: "बारिश का जोखिम",
+        quickTip: "<b>त्वरित यात्रा सलाह:</b>",
+        packingHeading: "यात्रा पैकिंग चेकलिस्ट (Travel Packing)",
         tripOutlook: "5-दिवसीय यात्रा योजना",
-        kisanHeading: "🌾 किसान मौसम व फसल सलाह (Kisan Advisory)",
+        kisanHeading: "किसान मौसम व फसल सलाह (Kisan Advisory)",
         agriSupport: "कृषि निर्णय सहायता",
-        tempRange5Day: "🌡️ 5-दिवसीय तापमान दायरा",
-        maxRainRisk: "🌧️ अधिकतम बारिश संभावना",
-        irrigTitle: "💧 सिंचाई सलाह (Irrigation Advisory)",
-        sprayTitle: "🚜 कीटनाशक व छिड़काव (Pesticide Spray)",
-        harvestTitle: "🌾 फसल कटाई व सुखाना (Harvest & Drying)",
-        stressTitle: "⚠️ फसल व पाला जोखिम (Crop Stress & Frost)",
-        alertMonitorHeading: "🚨 गंभीर मौसम चेतावनी मॉनिटर",
+        tempRange5Day: "5-दिवसीय तापमान दायरा",
+        maxRainRisk: "अधिकतम बारिश संभावना",
+        irrigTitle: "सिंचाई सलाह (Irrigation Advisory)",
+        sprayTitle: "कीटनाशक व छिड़काव (Pesticide Spray)",
+        harvestTitle: "फसल कटाई व सुखाना (Harvest & Drying)",
+        stressTitle: "फसल व पाला जोखिम (Crop Stress & Frost)",
+        alertMonitorHeading: "गंभीर मौसम चेतावनी मॉनिटर",
         safetyDashboard: "सुरक्षा नियंत्रण कक्ष",
-        allClearTitle: "✅ मौसम सामान्य — कोई गंभीर मौसम चेतावनी नहीं",
-        safetyAction: "🛡️ <b>सुरक्षा निर्देश:</b>",
-        warmest: "🔥 सबसे गर्म",
-        coolest: "❄️ सबसे ठंडा",
-        mostHumid: "💧 सबसे अधिक नमी",
-        offlineCache: "📶 ऑफलाइन डेटा (कैश)",
+        allClearTitle: "मौसम सामान्य — कोई गंभीर मौसम चेतावनी नहीं",
+        safetyAction: "<b>सुरक्षा निर्देश:</b>",
+        warmest: "सबसे गर्म",
+        coolest: "सबसे ठंडा",
+        mostHumid: "सबसे अधिक नमी",
+        offlineCache: "ऑफलाइन डेटा (कैश)",
         loading: "लोड हो रहा है",
-        detectingGps: "📡 सटीक GPS स्थान जांचा जा रहा है...",
-        networkError: "❌ मौसम सर्वर से संपर्क नहीं हो पाया।",
-        pinCity: "⭐ पसंदीदा बनाएं",
-        unpinCity: "★ पसंदीदा",
-        favsTitle: "⭐ पसंदीदा शहर:",
-        recentsTitle: "🕒 हालिया शहर:",
+        detectingGps: "सटीक GPS स्थान जांचा जा रहा है...",
+        networkError: "मौसम सर्वर से संपर्क नहीं हो पाया।",
+        pinCity: "पसंदीदा बनाएं",
+        unpinCity: "पसंदीदा",
+        favsTitle: "पसंदीदा शहर:",
+        recentsTitle: "हालिया शहर:",
         listenWeather: "बोलकर सुनें",
         listenKisan: "किसान सलाह सुनें",
         shareWhatsApp: "व्हाट्सएप पर शेयर करें",
-        radarTitle: "🗺️ लाइव वर्षा व बादल रडार मैप",
+        radarTitle: "लाइव वर्षा व बादल रडार मैप",
         radarSub: "वर्तमान स्थान पर लाइव एनिमेटेड उपग्रह व बारिश रडार",
-        radarFrame: "📡 लाइव रडार फ्रेम"
+        radarFrame: "लाइव रडार फ्रेम"
       },
       mr: {
         brand: "स्कायप्लस हवामान",
-        langSection: "🌐 भाषा निवडा / Language",
-        modesSection: "📋 मोड मेनू (Navigation)",
+        langSection: "भाषा निवडा / Language",
+        modesSection: "मोड मेनू (Navigation)",
         mSingle: "एकल ठिकाण",
         mRadar: "थेट रडार नकाशा",
         mPacker: "प्रवास पॅकिंग",
@@ -1417,60 +1423,60 @@
         mCompare: "५ शहरांची तुलना",
         searchPlaceholder: "शहराचे नाव शोधा (उदा. पुणे, मुंबई, नाशिक)...",
         comparePlaceholder: "स्वल्पविरामाने ५ शहरांची नावे लिहा...",
-        searchBtn: "🔎",
-        gpsBtn: "📍 GPS",
-        compareBtn: "✨ तुलना करा",
+        searchBtn: "शोधा",
+        gpsBtn: "GPS",
+        compareBtn: "तुलना करा",
         menuBtn: "मेनू",
-        powered: "⚡ हाय-कॉन्करन्सी सुरक्षित सिस्टीम<br/>आवाज • रडार • व्हॉट्सअ‍ॅप • ५ भाषा",
+        powered: "रिअल-टाइम हवामान प्रणाली<br/>आवाज • रडार • व्हॉट्सअ‍ॅप • ५ भाषा",
         feelsLike: "जाणवणारे तापमान",
-        upcomingHours: "🕒 पुढील ६ तासांचा अंदाज",
-        forecast5Day: "📅 ७-दिवसीय हवामान अंदाज",
-        humidity: "💧 हवेतील आर्द्रता",
-        rainChance: "🌧️ पावसाची शक्यता",
-        wind: "💨 वाऱ्याचा वेग",
-        airQuality: "😷 हवेची गुणवत्ता (AQI)",
-        uvIndex: "☀️ अतिनील निर्देशांक (UV)",
-        sunCycle: "🌅 सूर्योदय / सूर्यास्त",
-        tripMax: "🔥 कमाल तापमान",
-        tripMin: "❄️ किमान तापमान",
-        peakRain: "🌧️ पावसाचा धोका",
-        quickTip: "💡 <b>जलद प्रवास सल्ला:</b>",
-        packingHeading: "🎒 स्मार्ट प्रवास पॅकिंग चेकलिस्ट",
+        upcomingHours: "पुढील ६ तासांचा अंदाज",
+        forecast5Day: "७-दिवसीय हवामान अंदाज",
+        humidity: "हवेतील आर्द्रता",
+        rainChance: "पावसाची शक्यता",
+        wind: "वाऱ्याचा वेग",
+        airQuality: "हवेची गुणवत्ता (AQI)",
+        uvIndex: "अतिनील निर्देशांक (UV)",
+        sunCycle: "सूर्योदय / सूर्यास्त",
+        tripMax: "कमाल तापमान",
+        tripMin: "किमान तापमान",
+        peakRain: "पावसाचा धोका",
+        quickTip: "<b>जलद प्रवास सल्ला:</b>",
+        packingHeading: "स्मार्ट प्रवास पॅकिंग चेकलिस्ट",
         tripOutlook: "५-दिवसीय प्रवास अंदाज",
-        kisanHeading: "🌾 शेतकरी हवामान व पीक सल्ला",
+        kisanHeading: "शेतकरी हवामान व पीक सल्ला",
         agriSupport: "कृषी निर्णय सहाय्य",
-        tempRange5Day: "🌡️ ५-दिवसीय तापमान",
-        maxRainRisk: "🌧️ कमाल पावसाचा धोका",
-        irrigTitle: "💧 सिंचन सल्ला (पाणी व्यवस्थापन)",
-        sprayTitle: "🚜 औषध फवारणी सल्ला",
-        harvestTitle: "🌾 पीक काढणी व सुकवणे",
-        stressTitle: "⚠️ पीक व थंडी/उष्णता ताण",
-        alertMonitorHeading: "🚨 आपत्कालीन हवामान इशारा केंद्र",
+        tempRange5Day: "५-दिवसीय तापमान",
+        maxRainRisk: "कमाल पावसाचा धोका",
+        irrigTitle: "सिंचन सल्ला (पाणी व्यवस्थापन)",
+        sprayTitle: "औषध फवारणी सल्ला",
+        harvestTitle: "पीक काढणी व सुकवणे",
+        stressTitle: "पीक व थंडी/उष्णता ताण",
+        alertMonitorHeading: "आपत्कालीन हवामान इशारा केंद्र",
         safetyDashboard: "सुरक्षा नियंत्रण कक्ष",
-        allClearTitle: "✅ हवामान सामान्य — कोणताही इशारा नाही",
-        safetyAction: "🛡️ <b>सुरक्षा उपाय:</b>",
-        warmest: "🔥 सर्वाधिक उष्ण",
-        coolest: "❄️ सर्वाधिक थंड",
-        mostHumid: "💧 सर्वाधिक दमट",
-        offlineCache: "📶 ऑफलाइन डेटा (कॅश)",
+        allClearTitle: "हवामान सामान्य — कोणताही इशारा नाही",
+        safetyAction: "<b>सुरक्षा उपाय:</b>",
+        warmest: "सर्वाधिक उष्ण",
+        coolest: "सर्वाधिक थंड",
+        mostHumid: "सर्वाधिक दमट",
+        offlineCache: "ऑफलाइन डेटा (कॅश)",
         loading: "माहिती लोड होत आहे",
-        detectingGps: "📡 अचूक GPS स्थान तपासत आहे...",
-        networkError: "❌ हवामान सर्व्हरशी संपर्क होऊ शकला नाही.",
-        pinCity: "⭐ आवडीचे शहर",
-        unpinCity: "★ आवडते",
-        favsTitle: "⭐ आवडती शहरे:",
-        recentsTitle: "🕒 अलीकडील शहरे:",
+        detectingGps: "अचूक GPS स्थान तपासत आहे...",
+        networkError: "हवामान सर्व्हरशी संपर्क होऊ शकला नाही.",
+        pinCity: "आवडीचे शहर",
+        unpinCity: "आवडते",
+        favsTitle: "आवडती शहरे:",
+        recentsTitle: "अलीकडील शहरे:",
         listenWeather: "आवाजात ऐका",
         listenKisan: "शेतकरी सल्ला ऐका",
         shareWhatsApp: "व्हॉट्सअ‍ॅपवर शेअर करा",
-        radarTitle: "🗺️ थेट पाऊस व ढगांचा रडार नकाशा",
+        radarTitle: "थेट पाऊस व ढगांचा रडार नकाशा",
         radarSub: "वर्तमान शहरावर थेट अ‍ॅनिमेटेड रडार फ्रेम",
-        radarFrame: "📡 थेट रडार वेळ"
+        radarFrame: "थेट रडार वेळ"
       },
       bn: {
         brand: "স্কাইপ্লাস আবহাওয়া",
-        langSection: "🌐 ভাষা নির্বাচন / Language",
-        modesSection: "📋 নেভিগেশন মেনু",
+        langSection: "ভাষা নির্বাচন / Language",
+        modesSection: "নেভিগেশন মেনু",
         mSingle: "একক স্থান",
         mRadar: "লাইভ রাডার ম্যাপ",
         mPacker: "ভ্রমণ প্যাকিং",
@@ -1479,60 +1485,60 @@
         mCompare: "শহরের তুলনা",
         searchPlaceholder: "শহরের নাম লিখুন (যেমন: ঢাকা, কলকাতা)...",
         comparePlaceholder: "কমা দিয়ে সর্বোচ্চ ৫টি শহর লিখুন...",
-        searchBtn: "🔎",
-        gpsBtn: "📍 GPS",
-        compareBtn: "✨ তুলনা করুন",
+        searchBtn: "খুঁজুন",
+        gpsBtn: "GPS",
+        compareBtn: "তুলনা করুন",
         menuBtn: "মেনু",
-        powered: "⚡ হাই-কনকারেন্সি ব্যাকএন্ড<br/>ভয়েস • রাডার • হোয়াটসঅ্যাপ • ৫টি ভাষা",
+        powered: "রিয়েল-টাইম আবহাওয়া সিস্টেম<br/>ভয়েস • রাডার • হোয়াটসঅ্যাপ • ৫টি ভাষা",
         feelsLike: "অনুভূত তাপমাত্রা",
-        upcomingHours: "🕒 আগামী ৬ ঘণ্টার পূর্বাভাস",
-        forecast5Day: "📅 ৭ দিনের আবহাওয়া পূর্বাভাস",
-        humidity: "💧 বাতাসের আর্দ্রতা",
-        rainChance: "🌧️ বৃষ্টির সম্ভাবনা",
-        wind: "💨 বাতাসের গতি",
-        airQuality: "😷 বায়ু মান (AQI)",
-        uvIndex: "☀️ UV সূচক",
-        sunCycle: "🌅 সূর্যোদয় ও সূর্যাস্ত",
-        tripMax: "🔥 সর্বোচ্চ তাপমাত্রা",
-        tripMin: "❄️ সর্বনিম্ন তাপমাত্রা",
-        peakRain: "🌧️ বৃষ্টির ঝুঁকি",
-        quickTip: "💡 <b>ভ্রমণ টিপস:</b>",
-        packingHeading: "🎒 ভ্রমণ প্যাকিং চেকলিস্ট",
+        upcomingHours: "আগামী ৬ ঘণ্টার পূর্বাভাস",
+        forecast5Day: "৭ দিনের আবহাওয়া পূর্বাভাস",
+        humidity: "বাতাসের আর্দ্রতা",
+        rainChance: "বৃষ্টির সম্ভাবনা",
+        wind: "বাতাসের গতি",
+        airQuality: "বায়ু মান (AQI)",
+        uvIndex: "UV সূচক",
+        sunCycle: "সূর্যোদয় ও সূর্যাস্ত",
+        tripMax: "সর্বোচ্চ তাপমাত্রা",
+        tripMin: "সর্বনিম্ন তাপমাত্রা",
+        peakRain: "বৃষ্টির ঝুঁকি",
+        quickTip: "<b>ভ্রমণ টিপস:</b>",
+        packingHeading: "ভ্রমণ প্যাকিং চেকলিস্ট",
         tripOutlook: "৫ দিনের ভ্রমণ পূর্বাভাস",
-        kisanHeading: "🌾 কৃষক আবহাওয়া ও ফসল পরামর্শ",
+        kisanHeading: "কৃষক আবহাওয়া ও ফসল পরামর্শ",
         agriSupport: "কৃষি সিদ্ধান্ত সহায়তা",
-        tempRange5Day: "🌡️ ৫ দিনের তাপমাত্রা",
-        maxRainRisk: "🌧️ সর্বোচ্চ বৃষ্টির ঝুঁকি",
-        irrigTitle: "💧 সেচ পরামর্শ (Irrigation)",
-        sprayTitle: "🚜 কীটনাশক স্প্রে পরামর্শ",
-        harvestTitle: "🌾 ফসল তোলা ও শুকানো",
-        stressTitle: "⚠️ ফসলের রোগ ও ঠান্ডা ঝুঁকি",
-        alertMonitorHeading: "🚨 জরুরি দুর্যোগ আবহাওয়া মনিটর",
+        tempRange5Day: "৫ দিনের তাপমাত্রা",
+        maxRainRisk: "সর্বোচ্চ বৃষ্টির ঝুঁকি",
+        irrigTitle: "সেচ পরামর্শ (Irrigation)",
+        sprayTitle: "কীটনাশক স্প্রে পরামর্শ",
+        harvestTitle: "ফসল তোলা ও শুকানো",
+        stressTitle: "ফসলের রোগ ও ঠান্ডা ঝুঁকি",
+        alertMonitorHeading: "জরুরি দুর্যোগ আবহাওয়া মনিটর",
         safetyDashboard: "নিরাপত্তা ড্যাশবোর্ড",
-        allClearTitle: "✅ আবহাওয়া শান্ত — কোনো বিপদ নেই",
-        safetyAction: "🛡️ <b>নিরাপত্তা পদক্ষেপ:</b>",
-        warmest: "🔥 সবচেয়ে উষ্ণ",
-        coolest: "❄️ সবচেয়ে শীতল",
-        mostHumid: "💧 সবচেয়ে বেশি আর্দ্র",
-        offlineCache: "📶 অফলাইন ক্যাশ",
+        allClearTitle: "আবহাওয়া শান্ত — কোনো বিপদ নেই",
+        safetyAction: "<b>নিরাপত্তা পদক্ষেপ:</b>",
+        warmest: "সবচেয়ে উষ্ণ",
+        coolest: "সবচেয়ে শীতল",
+        mostHumid: "সবচেয়ে বেশি আর্দ্র",
+        offlineCache: "অফলাইন ক্যাশ",
         loading: "লোড হচ্ছে",
-        detectingGps: "📡 সঠিক GPS শনাক্ত করা হচ্ছে...",
-        networkError: "❌ আবহাওয়া সার্ভারের সাথে সংযোগ বিচ্ছিন্ন।",
-        pinCity: "⭐ প্রিয় শহর পিন করুন",
-        unpinCity: "★ প্রিয় শহর",
-        favsTitle: "⭐ প্রিয় শহরসমূহ:",
-        recentsTitle: "🕒 সম্প্রতি খোঁজা:",
+        detectingGps: "সঠিক GPS শনাক্ত করা হচ্ছে...",
+        networkError: "আবহাওয়া সার্ভারের সাথে সংযোগ বিচ্ছিন্ন।",
+        pinCity: "প্রিয় শহর পিন করুন",
+        unpinCity: "প্রিয় শহর",
+        favsTitle: "প্রিয় শহরসমূহ:",
+        recentsTitle: "সম্প্রতি খোঁজা:",
         listenWeather: "আবহাওয়া শুনুন",
         listenKisan: "পরামর্শ শুনুন",
         shareWhatsApp: "হোয়াটসঅ্যাপে শেয়ার করুন",
-        radarTitle: "🗺️ লাইভ মেঘ ও বৃষ্টি রাডার ম্যাপ",
+        radarTitle: "লাইভ মেঘ ও বৃষ্টি রাডার ম্যাপ",
         radarSub: "বর্তমান স্থানের লাইভ স্যাটেলাইট রাডার",
-        radarFrame: "📡 লাইভ রাডার ফ্রেম"
+        radarFrame: "লাইভ রাডার ফ্রেম"
       },
       gu: {
         brand: "સ્કાયપ્લસ હવામાન",
-        langSection: "🌐 ભાષા પસંદ કરો / Language",
-        modesSection: "📋 મોડ મેનૂ (Navigation)",
+        langSection: "ભાષા પસંદ કરો / Language",
+        modesSection: "મોડ મેનૂ (Navigation)",
         mSingle: "એકલ સ્થળ",
         mRadar: "લાઈવ રડાર નકશો",
         mPacker: "યાત્રા પેકિંગ",
@@ -1541,55 +1547,55 @@
         mCompare: "શહેરોની સરખામણી",
         searchPlaceholder: "શહેરનું નામ શોધો (દા.ત. અમદાવાદ, પુણે)...",
         comparePlaceholder: "અલ્પવિરામ સાથે 5 શહેરો લખો...",
-        searchBtn: "🔎",
-        gpsBtn: "📍 GPS",
-        compareBtn: "✨ સરખામણી કરો",
+        searchBtn: "શોધો",
+        gpsBtn: "GPS",
+        compareBtn: "સરખામણી કરો",
         menuBtn: "મેનૂ",
-        powered: "⚡ ઉચ્ચ કાર્યક્ષમ સિસ્ટમ<br/>અવાજ • રડાર • વોટ્સએપ • 5 ભાષાઓ",
+        powered: "રિયલ-ટાઇમ હવામાન સિસ્ટમ<br/>અવાજ • રડાર • વોટ્સએપ • 5 ભાષાઓ",
         feelsLike: "અનુભવાતું તાપમાન",
-        upcomingHours: "🕒 આગામી 6 કલાકનું પૂર્વાનુમાન",
-        forecast5Day: "📅 7-દિવસીય હવામાન આગાહી",
-        humidity: "💧 હવામાં ભેજનું પ્રમાણ",
-        rainChance: "🌧️ વરસાદની શક્યતા",
-        wind: "💨 પવનની ઝડપ",
-        airQuality: "😷 વાયુ ગુણવત્તા (AQI)",
-        uvIndex: "☀️ અલ્ટ્રાવાયોલેટ ઇન્ડેક્સ",
-        sunCycle: "🌅 સૂર્યોદય / સૂર્યાસ્ત",
-        tripMax: "🔥 મહત્તમ તાપમાન",
-        tripMin: "❄️ લઘુત્તમ તાપમાન",
-        peakRain: "🌧️ વરસાદનું જોખમ",
-        quickTip: "💡 <b>ઝડપી મુસાફરી સલાહ:</b>",
-        packingHeading: "🎒 સ્માર્ટ યાત્રા પેકિંગ ચેકલિસ્ટ",
+        upcomingHours: "આગામી 6 કલાકનું પૂર્વાનુમાન",
+        forecast5Day: "7-દિવસીય હવામાન આગાહી",
+        humidity: "હવામાં ભેજનું પ્રમાણ",
+        rainChance: "વરસાદની શક્યતા",
+        wind: "પવનની ઝડપ",
+        airQuality: "વાયુ ગુણવત્તા (AQI)",
+        uvIndex: "અલ્ટ્રાવાયોલેટ ઇન્ડેક્સ",
+        sunCycle: "સૂર્યોદય / સૂર્યાસ્ત",
+        tripMax: "મહત્તમ તાપમાન",
+        tripMin: "લઘુત્તમ તાપમાન",
+        peakRain: "વરસાદનું જોખમ",
+        quickTip: "<b>ઝડપી મુસાફરી સલાહ:</b>",
+        packingHeading: "સ્માર્ટ યાત્રા પેકિંગ ચેકલિસ્ટ",
         tripOutlook: "5-દિવસીય મુસાફરી અંદાજ",
-        kisanHeading: "🌾 ખેડૂત હવામાન અને પાક સલાહ",
+        kisanHeading: "ખેડૂત હવામાન અને પાક સલાહ",
         agriSupport: "કૃષિ નિર્ણય સહાય",
-        tempRange5Day: "🌡️ 5-દિવસીય તાપમાન",
-        maxRainRisk: "🌧️ મહત્તમ વરસાદની શક્યતા",
-        irrigTitle: "💧 પિયત સલાહ (સિંચાઈ)",
-        sprayTitle: "🚜 જંતુનાશક છંટકાવ સલાહ",
-        harvestTitle: "🌾 પાક લણણી અને સુકવણી",
-        stressTitle: "⚠️ પાક અને ઠંડી/ગરમી જોખમ",
-        alertMonitorHeading: "🚨 આપાતકાલીન હવામાન એલર્ટ સેન્ટર",
+        tempRange5Day: "5-દિવસીય તાપમાન",
+        maxRainRisk: "મહત્તમ વરસાદની શક્યતા",
+        irrigTitle: "પિયત સલાહ (સિંચાઈ)",
+        sprayTitle: "જંતુનાશક છંટકાવ સલાહ",
+        harvestTitle: "પાક લણણી અને સુકવણી",
+        stressTitle: "પાક અને ઠંડી/ગરમી જોખમ",
+        alertMonitorHeading: "આપાતકાલીન હવામાન એલર્ટ સેન્ટર",
         safetyDashboard: "સુરક્ષા કંટ્રોલ રૂમ",
-        allClearTitle: "✅ વાતાવરણ શાંત — કોઈ જોખમ નથી",
-        safetyAction: "🛡️ <b>સુરક્ષા પગલાં:</b>",
-        warmest: "🔥 સૌથી ગરમ",
-        coolest: "❄️ સૌથી ઠંડું",
-        mostHumid: "💧 સૌથી વધુ ભેજવાળું",
-        offlineCache: "📶 ઑફલાઇન ડેટા (કેશ)",
+        allClearTitle: "વાતાવરણ શાંત — કોઈ જોખમ નથી",
+        safetyAction: "<b>સુરક્ષા પગલાં:</b>",
+        warmest: "સૌથી ગરમ",
+        coolest: "સૌથી ઠંડું",
+        mostHumid: "સૌથી વધુ ભેજવાળું",
+        offlineCache: "ઑફલાઇન ડેટા (કેશ)",
         loading: "લોડ થઈ રહ્યું છે",
-        detectingGps: "📡 સચોટ GPS સ્થાન ચકાસાઈ રહ્યું છે...",
-        networkError: "❌ હવામાન સર્વર સાથે સંપર્ક થઈ શક્યો નથી.",
-        pinCity: "⭐ મનપસંદ બનાવો",
-        unpinCity: "★ મનપસંદ",
-        favsTitle: "⭐ મનપસંદ શહેરો:",
-        recentsTitle: "🕒 તાજેતરના શહેરો:",
+        detectingGps: "સચોટ GPS સ્થાન ચકાસાઈ રહ્યું છે...",
+        networkError: "હવામાન સર્વર સાથે સંપર્ક થઈ શક્યો નથી.",
+        pinCity: "મનપસંદ બનાવો",
+        unpinCity: "મનપસંદ",
+        favsTitle: "મનપસંદ શહેરો:",
+        recentsTitle: "તાજેતરના શહેરો:",
         listenWeather: "અવાજમાં સાંભળો",
         listenKisan: "સલાહ સાંભળો",
         shareWhatsApp: "વોટ્સએપ પર શેર કરો",
-        radarTitle: "🗺️ લાઈવ વરસાદ અને વાદળોનો રડાર નકશો",
+        radarTitle: "લાઈવ વરસાદ અને વાદળોનો રડાર નકશો",
         radarSub: "હાલના સ્થળ પર લાઈવ વરસાદી રડાર",
-        radarFrame: "📡 લાઈવ રડાર ફ્રેમ"
+        radarFrame: "લાઈવ રડાર ફ્રેમ"
       }
     };
 
@@ -1754,9 +1760,9 @@
     function buildClientEnrichment(w) {
       const cond = (w.condition || "").toLowerCase();
       const rainy = /rain|drizzle|shower|thunderstorm/.test(cond);
-      if (rainy || w.rain_prob >= 50) w.umbrella = `☔ Carry an umbrella today! (${w.condition}, ${w.rain_prob}% rain risk)`;
-      else if (w.rain_prob >= 25) w.umbrella = `🌂 Keep a small umbrella handy (${w.rain_prob}% rain chance)`;
-      else w.umbrella = "😎 No umbrella needed today!";
+      if (rainy || w.rain_prob >= 50) w.umbrella = `Carry an umbrella today (${w.condition}, ${w.rain_prob}% rain risk)`;
+      else if (w.rain_prob >= 25) w.umbrella = `Keep a small umbrella handy (${w.rain_prob}% rain chance)`;
+      else w.umbrella = "No umbrella needed today";
 
       const alerts = [];
       if (cond.includes("thunderstorm")) alerts.push("Severe Thunderstorm Alert — stay indoors.");
@@ -1771,13 +1777,13 @@
       const maxT = dList.length ? Math.max(...dList.map(d => d.temp_max)) : w.temp;
       const minT = dList.length ? Math.min(...dList.map(d => d.temp_min)) : w.temp;
       const maxR = dList.length ? Math.max(...dList.map(d => d.rain_prob)) : w.rain_prob;
-      const verdict = maxR >= 50 ? "☔ Rainy Outlook — pack waterproof gear" : (minT <= 10 ? "🧥 Chilly Weather — pack warm layers" : (maxT >= 32 ? "☀️ Warm & Sunny — pack light breathable wear" : "🌤️ Pleasant Weather — pack versatile layers"));
+      const verdict = maxR >= 50 ? "Rainy Outlook — pack waterproof gear" : (minT <= 10 ? "Chilly Weather — pack warm layers" : (maxT >= 32 ? "Warm & Sunny — pack light breathable wear" : "Pleasant Weather — pack versatile layers"));
       w.travel_packing = {
         verdict, max_temp: maxT, min_temp: minT, max_rain: maxR,
         categories: [
-          { title: "👕 Clothing & Layering", items: minT <= 14 ? ["Warm jacket or fleece", "Full-sleeve layers"] : ["Breathable cotton outfits", "Light evening layer"] },
-          { title: "☔ Weather & Rain Protection", items: maxR >= 30 ? ["Compact windproof umbrella", "Waterproof pouch / poncho"] : ["Light packable umbrella"] },
-          { title: "🕶️ Sun & Health Care", items: ["SPF 50+ sunscreen & sunglasses", "Reusable water bottle"] }
+          { title: "Clothing & Layering", items: minT <= 14 ? ["Warm jacket or fleece", "Full-sleeve layers"] : ["Breathable cotton outfits", "Light evening layer"] },
+          { title: "Weather & Rain Protection", items: maxR >= 30 ? ["Compact windproof umbrella", "Waterproof pouch / poncho"] : ["Light packable umbrella"] },
+          { title: "Sun & Health Care", items: ["SPF 50+ sunscreen & sunglasses", "Reusable water bottle"] }
         ]
       };
       w.farmer_advisory = {
@@ -1908,7 +1914,7 @@
         sunset: fmtIsoTime12((daily.sunset || [])[0]),
         hourly: hourlyStrip,
         daily: dailyCards,
-        source: "🌐 Open-Meteo Direct (Free Fallback)"
+        source: "Open-Meteo Direct (Fallback)"
       });
     }
 
@@ -1919,7 +1925,7 @@
         lat: ipRes.data.latitude, lon: ipRes.data.longitude,
         name: ipRes.data.city || "Current Location", country: ipRes.data.country || "", signal
       });
-      d.source = "🌐 Auto-Detected (IP)";
+      d.source = "Auto-Detected (IP)";
       return d;
     }
 
@@ -1949,7 +1955,7 @@
         return `
           <button type="button" class="suggestion-item" role="option" data-city="${esc(it.name)}">
             <div>
-              <span class="sugg-city">📍 ${esc(it.name)}</span>
+              <span class="sugg-city">${esc(it.name)}</span>
               <span class="sugg-region">${region ? esc(region) + ", " : ""}${esc(it.country || "")}</span>
             </div>
             <span style="font-size:0.75rem; color:#60a5fa; font-weight:700;">${esc(it.country_code || "")}</span>
@@ -2054,7 +2060,7 @@
       const t = I18N[lang] || I18N.en;
       const pinned = isCityPinned(lastSingle.name);
       btn.classList.toggle("pinned", pinned);
-      btn.innerHTML = pinned ? `★ ${t.unpinCity}` : `☆ ${t.pinCity}`;
+      btn.innerHTML = pinned ? `${UI_ICONS.starFilled} <span>${t.unpinCity}</span>` : `${UI_ICONS.star} <span>${t.pinCity}</span>`;
     }
 
     function renderChips() {
@@ -2067,7 +2073,7 @@
           <div class="chips-label">${t.favsTitle}</div>
           ${favoriteCities.map(c => `
             <button class="btn chip chip-fav" onclick="loadCity('${esc(c)}')">
-              ⭐ ${esc(c)} <span class="unpin-btn" onclick="event.stopPropagation(); unpinCity('${esc(c)}')">✕</span>
+              ${UI_ICONS.starFilled} <span>${esc(c)}</span> <span class="unpin-btn" onclick="event.stopPropagation(); unpinCity('${esc(c)}')">✕</span>
             </button>
           `).join("")}
         `;
@@ -2128,11 +2134,23 @@
       window.speechSynthesis.speak(utterance);
     }
 
+    const UI_ICONS = {
+      speaker: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      stop: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
+      radar: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="12" x2="18.36" y2="5.64"/></svg>`,
+      bell: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+      globe: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+      drop: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+      star: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      starFilled: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+      alert: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+    };
+
     function updateTTSButtons(active) {
       document.querySelectorAll(".btn-tts").forEach(btn => {
         btn.classList.toggle("speaking", active);
         const icon = btn.querySelector(".tts-icon");
-        if (icon) icon.textContent = active ? "⏹️" : "🔊";
+        if (icon) icon.innerHTML = active ? UI_ICONS.stop : UI_ICONS.speaker;
       });
     }
 
@@ -2488,7 +2506,7 @@
       });
       if (radarFrames[idx]) {
         const d = new Date(radarFrames[idx].time * 1000);
-        document.getElementById("radarTimeDisplay").textContent = `📡 Radar: ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        document.getElementById("radarTimeDisplay").textContent = `Radar: ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
       }
     }
 
@@ -2503,7 +2521,7 @@
 
     function toggleRadarPlayback() {
       radarPlaying = !radarPlaying;
-      document.getElementById("radarPlayBtn").textContent = radarPlaying ? "⏸️ Pause" : "▶️ Play";
+      document.getElementById("radarPlayBtn").textContent = radarPlaying ? "Pause" : "Play";
       if (radarPlaying) {
         startRadarLoop();
       } else {
@@ -2521,7 +2539,7 @@
         return;
       }
       if (Notification.permission === "granted") {
-        new Notification("🔔 SkyPlus Weather Alerts Active", {
+        new Notification("SkyPlus Weather Alerts Active", {
           body: "You are receiving real-time emergency hazard & storm alerts.",
           icon: "/icon.svg"
         });
@@ -2533,16 +2551,16 @@
         if (btn) {
           btn.style.borderColor = "#22c55e";
           btn.style.color = "#86efac";
-          btn.textContent = "🔔 Active";
+          btn.innerHTML = `${UI_ICONS.bell} <span>Active</span>`;
         }
-        new Notification("🌤️ SkyPlus Weather Alerts Enabled!", {
+        new Notification("SkyPlus Weather Alerts Enabled", {
           body: "You will receive background alerts for severe storms, rain, and heatwaves.",
           icon: "/icon.svg"
         });
         if (navigator.serviceWorker && navigator.serviceWorker.controller) {
           navigator.serviceWorker.controller.postMessage({
             type: "TRIGGER_ALERT_NOTIFICATION",
-            title: "🔔 Weather Alerts Active",
+            title: "SkyPlus Weather Alerts Active",
             body: "Severe storms, gales & precipitation alerts will notify you here."
           });
         }
@@ -2555,7 +2573,7 @@
       if (navigator.serviceWorker && navigator.serviceWorker.controller) {
         navigator.serviceWorker.controller.postMessage({
           type: "TRIGGER_ALERT_NOTIFICATION",
-          title: `🚨 Severe Weather: ${data.name}`,
+          title: `Severe Weather: ${data.name}`,
           body: data.alerts[0]
         });
       }
@@ -2752,9 +2770,8 @@
       document.getElementById("locationControls").classList.toggle("hidden", tab === "compare");
       
       const t = I18N[lang] || I18N.en;
-      const icons = { single: "📍", radar: "🗺️", packer: "🎒", farmer: "🌾", alert: "🚨", compare: "🌍" };
       const names = { single: t.mSingle, radar: t.mRadar, packer: t.mPacker, farmer: t.mFarmer, alert: t.mAlert, compare: t.mCompare };
-      document.getElementById("activeModeTitle").textContent = `${icons[tab]} ${names[tab]}`;
+      document.getElementById("activeModeTitle").textContent = names[tab] || t.mSingle;
 
       if (tab === "radar") {
         setTimeout(() => {
@@ -2777,8 +2794,8 @@
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
-      const topBadges = { en: "🇬🇧 EN", hi: "🇮🇳 हिंदी", mr: "🚩 मराठी", bn: "🌾 বাংলা", gu: "🚜 ગુજરાતી" };
-      document.getElementById("topLangBtn").textContent = topBadges[lang] || "🌐 EN";
+      const topBadges = { en: "EN", hi: "हिंदी", mr: "मराठी", bn: "বাংলা", gu: "ગુજરાતી" };
+      document.getElementById("topLangBtn").innerHTML = `${UI_ICONS.globe} <span>${topBadges[lang] || "EN"}</span>`;
 
       const t = I18N[lang] || I18N.en;
       document.getElementById("brandTitle").textContent = t.brand;
@@ -2898,7 +2915,7 @@
       const umbCls = (w.umbrella && (w.umbrella.includes("Carry") || w.umbrella.includes("छत्री") || w.umbrella.includes("छाता") || w.umbrella.includes("paraguas"))) ? "b-warn" : "b-ok";
       const cacheBanner = w.from_cache ? `<div class="banner b-warn">${t.offlineCache} (${esc(w.cached_at)})</div>` : "";
       const srcNote = w.source ? `<div style="font-size:0.78rem; color:#93c5fd; margin-bottom:6px;">${esc(w.source)}</div>` : "";
-      const alertsHtml = (w.alerts || []).map((a) => `<div class="banner b-alert">🚨 ${esc(a)}</div>`).join("");
+      const alertsHtml = (w.alerts || []).map((a) => `<div class="banner b-alert">${esc(a)}</div>`).join("");
 
       const hourlyHtml = (w.hourly || []).length ? `
         <div class="section-hdr">${t.upcomingHours}</div>
@@ -2921,7 +2938,7 @@
             <div style="font-size:0.76rem; color:#94a3b8; font-weight:600;">${esc(h.time)}</div>
             <div style="font-size:1.5rem; margin:5px 0;">${esc(hIcon)}</div>
             <div style="font-size:1.05rem; font-weight:700;">${fmtShortT(h.temp)}</div>
-            <div style="font-size:0.75rem; color:#38bdf8; font-weight:600; margin-top:2px;">💧 ${h.rain}%</div>
+            <div style="font-size:0.75rem; color:#38bdf8; font-weight:600; margin-top:2px; display:inline-flex; align-items:center; justify-content:center; gap:3px;">${UI_ICONS.drop} ${h.rain}%</div>
           </div>`;
         }).join("")}
         </div>
@@ -2934,7 +2951,7 @@
             <div style="font-size:0.76rem; color:#94a3b8; font-weight:600;">${esc(d.day)} • ${esc(d.date)}</div>
             <div style="font-size:1.5rem; margin:5px 0;">${esc(d.icon)}</div>
             <div style="font-size:0.98rem; font-weight:700;">${fmtShortT(d.temp_max)} <span style="color:#94a3b8; font-size:0.82rem;">/ ${fmtShortT(d.temp_min)}</span></div>
-            <div style="font-size:0.75rem; color:#38bdf8; font-weight:600; margin-top:2px;">💧 ${d.rain_prob}%</div>
+            <div style="font-size:0.75rem; color:#38bdf8; font-weight:600; margin-top:2px; display:inline-flex; align-items:center; justify-content:center; gap:3px;">${UI_ICONS.drop} ${d.rain_prob}%</div>
           </div>`).join("")}
         </div>` : "";
 
@@ -2944,9 +2961,9 @@
           <div class="hero-top">
             <div>
               <div class="city-title-row">
-                <span class="city-title">📍 ${esc(w.name)}${w.country ? ", " + esc(w.country) : ""}</span>
+                <span class="city-title">${esc(w.name)}${w.country ? ", " + esc(w.country) : ""}</span>
                 <button id="pinCityBtn" class="btn btn-sm btn-pin ${isCityPinned(w.name) ? 'pinned' : ''}" onclick="togglePinCurrentCity()">
-                  ${isCityPinned(w.name) ? '★ ' + t.unpinCity : '☆ ' + t.pinCity}
+                  ${isCityPinned(w.name) ? UI_ICONS.starFilled + ' <span>' + t.unpinCity + '</span>' : UI_ICONS.star + ' <span>' + t.pinCity + '</span>'}
                 </button>
               </div>
               <div class="city-sub">${esc(w.condition)}</div>
@@ -2954,16 +2971,16 @@
             <div class="hero-icon-art">${getAnimatedVisual(w.art_key)}</div>
           </div>
           <div class="hero-temp">${fmtT(w.temp)}</div>
-          <div class="hero-feels">${t.feelsLike} ${fmtT(w.feels_like)} • 🌅 ${esc(w.sunrise)} • 🌇 ${esc(w.sunset)}</div>
+          <div class="hero-feels">${t.feelsLike} ${fmtT(w.feels_like)} • ↑ ${esc(w.sunrise)} • ↓ ${esc(w.sunset)}</div>
           <div class="hero-actions">
             <button class="btn btn-sm btn-tts" onclick="speakText(getSummarySpeechText())">
-              <span class="tts-icon">🔊</span> <span>${t.listenWeather}</span>
+              <span class="tts-icon">${UI_ICONS.speaker}</span> <span>${t.listenWeather}</span>
             </button>
             <button class="btn btn-sm btn-wa" onclick="shareWhatsApp('single')">
               ${WA_SHARE_ICON} <span>${t.shareWhatsApp}</span>
             </button>
             <button class="btn btn-sm" onclick="selectMode('radar')">
-              <span>🗺️</span> <span>${t.mRadar}</span>
+              ${UI_ICONS.radar} <span>${t.mRadar}</span>
             </button>
           </div>
         </div>
@@ -3004,7 +3021,7 @@
           <div class="mode-hero-top">
             <div>
               <div style="font-size:1.35rem; font-weight:800; color:#fff;">${t.packingHeading}</div>
-              <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">📍 ${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.tripOutlook}</div>
+              <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.tripOutlook}</div>
             </div>
             <button class="btn btn-sm btn-wa" onclick="shareWhatsApp('packer')">
               ${WA_SHARE_ICON} <span>${t.shareWhatsApp}</span>
@@ -3028,33 +3045,33 @@
       const t = I18N[lang] || I18N.en;
 
       const irrigBadges = {
-        PAUSE: ["badge-pause", "⛔ PAUSE"],
-        IRRIGATE: ["badge-irrigate", "💧 IRRIGATE"],
-        LIGHT: ["badge-caution", "💧 LIGHT EVENING"],
-        NORMAL: ["badge-normal", "✅ NORMAL"]
+        PAUSE: ["badge-pause", "PAUSE"],
+        IRRIGATE: ["badge-irrigate", "IRRIGATE"],
+        LIGHT: ["badge-caution", "LIGHT EVENING"],
+        NORMAL: ["badge-normal", "NORMAL"]
       };
       const [iCls, iLbl] = irrigBadges[f.irrig_status] || ["badge-normal", f.irrig_status];
 
       const sprayBadges = {
-        NO: ["badge-pause", "⛔ DO NOT SPRAY"],
-        DELAY: ["badge-caution", "⚠️ DELAY"],
-        IDEAL: ["badge-ideal", "✅ IDEAL WINDOW"],
-        CAUTION: ["badge-caution", "⚠️ CAUTION"]
+        NO: ["badge-pause", "DO NOT SPRAY"],
+        DELAY: ["badge-caution", "DELAY"],
+        IDEAL: ["badge-ideal", "IDEAL WINDOW"],
+        CAUTION: ["badge-caution", "CAUTION"]
       };
       const [sCls, sLbl] = sprayBadges[f.spray_status] || ["badge-caution", f.spray_status];
 
-      const stressHtml = (f.stress_alerts || []).map(a => `<div class="checklist-item"><span style="font-size:1rem;">⚠️</span><div>${esc(a)}</div></div>`).join("");
+      const stressHtml = (f.stress_alerts || []).map(a => `<div class="checklist-item"><span class="check-icon">${UI_ICONS.alert}</span><div>${esc(a)}</div></div>`).join("");
 
       document.getElementById("farmerOutput").innerHTML = `
         <div class="hero">
           <div class="mode-hero-top">
             <div>
               <div style="font-size:1.35rem; font-weight:800; color:#fff;">${t.kisanHeading}</div>
-              <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">📍 ${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.agriSupport}</div>
+              <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.agriSupport}</div>
             </div>
             <div class="mode-hero-actions">
               <button class="btn btn-sm btn-tts" onclick="speakText(getFarmerSpeechText())">
-                <span class="tts-icon">🔊</span> <span>${t.listenKisan}</span>
+                <span class="tts-icon">${UI_ICONS.speaker}</span> <span>${t.listenKisan}</span>
               </button>
               <button class="btn btn-sm btn-wa" onclick="shareWhatsApp('farmer')">
                 ${WA_SHARE_ICON} <span>${t.shareWhatsApp}</span>
@@ -3098,7 +3115,7 @@
             <div class="mode-hero-top">
               <div>
                 <div style="font-size:1.35rem; font-weight:800; color:#fff;">${t.alertMonitorHeading}</div>
-                <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">📍 ${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.safetyDashboard}</div>
+                <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.safetyDashboard}</div>
               </div>
               <button class="btn btn-sm btn-wa" onclick="shareWhatsApp('alert')">
                 ${WA_SHARE_ICON} <span>${t.shareWhatsApp}</span>
@@ -3120,8 +3137,8 @@
           const borderStyle = h.severity === "CRITICAL" ? "rgba(239, 68, 68, 0.45)" : "rgba(245, 158, 11, 0.4)";
           return `
             <div class="mode-card" style="border-color:${borderStyle};">
-              <div class="mode-title"><span>${esc(h.icon)} ${esc(h.type)}</span>${sevBadge}</div>
-              <div style="margin-top:10px; font-size:0.95rem; font-weight:700; color:#f8fafc;">⚠️ ${esc(h.headline)}</div>
+              <div class="mode-title"><span>${esc(h.type)}</span>${sevBadge}</div>
+              <div style="margin-top:10px; font-size:0.95rem; font-weight:700; color:#f8fafc;">${esc(h.headline)}</div>
               <div style="margin-top:8px; font-size:0.92rem; color:#cbd5e1; line-height:1.5; background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:12px;">
                 ${t.safetyAction} ${esc(h.action)}
               </div>
@@ -3134,14 +3151,14 @@
             <div class="mode-hero-top">
               <div>
                 <div style="font-size:1.35rem; font-weight:800; color:#fff;">${t.alertMonitorHeading}</div>
-                <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">📍 ${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.safetyDashboard}</div>
+                <div style="font-size:0.92rem; color:#cbd5e1; margin-top:2px;">${esc(w.name)}${w.country ? ", " + esc(w.country) : ""} • ${t.safetyDashboard}</div>
               </div>
               <button class="btn btn-sm btn-wa" onclick="shareWhatsApp('alert')">
                 ${WA_SHARE_ICON} <span>${t.shareWhatsApp}</span>
               </button>
             </div>
           </div>
-          <div class="banner b-alert" style="font-size:1rem;">🚨 <b>${a.count} Hazard(s) Active!</b></div>
+          <div class="banner b-alert" style="font-size:1rem;"><b>${a.count} Hazard(s) Active</b></div>
           ${hazardsHtml}
         `;
       }
@@ -3149,8 +3166,8 @@
 
     function showFriendlyWeatherError(targetId, err, fallbackMsg) {
       const msg = (typeof navigator !== "undefined" && navigator.onLine === false)
-        ? "📶 You appear to be offline. Please check your mobile data or Wi-Fi connection and try again."
-        : (err && err.isNotFound ? `❌ ${err.message}` : fallbackMsg);
+        ? "You appear to be offline. Please check your mobile data or Wi-Fi connection and try again."
+        : (err && err.isNotFound ? err.message : fallbackMsg);
       document.getElementById(targetId).innerHTML = `<div class="banner b-alert">${esc(msg)}</div>`;
     }
 
@@ -3220,7 +3237,7 @@
             if (apiErr.name === "AbortError") throw apiErr;
           }
           if (!d) d = await fetchOpenMeteoDirectIP(currentAbortCtrl.signal);
-          d.source = "🌐 Auto-Detected (IP)";
+          d.source = "Auto-Detected (IP)";
           cityInputEl.value = d.name;
           syncClearBtn();
           saveRecent(d.name);
@@ -3245,7 +3262,7 @@
               if (apiErr.name === "AbortError") throw apiErr;
             }
             if (!d) d = await fetchOpenMeteoDirectWeather({ lat: Number(lat), lon: Number(lon), signal: currentAbortCtrl.signal });
-            d.source = "📡 Exact Browser GPS";
+            d.source = "Exact Browser GPS";
             cityInputEl.value = d.name;
             syncClearBtn();
             saveRecent(d.name);
@@ -3265,13 +3282,13 @@
       const t = I18N[lang] || I18N.en;
       const items = data.results || [];
       if (!items.length) {
-        document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">❌ No matching cities found.</div>`;
+        document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">No matching cities found.</div>`;
         return;
       }
       const warm = items.reduce((a, b) => (b.temp > a.temp ? b : a));
       const cool = items.reduce((a, b) => (b.temp < a.temp ? b : a));
       const humid = items.reduce((a, b) => (b.humidity > a.humidity ? b : a));
-      const missingHtml = (data.missing || []).map((m) => `<div class="banner b-warn">⚠️ '${esc(m)}' not found</div>`).join("");
+      const missingHtml = (data.missing || []).map((m) => `<div class="banner b-warn">'${esc(m)}' not found</div>`).join("");
 
       document.getElementById("compareOutput").innerHTML = `
         ${missingHtml}
@@ -3283,7 +3300,7 @@
         ${items.map((w) => {
           const [aqiTxt, aqiCol] = aqiMeta(w.aqi);
           const alertsList = w.alerts || [];
-          const alertsHtml = alertsList.map((a) => `<div style="color:#fca5a5; font-size:0.82rem; margin-top:4px;">🚨 ${esc(a)}</div>`).join("");
+          const alertsHtml = alertsList.map((a) => `<div style="color:#fca5a5; font-size:0.82rem; margin-top:4px;">${esc(a)}</div>`).join("");
           return `<div class="cmp-card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div>
@@ -3293,11 +3310,11 @@
               <div style="font-size:1.65rem; font-weight:800;">${fmtT(w.temp)}</div>
             </div>
             <div>
-              <span class="tag">💧 ${w.humidity}%</span>
-              <span class="tag">🌧️ ${w.rain_prob}%</span>
-              <span class="tag" style="color:${aqiCol};">😷 ${esc(aqiTxt)}</span>
-              <span class="tag">🌅 ${esc(w.sunrise)}</span>
-              <span class="tag">🌇 ${esc(w.sunset)}</span>
+              <span class="tag">Humidity ${w.humidity}%</span>
+              <span class="tag">Rain ${w.rain_prob}%</span>
+              <span class="tag" style="color:${aqiCol};">AQI ${esc(aqiTxt)}</span>
+              <span class="tag">Sunrise ${esc(w.sunrise)}</span>
+              <span class="tag">Sunset ${esc(w.sunset)}</span>
             </div>
             ${alertsHtml}
           </div>`;
@@ -3308,7 +3325,7 @@
     async function loadCompare() {
       const raw = document.getElementById("compareInput").value;
       const t = I18N[lang] || I18N.en;
-      document.getElementById("compareOutput").innerHTML = `<div class="loader">⚡ Parallel fetching...</div>`;
+      document.getElementById("compareOutput").innerHTML = `<div class="loader">Comparing cities...</div>`;
       try {
         let data = null;
         try {
@@ -3316,7 +3333,7 @@
           if (resp.ok) {
             data = resp.data;
           } else if (resp.status === 400 && resp.data && resp.data.error) {
-            document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">❌ ${esc(resp.data.error)}</div>`;
+            document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">${esc(resp.data.error)}</div>`;
             return;
           }
         } catch {}
@@ -3324,7 +3341,7 @@
         if (!data) {
           const cities = raw.split(",").map(s => s.trim()).filter(Boolean).slice(0, 5);
           if (!cities.length) {
-            document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">❌ Provide 1 to 5 cities separated by commas.</div>`;
+            document.getElementById("compareOutput").innerHTML = `<div class="banner b-alert">Provide 1 to 5 cities separated by commas.</div>`;
             return;
           }
           const settled = await Promise.all(cities.map(async (c) => {
