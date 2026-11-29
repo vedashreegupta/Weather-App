@@ -34,8 +34,16 @@ async def asgi_request(asgi_app, method="GET", path="/", query="", body=b"", hea
     status_code = [200]
     response_headers = [{}]
 
+    request_sent = False
+    done_event = asyncio.Event()
+
     async def receive():
-        return {"type": "http.request", "body": body, "more_body": False}
+        nonlocal request_sent
+        if not request_sent:
+            request_sent = True
+            return {"type": "http.request", "body": body, "more_body": False}
+        await done_event.wait()
+        return {"type": "http.disconnect"}
 
     async def send(message):
         if message["type"] == "http.response.start":
@@ -43,6 +51,8 @@ async def asgi_request(asgi_app, method="GET", path="/", query="", body=b"", hea
             response_headers[0] = {k.decode("latin1"): v.decode("latin1") for k, v in message.get("headers", [])}
         elif message["type"] == "http.response.body":
             response_body.append(message.get("body", b""))
+            if not message.get("more_body", False):
+                done_event.set()
 
     await asgi_app(req_scope, receive, send)
     return status_code[0], response_headers[0], b"".join(response_body)
@@ -139,7 +149,23 @@ class TestCloudApiRoutes(unittest.TestCase):
     def test_api_city_search(self):
         status, _, raw = run_async(asgi_request(app, "GET", "/api/city-search", query="q=Pu"))
         self.assertEqual(status, 200)
-        self.assertIn("results", json.loads(raw.decode("utf-8")))
+        payload = json.loads(raw.decode("utf-8"))
+        self.assertIn("results", payload)
+        self.assertGreaterEqual(len(payload["results"]), 1)
+        first = payload["results"][0]
+        self.assertEqual(first.get("name"), "Pune")
+        self.assertIn("country", first)
+
+    def test_mobile_city_search_and_original_features_in_html(self):
+        status, _, raw = run_async(asgi_request(app, "GET", "/"))
+        self.assertEqual(status, 200)
+        html = raw.decode("utf-8")
+        self.assertIn('id="citySearchForm"', html)
+        self.assertIn('id="clearSearchBtn"', html)
+        self.assertIn('enterkeyhint="search"', html)
+        self.assertIn('id="topInstallBtn"', html)
+        self.assertIn('id="topNotifBtn"', html)
+        self.assertIn('chooseSuggestion(', html)
 
 
 if __name__ == "__main__":

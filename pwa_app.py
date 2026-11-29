@@ -175,8 +175,11 @@ async def api_weather(request):
             return JSONResponse(cached)
 
         async with _CONCURRENCY_SEMAPHORE:
-            # Check Radar forward geocoding first if available
-            radar_loc = await anyio.to_thread.run_sync(radar_client.radar_forward_geocode, city)
+            # Check Radar forward geocoding first only when Radar API key is configured
+            if radar_client.is_radar_configured():
+                radar_loc = await anyio.to_thread.run_sync(radar_client.radar_forward_geocode, city)
+            else:
+                radar_loc = None
             if radar_loc and "lat" in radar_loc and "lon" in radar_loc:
                 w = await anyio.to_thread.run_sync(
                     fetch_weather_by_coords,
@@ -268,10 +271,10 @@ async def api_city_search(request):
     if not q or len(q) < 2:
         return JSONResponse({"results": []})
     try:
-        # Use Radar autocomplete first
-        suggestions = await anyio.to_thread.run_sync(radar_client.radar_autocomplete, q, 6)
-        if not suggestions:
-            suggestions = await anyio.to_thread.run_sync(search_city_suggestions, q)
+        # Use local + Radar/Open-Meteo unified city suggestion engine
+        suggestions = await anyio.to_thread.run_sync(search_city_suggestions, q)
+        if not suggestions and radar_client.is_radar_configured():
+            suggestions = await anyio.to_thread.run_sync(radar_client.radar_autocomplete, q, 6)
         return JSONResponse({"results": suggestions})
     except Exception as e:
         return JSONResponse({"results": [], "error": str(e)})

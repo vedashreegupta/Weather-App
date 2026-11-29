@@ -132,13 +132,13 @@ class NoInternetError(Exception):
     """Raised when network/internet connection is unavailable."""
 
 
-def fetch_json(url, retries=2):
+def fetch_json(url, retries=2, timeout=8):
     """Fetch JSON data from an API URL with simple retry logic."""
     last_err = None
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "SmartWeatherCLI/1.0"})
-            with urllib.request.urlopen(req, timeout=8) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.loads(response.read().decode())
         except (urllib.error.URLError, TimeoutError) as err:
             last_err = err
@@ -703,12 +703,12 @@ def search_city_suggestions(query, count=6):
 
     local_results = starts_matches + contains_matches
 
-    # 2. Query Open-Meteo Geocoding if network is reachable and merge
+    # 2. Query Open-Meteo Geocoding if network is reachable and merge (short timeout so autocomplete stays snappy)
     online_results = []
     try:
         encoded = urllib.parse.quote(query.strip())
         url = f"https://geocoding-api.open-meteo.com/v1/search?name={encoded}&count={count}&language=en&format=json"
-        data = fetch_json(url, retries=1)
+        data = fetch_json(url, retries=0, timeout=2.0)
         results = data.get("results", [])
         for r in results:
             r_name = r.get("name", "")

@@ -65,6 +65,7 @@ def radar_autocomplete(query, limit=6):
             for item in data["addresses"][:limit]:
                 city = item.get("city") or item.get("locality") or item.get("county") or item.get("name")
                 country = item.get("country") or item.get("countryCode") or ""
+                country_code = (item.get("countryCode") or "").upper()
                 state = item.get("state") or item.get("administrativeArea") or ""
                 lat = item.get("latitude")
                 lon = item.get("longitude")
@@ -73,10 +74,13 @@ def radar_autocomplete(query, limit=6):
                     results.append({
                         "name": city,
                         "country": country,
+                        "admin1": state,
                         "state": state,
+                        "country_code": country_code,
                         "lat": round(float(lat), 4),
                         "lon": round(float(lon), 4),
                         "formatted": formatted,
+                        "display": formatted,
                         "source": "Radar API"
                     })
             if results:
@@ -90,13 +94,17 @@ def radar_autocomplete(query, limit=6):
             data = json.loads(resp.read().decode("utf-8"))
             results = []
             for item in data.get("results", []):
+                disp = ", ".join(p for p in (item.get("name", ""), item.get("admin1", ""), item.get("country", "")) if p)
                 results.append({
                     "name": item.get("name", ""),
                     "country": item.get("country", ""),
+                    "admin1": item.get("admin1", ""),
                     "state": item.get("admin1", ""),
+                    "country_code": (item.get("country_code") or "").upper(),
                     "lat": round(float(item.get("latitude", 0.0)), 4),
                     "lon": round(float(item.get("longitude", 0.0)), 4),
-                    "formatted": f"{item.get('name', '')}, {item.get('admin1', '')}, {item.get('country', '')}".strip(", "),
+                    "formatted": disp,
+                    "display": disp,
                     "source": "Open-Meteo (Fallback)"
                 })
             return results

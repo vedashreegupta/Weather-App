@@ -16,7 +16,8 @@
     :root {
       --bg: radial-gradient(circle at 80% 10%, rgba(251, 191, 36, 0.22), transparent 45%), linear-gradient(160deg, #0b132b 0%, #1c2541 50%, #0f172a 100%);
       --glass: rgba(255, 255, 255, 0.07);
-      --glass-hover: rgba(255, 255, 255, 0.12);
+      --glass-hover: rgba(255, 255, 255, 0.13);
+      --glass-card: rgba(15, 23, 42, 0.55);
       --border: rgba(255, 255, 255, 0.14);
       --border-accent: rgba(96, 165, 250, 0.45);
       --text: #f8fafc;
@@ -24,94 +25,127 @@
       --primary: #3b82f6;
       --primary-light: #60a5fa;
       --sidebar-w: 285px;
+      --tap-min: 44px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
+      min-height: -webkit-fill-available;
       padding: 0;
       transition: background 0.5s ease;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body.drawer-open {
+      overflow: hidden !important;
+      touch-action: none !important;
     }
 
     .app-layout {
       display: flex;
       min-height: 100vh;
       width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      position: relative;
     }
 
+    /* Mobile Drawer Backdrop */
     .drawer-backdrop {
-      display: none;
+      display: block;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      z-index: 990;
+      background: rgba(7, 12, 26, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 9998;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      touch-action: manipulation;
     }
     .drawer-backdrop.open {
-      display: block;
       opacity: 1;
+      pointer-events: auto;
     }
 
     /* Sidebar / Side Menu */
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: rgba(13, 20, 38, 0.88);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       border-right: 1px solid var(--border);
-      padding: 20px 16px;
+      padding: 22px 18px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 16px;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
       z-index: 1000;
-      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 10px 0 32px rgba(0, 0, 0, 0.3);
       scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
     }
 
     .sidebar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .brand {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #fff 0%, #93c5fd 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
     .close-drawer-btn {
       display: none;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
       color: #cbd5e1;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1rem;
+      width: 40px;
+      height: 40px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 1.15rem;
       cursor: pointer;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      touch-action: manipulation;
     }
-    .close-drawer-btn:hover { background: rgba(239, 68, 68, 0.3); color: #fff; }
+    .close-drawer-btn:active {
+      transform: scale(0.92);
+      background: rgba(239, 68, 68, 0.32);
+      color: #fff;
+    }
 
     .sidebar-section {
       display: flex;
@@ -244,28 +278,58 @@
       align-items: center;
       margin-bottom: 16px;
       gap: 12px;
+      min-width: 0;
     }
     .topbar-left {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
     .hamburger-btn {
       display: none;
-      background: var(--glass);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
       color: #fff;
       border-radius: 12px;
-      padding: 8px 14px;
+      padding: 8px 12px;
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      min-height: 42px;
+      min-width: 44px;
+      touch-action: manipulation;
+      user-select: none;
     }
-    .hamburger-btn:hover { background: rgba(59, 130, 246, 0.3); }
+    .hamburger-btn:hover {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: rgba(96, 165, 250, 0.55);
+    }
+    .hamburger-btn:active {
+      transform: scale(0.95);
+    }
+    .hamburger-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3.5px;
+      width: 17px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+    .hamburger-icon span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 99px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
 
     .active-mode-badge {
       font-size: 1.22rem;
@@ -275,11 +339,16 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .top-actions {
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -292,19 +361,24 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      min-height: 38px;
+      touch-action: manipulation;
+      user-select: none;
     }
     .btn:hover { background: rgba(59, 130, 246, 0.28); border-color: rgba(96, 165, 250, 0.55); transform: translateY(-1px); }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { transform: scale(0.96); }
 
     .btn-sm {
       padding: 6px 11px;
       font-size: 0.8rem;
       border-radius: 10px;
+      min-height: 34px;
     }
     .btn-pin {
       background: rgba(251, 191, 36, 0.15);
@@ -342,11 +416,17 @@
     }
 
     /* Search Box & Auto-Suggestions Dropdown */
+    #locationControls {
+      position: relative;
+      z-index: 600;
+    }
     .search-row {
       display: flex;
       gap: 8px;
       margin-bottom: 10px;
       position: relative;
+      z-index: 610;
+      align-items: center;
     }
     .search-wrapper {
       position: relative;
@@ -361,9 +441,46 @@
       padding: 11px 14px;
       color: #fff;
       font: inherit;
-      font-size: 0.95rem;
+      font-size: 16px; /* Prevents iOS auto-zoom on input focus */
+      height: 44px;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #cityInput {
+      padding-right: 38px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #cityInput::-webkit-search-cancel-button,
+    #cityInput::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .search-clear-btn.visible {
+      display: flex;
+    }
+    .search-clear-btn:active {
+      background: rgba(239, 68, 68, 0.35);
+      color: #fff;
     }
     .input:focus { border-color: #60a5fa; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25); }
 
@@ -372,28 +489,37 @@
       top: calc(100% + 6px);
       left: 0;
       right: 0;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.98);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(96, 165, 250, 0.4);
+      border: 1px solid rgba(96, 165, 250, 0.45);
       border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
-      z-index: 1200;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      z-index: 1500;
       overflow: hidden;
-      max-height: 290px;
+      max-height: min(290px, 44vh);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     .suggestion-item {
-      padding: 11px 14px;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 14px;
+      min-height: 46px;
       cursor: pointer;
+      font: inherit;
       font-size: 0.9rem;
+      text-align: left;
       color: #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       transition: background 0.15s ease;
+      touch-action: manipulation;
     }
     .suggestion-item:last-child { border-bottom: none; }
     .suggestion-item:hover, .suggestion-item.active {
@@ -409,6 +535,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
     }
     .chips-label {
       font-size: 0.74rem;
@@ -420,12 +547,24 @@
       align-items: center;
       gap: 6px;
     }
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 3px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
     .chip {
       padding: 6px 12px;
       font-size: 0.82rem;
       border-radius: 12px;
       cursor: pointer;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      touch-action: manipulation;
     }
     .chip-fav {
       background: rgba(251, 191, 36, 0.14);
@@ -630,24 +769,191 @@
     .hidden { display: none !important; }
     .loader { text-align: center; padding: 28px; color: #93c5fd; font-weight: 600; }
 
+    /* -------------------------------------------------------------
+       MOBILE FIRST RESPONSIVE SYSTEM (320px to 859px)
+    ------------------------------------------------------------- */
     @media (max-width: 859px) {
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
-        width: 295px;
-        max-width: 85vw;
+        width: 310px;
+        max-width: 86vw;
+        height: 100vh;
+        height: -webkit-fill-available;
         border-radius: 0 24px 24px 0;
         transform: translateX(-100%);
-        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-        z-index: 1000;
+        transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 9999;
+        box-shadow: 16px 0 48px rgba(0, 0, 0, 0.6);
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+        padding: max(20px, env(safe-area-inset-top, 20px)) 16px max(20px, env(safe-area-inset-bottom, 20px));
+        will-change: transform;
       }
-      .sidebar.open { transform: translateX(0); }
-      .close-drawer-btn { display: flex; }
-      .hamburger-btn { display: inline-flex; }
-      .main-content { padding: 16px 14px 48px; }
-      .radar-map { height: 320px; }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .close-drawer-btn {
+        display: flex;
+      }
+      .hamburger-btn {
+        display: inline-flex;
+      }
+      .main-content {
+        padding: 16px 14px 48px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .radar-container {
+        padding: 14px;
+        border-radius: 20px;
+      }
+      .radar-map {
+        height: clamp(260px, 42vh, 360px);
+        border-radius: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .topbar-left {
+        gap: 8px;
+      }
+      .active-mode-badge {
+        font-size: 1.05rem;
+        max-width: 150px;
+      }
+      .top-actions {
+        gap: 6px;
+      }
+      .top-actions .btn {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+        border-radius: 11px;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .tile {
+        padding: 11px 12px;
+        border-radius: 16px;
+      }
+      .tile-val {
+        font-size: 1.12rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-content {
+        padding: 12px 10px 44px;
+      }
+      .active-mode-badge {
+        font-size: 0.98rem;
+        max-width: 130px;
+      }
+      .hero {
+        padding: 16px 14px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+      }
+      .city-title {
+        font-size: 1.25rem;
+      }
+      .hero-icon-art {
+        width: 72px;
+        height: 72px;
+      }
+      .weather-art-svg {
+        width: 70px;
+        height: 70px;
+      }
+      .hero-temp {
+        font-size: clamp(2.8rem, 12vw, 3.5rem);
+        margin: 8px 0 4px;
+      }
+      .hero-feels {
+        font-size: 0.82rem;
+      }
+      .hero-actions {
+        gap: 6px;
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+      .hero-actions .btn {
+        flex: 1 1 calc(33.333% - 6px);
+        padding: 8px 6px;
+        font-size: 0.78rem;
+        min-width: 75px;
+      }
+      .search-row {
+        gap: 6px;
+      }
+      .input {
+        font-size: 16px !important; /* Critical: stops iOS zoom */
+        padding: 10px 12px;
+        height: 44px;
+      }
+      #searchBtn {
+        min-width: 44px;
+        height: 44px;
+        padding: 0 12px;
+      }
+      #gpsBtn {
+        height: 44px;
+        padding: 0 10px;
+        font-size: 0.82rem;
+      }
+      #tab-compare .search-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+      #tab-compare .search-row .btn {
+        width: 100%;
+        height: 44px;
+      }
+      .radar-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .main-content {
+        padding: 10px 8px 40px;
+      }
+      .active-mode-badge {
+        font-size: 0.92rem;
+        max-width: 96px;
+      }
+      .btn-label-hide-xs {
+        display: none; /* Keeps topbar compact while preserving Alerts & Install buttons */
+      }
+      .top-actions .btn {
+        padding: 6px 8px;
+        font-size: 0.74rem;
+      }
+      .hamburger-btn {
+        padding: 7px 9px;
+        font-size: 0.82rem;
+      }
+      #gpsBtn .gps-text {
+        display: none; /* Shows 📍 icon only on 320px */
+      }
+      .tile {
+        padding: 9px 8px;
+      }
+      .tile-lbl {
+        font-size: 0.66rem;
+      }
+      .tile-val {
+        font-size: 1rem;
+      }
     }
   
     /* -------------------------------------------------------------
@@ -815,13 +1121,19 @@
       </div>
       <div class="topbar">
         <div class="topbar-left">
-          <button id="hamburgerBtn" class="hamburger-btn" onclick="toggleSidebar(true)">
-            <span>☰</span> <span id="lblMenu">Menu</span>
+          <button id="hamburgerBtn" class="hamburger-btn" onclick="toggleSidebar(true)" aria-label="Open navigation menu">
+            <span class="hamburger-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+            <span id="lblMenu">Menu</span>
           </button>
           <div id="activeModeTitle" class="active-mode-badge">📍 Single Place</div>
         </div>
         <div class="top-actions">
-          <button id="topNotifBtn" class="btn" onclick="togglePushNotifications()" title="Push Weather Alerts">🔔 Alerts</button>
+          <button id="topInstallBtn" class="btn" onclick="triggerPwaInstall()" style="display:none;" title="Install App">📲 <span class="btn-label-hide-xs">Install</span></button>
+          <button id="topNotifBtn" class="btn" onclick="togglePushNotifications()" title="Push Weather Alerts">🔔 <span class="btn-label-hide-xs">Alerts</span></button>
           <button id="topUnitBtn" class="btn" onclick="toggleUnit()" title="Toggle °C / °F">°C ⇄ °F</button>
           <button id="topLangBtn" class="btn" onclick="cycleLanguage()" title="Cycle Language">🌐 EN</button>
         </div>
@@ -829,14 +1141,15 @@
 
       <!-- Search bar with Live Auto-Suggestions -->
       <div id="locationControls">
-        <div class="search-row">
+        <form id="citySearchForm" class="search-row" action="javascript:void(0)" novalidate>
           <div class="search-wrapper">
-            <input id="cityInput" class="input" type="text" value="Pune" placeholder="Search city with auto-complete (e.g. Pune, Tokyo)..." autocomplete="off" />
-            <div id="searchSuggestions" class="suggestions-dropdown hidden"></div>
+            <input id="cityInput" class="input" type="search" inputmode="search" enterkeyhint="search" value="Pune" placeholder="Search city with auto-complete (e.g. Pune, Tokyo)..." autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" />
+            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search">✕</button>
+            <div id="searchSuggestions" class="suggestions-dropdown hidden" role="listbox" aria-label="City suggestions"></div>
           </div>
-          <button id="searchBtn" class="btn">🔎</button>
-          <button id="gpsBtn" class="btn">📍 GPS</button>
-        </div>
+          <button type="submit" id="searchBtn" class="btn" aria-label="Search city">🔎</button>
+          <button type="button" id="gpsBtn" class="btn" aria-label="Current location GPS">📍 <span class="gps-text">GPS</span></button>
+        </form>
 
         <!-- Chips Section: Favorites ⭐ & Recent -->
         <div class="chips-section">
@@ -1368,46 +1681,102 @@
        FEATURE 1: Search Auto-Suggestions
     ------------------------------------------------------------- */
     let searchDebounceTimer = null;
+    let searchSuggestAbortCtrl = null;
     const cityInputEl = document.getElementById("cityInput");
     const suggBoxEl = document.getElementById("searchSuggestions");
+    const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+    const citySearchFormEl = document.getElementById("citySearchForm");
+
+    function syncClearBtn() {
+      if (clearSearchBtnEl) {
+        clearSearchBtnEl.classList.toggle("visible", cityInputEl.value.trim().length > 0);
+      }
+    }
+    syncClearBtn();
+
+    if (clearSearchBtnEl) {
+      clearSearchBtnEl.addEventListener("click", () => {
+        cityInputEl.value = "";
+        syncClearBtn();
+        clearTimeout(searchDebounceTimer);
+        if (searchSuggestAbortCtrl) searchSuggestAbortCtrl.abort();
+        suggBoxEl.classList.add("hidden");
+        suggBoxEl.innerHTML = "";
+        cityInputEl.focus();
+      });
+    }
+
+    async function fetchAndRenderSuggestions(q) {
+      if (searchSuggestAbortCtrl) searchSuggestAbortCtrl.abort();
+      searchSuggestAbortCtrl = new AbortController();
+      try {
+        const res = await fetch(`/api/city-search?q=${encodeURIComponent(q)}`, { signal: searchSuggestAbortCtrl.signal });
+        const data = await res.json();
+        const items = data.results || [];
+        if (!items.length || cityInputEl.value.trim().length < 2) {
+          suggBoxEl.classList.add("hidden");
+          return;
+        }
+        suggBoxEl.innerHTML = items.map(it => {
+          const region = it.admin1 || it.state || "";
+          return `
+            <button type="button" class="suggestion-item" role="option" data-city="${esc(it.name)}">
+              <div>
+                <span class="sugg-city">📍 ${esc(it.name)}</span>
+                <span class="sugg-region">${region ? esc(region) + ", " : ""}${esc(it.country || "")}</span>
+              </div>
+              <span style="font-size:0.75rem; color:#60a5fa; font-weight:700;">${esc(it.country_code || "")}</span>
+            </button>
+          `;
+        }).join("");
+        suggBoxEl.classList.remove("hidden");
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        suggBoxEl.classList.add("hidden");
+      }
+    }
 
     cityInputEl.addEventListener("input", (e) => {
+      syncClearBtn();
       const q = e.target.value.trim();
       clearTimeout(searchDebounceTimer);
       if (q.length < 2) {
+        if (searchSuggestAbortCtrl) searchSuggestAbortCtrl.abort();
         suggBoxEl.classList.add("hidden");
         return;
       }
-      searchDebounceTimer = setTimeout(async () => {
-        try {
-          const res = await fetch(`/api/city-search?q=${encodeURIComponent(q)}`);
-          const data = await res.json();
-          const items = data.results || [];
-          if (!items.length) {
-            suggBoxEl.classList.add("hidden");
-            return;
-          }
-          suggBoxEl.innerHTML = items.map(it => `
-            <div class="suggestion-item" onclick="chooseSuggestion('${esc(it.name)}')">
-              <div>
-                <span class="sugg-city">📍 ${esc(it.name)}</span>
-                <span class="sugg-region">${it.admin1 ? esc(it.admin1) + ", " : ""}${esc(it.country)}</span>
-              </div>
-              <span style="font-size:0.75rem; color:#60a5fa; font-weight:700;">${esc(it.country_code || "")}</span>
-            </div>
-          `).join("");
-          suggBoxEl.classList.remove("hidden");
-        } catch {
-          suggBoxEl.classList.add("hidden");
-        }
-      }, 250);
+      searchDebounceTimer = setTimeout(() => fetchAndRenderSuggestions(q), 220);
+    });
+
+    // Prevent input blur before suggestion tap/click completes
+    suggBoxEl.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".suggestion-item")) {
+        e.preventDefault();
+      }
+    });
+
+    suggBoxEl.addEventListener("click", (e) => {
+      const item = e.target.closest(".suggestion-item");
+      if (item && item.dataset.city) {
+        chooseSuggestion(item.dataset.city);
+      }
     });
 
     function chooseSuggestion(cityName) {
+      clearTimeout(searchDebounceTimer);
+      if (searchSuggestAbortCtrl) searchSuggestAbortCtrl.abort();
       cityInputEl.value = cityName;
+      syncClearBtn();
       suggBoxEl.classList.add("hidden");
+      cityInputEl.blur();
       loadCity(cityName);
     }
+
+    document.addEventListener("pointerdown", (e) => {
+      if (!cityInputEl.contains(e.target) && !suggBoxEl.contains(e.target)) {
+        suggBoxEl.classList.add("hidden");
+      }
+    });
 
     document.addEventListener("click", (e) => {
       if (!cityInputEl.contains(e.target) && !suggBoxEl.contains(e.target)) {
@@ -1706,29 +2075,6 @@
           <path d="M 38 46 A 12 12 0 0 1 58 37 A 15 15 0 0 1 77 44 A 10 10 0 0 1 74 58 L 38 58 A 10 10 0 0 1 38 46 Z" fill="url(#cloudBack)" style="animation: cloud-back 5s ease-in-out infinite;"/>
           <path d="M 24 58 A 14 14 0 0 1 48 47 A 18 18 0 0 1 70 55 A 12 12 0 0 1 66 71 L 24 71 A 12 12 0 0 1 24 58 Z" fill="url(#cloudFront)" style="animation: cloud-drift 4s ease-in-out infinite;"/>
         </svg>`;
-      } else { // partly (default)
-        return `<svg class="weather-art-svg" viewBox="0 0 100 100">
-          <defs>
-            <radialGradient id="sunPartly" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef08a"/>
-              <stop offset="100%" stop-color="#f59e0b"/>
-            </radialGradient>
-            <linearGradient id="cloudPartly" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#cbd5e1"/>
-            </linearGradient>
-          </defs>
-          <g>
-            <circle cx="65" cy="36" r="14" fill="url(#sunPartly)"/>
-            <line x1="65" y1="14" x2="65" y2="19" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-            <line x1="65" y1="53" x2="65" y2="58" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-            <line x1="43" y1="36" x2="48" y2="36" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-            <line x1="82" y1="36" x2="87" y2="36" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-            <line x1="50" y1="21" x2="54" y2="25" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-            <line x1="76" y1="47" x2="80" y2="51" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-          </g>
-          <path d="M 24 60 A 14 14 0 0 1 48 49 A 18 18 0 0 1 70 57 A 12 12 0 0 1 66 73 L 24 73 A 12 12 0 0 1 24 60 Z" fill="url(#cloudPartly)" style="animation: cloud-drift 4s ease-in-out infinite;"/>
-        </svg>`;
       } else if (key === "moon") {
         return `<svg class="weather-art-svg" viewBox="0 0 100 100">
           <defs>
@@ -1763,7 +2109,29 @@
           <path d="M 66 18 C 50 18 38 30 38 46 C 38 62 48 72 64 73 C 73 73 80 69 85 62 C 67 63 54 48 56 32 C 57 25 61 21 66 18 Z" fill="url(#moonCloudGrad)"/>
           <path d="M 24 60 A 14 14 0 0 1 48 49 A 18 18 0 0 1 70 57 A 12 12 0 0 1 66 73 L 24 73 A 12 12 0 0 1 24 60 Z" fill="url(#cloudNight)" style="animation: cloud-drift 4s ease-in-out infinite;"/>
         </svg>`;
-      }
+      } else { // partly (default)
+        return `<svg class="weather-art-svg" viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="sunPartly" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </radialGradient>
+            <linearGradient id="cloudPartly" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <circle cx="65" cy="36" r="14" fill="url(#sunPartly)"/>
+            <line x1="65" y1="14" x2="65" y2="19" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <line x1="65" y1="53" x2="65" y2="58" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <line x1="43" y1="36" x2="48" y2="36" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <line x1="82" y1="36" x2="87" y2="36" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="21" x2="54" y2="25" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <line x1="76" y1="47" x2="80" y2="51" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path d="M 24 60 A 14 14 0 0 1 48 49 A 18 18 0 0 1 70 57 A 12 12 0 0 1 66 73 L 24 73 A 12 12 0 0 1 24 60 Z" fill="url(#cloudPartly)" style="animation: cloud-drift 4s ease-in-out infinite;"/>
+        </svg>`;
       }
     }
 
@@ -1780,7 +2148,16 @@
       let isPulling = false;
 
       window.addEventListener("touchstart", (e) => {
-        if (window.scrollY <= 5) {
+        const sidebar = document.getElementById("appSidebar");
+        if (sidebar && sidebar.classList.contains("open")) {
+          isPulling = false;
+          return;
+        }
+        if (e.target && e.target.closest("#locationControls, #searchSuggestions, #cityInput, #radarMap, .chips, .strip, button, input, a")) {
+          isPulling = false;
+          return;
+        }
+        if (window.scrollY <= 5 && e.touches && e.touches[0]) {
           startY = e.touches[0].clientY;
           isPulling = true;
         } else {
@@ -2079,15 +2456,68 @@
     function toggleSidebar(open) {
       const sidebar = document.getElementById("appSidebar");
       const backdrop = document.getElementById("drawerBackdrop");
+      if (!sidebar || !backdrop) return;
       if (open === undefined) open = !sidebar.classList.contains("open");
       if (open) {
         sidebar.classList.add("open");
         backdrop.classList.add("open");
+        document.body.classList.add("drawer-open");
       } else {
         sidebar.classList.remove("open");
         backdrop.classList.remove("open");
+        document.body.classList.remove("drawer-open");
       }
     }
+
+    // Touch & Keyboard handlers for Mobile Drawer Navigation
+    (function initDrawerInteractions() {
+      const backdrop = document.getElementById("drawerBackdrop");
+      if (backdrop) {
+        backdrop.addEventListener("click", () => toggleSidebar(false));
+        backdrop.addEventListener("touchend", (e) => {
+          e.preventDefault();
+          toggleSidebar(false);
+        });
+      }
+
+      const sidebar = document.getElementById("appSidebar");
+      if (sidebar) {
+        let startX = 0;
+        let startY = 0;
+        sidebar.addEventListener("touchstart", (e) => {
+          if (e.touches && e.touches[0]) {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        sidebar.addEventListener("touchend", (e) => {
+          if (e.changedTouches && e.changedTouches[0]) {
+            const deltaX = startX - e.changedTouches[0].clientX;
+            const deltaY = Math.abs(startY - e.changedTouches[0].clientY);
+            // Swiped left by at least 45px with minimal vertical drift
+            if (deltaX > 45 && deltaY < 80) {
+              toggleSidebar(false);
+            }
+          }
+        }, { passive: true });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") toggleSidebar(false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 860) {
+          document.body.classList.remove("drawer-open");
+          const backdropEl = document.getElementById("drawerBackdrop");
+          if (backdropEl) backdropEl.classList.remove("open");
+        }
+        if (radarMapInstance && currentTab === "radar") {
+          radarMapInstance.invalidateSize();
+        }
+      });
+    })();
 
     function selectMode(tab) {
       currentTab = tab;
@@ -2115,6 +2545,7 @@
       }
       if (tab === "compare" && !lastCompare) loadCompare();
       toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setLanguage(newLang) {
@@ -2495,10 +2926,13 @@
 
     async function loadCity(city) {
       const t = I18N[lang] || I18N.en;
+      clearTimeout(searchDebounceTimer);
+      if (searchSuggestAbortCtrl) searchSuggestAbortCtrl.abort();
       if (currentAbortCtrl) currentAbortCtrl.abort();
       currentAbortCtrl = new AbortController();
 
       cityInputEl.value = city;
+      syncClearBtn();
       suggBoxEl.classList.add("hidden");
 
       document.getElementById("singleOutput").innerHTML = `<div class="loader">${t.loading} ${esc(city)}...</div>`;
@@ -2541,6 +2975,7 @@
           if (!r.ok) { document.getElementById("singleOutput").innerHTML = `<div class="banner b-alert">❌ ${esc(d.error)}</div>`; return; }
           d.source = "🌐 Auto-Detected (IP)";
           cityInputEl.value = d.name;
+          syncClearBtn();
           saveRecent(d.name);
           renderSingle(d);
         } catch (err) {
@@ -2558,6 +2993,7 @@
             if (!r.ok) return fallbackIP();
             d.source = "📡 Exact Browser GPS";
             cityInputEl.value = d.name;
+            syncClearBtn();
             saveRecent(d.name);
             renderSingle(d);
           } catch { fallbackIP(); }
@@ -2629,14 +3065,24 @@
       }
     }
 
-    document.getElementById("searchBtn").addEventListener("click", () => {
-      const val = cityInputEl.value.trim();
-      if (val) loadCity(val);
-    });
+    if (citySearchFormEl) {
+      citySearchFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = cityInputEl.value.trim();
+        if (val) {
+          cityInputEl.blur();
+          loadCity(val);
+        }
+      });
+    }
     cityInputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
+      if (e.key === "Enter" || e.keyCode === 13) {
+        e.preventDefault();
         const val = e.target.value.trim();
-        if (val) loadCity(val);
+        if (val) {
+          cityInputEl.blur();
+          loadCity(val);
+        }
       }
     });
     document.getElementById("gpsBtn").addEventListener("click", loadGPS);
