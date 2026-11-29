@@ -170,6 +170,7 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertIn('WA_SHARE_ICON', html)
         self.assertNotIn('🔊 Listen Weather', html)
         self.assertNotIn('<span>📲</span>', html)
+        self.assertNotIn('data-lang="es"', html)
         self.assertIn('chooseSuggestion(', html)
         self.assertIn('fetchOpenMeteoDirectWeather', html)
         self.assertNotIn('id="topInstallBtn"', html)

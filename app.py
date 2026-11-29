@@ -487,7 +487,6 @@ def aqi_info(aqi, lang="en"):
     meta = {
         "hi": [(50, "उत्कृष्ट (Good)", "#22c55e"), (100, "मध्यम (Moderate)", "#eab308"), (150, "संवेदनशील (Sensitive)", "#f97316"), (200, "अस्वस्थ (Unhealthy)", "#ef4444"), (999, "खतरनाक (Hazardous)", "#a855f7")],
         "mr": [(50, "उत्तम (Good)", "#22c55e"), (100, "मध्यम (Moderate)", "#eab308"), (150, "संवेदनशील (Sensitive)", "#f97316"), (200, "अस्वच्छ (Unhealthy)", "#ef4444"), (999, "धोकादायक (Hazardous)", "#a855f7")],
-        "es": [(50, "Buena (Good)", "#22c55e"), (100, "Moderada (Moderate)", "#eab308"), (150, "Sensible (Sensitive)", "#f97316"), (200, "Dañina (Unhealthy)", "#ef4444"), (999, "Peligrosa (Hazardous)", "#a855f7")],
         "bn": [(50, "উত্তম (Good)", "#22c55e"), (100, "মাঝারি (Moderate)", "#eab308"), (150, "সংবেদনশীল (Sensitive)", "#f97316"), (200, "অস্বাস্থ্যকর (Unhealthy)", "#ef4444"), (999, "বিপজ্জনক (Hazardous)", "#a855f7")],
         "gu": [(50, "ઉત્તમ (Good)", "#22c55e"), (100, "મધ્યમ (Moderate)", "#eab308"), (150, "સંવેદનશીલ (Sensitive)", "#f97316"), (200, "અસ્વસ્થ (Unhealthy)", "#ef4444"), (999, "જોખમી (Hazardous)", "#a855f7")],
         "en": [(50, "Good", "#22c55e"), (100, "Moderate", "#eab308"), (150, "Sensitive", "#f97316"), (200, "Unhealthy", "#ef4444"), (999, "Hazardous", "#a855f7")],
@@ -506,7 +505,6 @@ def uv_label(uv, lang="en"):
     lbls = {
         "hi": ["कम (Low)", "मध्यम (Moderate)", "उच्च (High)", "अत्यधिक उच्च (Very High)"],
         "mr": ["कमी (Low)", "मध्यम (Moderate)", "जास्त (High)", "अति तीव्र (Very High)"],
-        "es": ["Bajo (Low)", "Moderado (Moderate)", "Alto (High)", "Muy Alto (Very High)"],
         "bn": ["কম (Low)", "মাঝারি (Moderate)", "উচ্চ (High)", "খুব উচ্চ (Very High)"],
         "gu": ["ઓછો (Low)", "મધ્યમ (Moderate)", "વધુ (High)", "અતિ વધુ (Very High)"],
         "en": ["Low", "Moderate", "High", "Very High"],
@@ -527,7 +525,6 @@ def render_voice_tts(text_to_speak, lang="en"):
     btn_lbls = {
         "hi": ("बोलकर सुनें", "बोलना बंद करें"),
         "mr": ("ऐका (आवाज)", "थांबवा"),
-        "es": ("Escuchar Clima", "Detener"),
         "bn": ("আবহাওয়া শুনুন", "থামান"),
         "gu": ("હવામાન સાંભળો", "બંધ કરો"),
         "en": ("Listen Weather", "Stop"),
@@ -537,7 +534,6 @@ def render_voice_tts(text_to_speak, lang="en"):
     lang_codes = {
         "hi": "hi-IN",
         "mr": "mr-IN",
-        "es": "es-ES",
         "bn": "bn-IN",
         "gu": "gu-IN",
         "en": "en-US",
@@ -607,7 +603,6 @@ def render_whatsapp_share(share_text, lang="en"):
     wa_lbls = {
         "hi": "WhatsApp पर शेयर करें",
         "mr": "WhatsApp वर शेअर करा",
-        "es": "Compartir en WhatsApp",
         "bn": "WhatsApp এ শেয়ার করুন",
         "gu": "WhatsApp પર શેર કરો",
         "en": "Share on WhatsApp",
@@ -1498,12 +1493,11 @@ with st.sidebar:
 </div>
 """, unsafe_allow_html=True)
 
-    # 1. Multi-Language Selection (6 Popular Languages)
+    # 1. Multi-Language Selection (5 Popular Languages)
     LANG_DISPLAY = [
         ("en", "🇬🇧 English"),
         ("hi", "🇮🇳 हिंदी (Hindi)"),
         ("mr", "🚩 मराठी (Marathi)"),
-        ("es", "🇪🇸 Español (Spanish)"),
         ("bn", "🌾 বাংলা (Bengali)"),
         ("gu", "🚜 ગુજરાતી (Gujarati)"),
     ]
@@ -1523,12 +1517,11 @@ with st.sidebar:
 
     st.markdown("---")
 
-    # 2. Side Menu for Modes (Localized across all 6 languages)
+    # 2. Side Menu for Modes (Localized across all 5 languages)
     MODE_TITLES_MAP = {
         "en": ["📍 Single Place", "🎒 Travel Packer", "🌾 Farmer Mode", "🚨 Alert Mode", "🗺️ Live Radar Map", "🌍 Compare Mode"],
         "hi": ["📍 एकल स्थान (मौसम)", "🎒 यात्रा पैकिंग (Packer)", "🌾 किसान सलाह (Kisan)", "🚨 मौसम अलर्ट (Alerts)", "🗺️ लाइव रडार नक्शा (Radar)", "🌍 5 शहरों की तुलना (Compare)"],
         "mr": ["📍 एकल ठिकाण (हवामान)", "🎒 प्रवास पॅकिंग (Packer)", "🌾 शेतकरी सल्ला (Kisan)", "🚨 हवामान इशारा (Alerts)", "🗺️ थेट रडार नकाशा (Radar)", "🌍 ५ शहरांची तुलना (Compare)"],
-        "es": ["📍 Ciudad Única", "🎒 Empaque de Viaje", "🌾 Modo Agricultor", "🚨 Centro de Alertas", "🗺️ Mapa de Radar en Vivo", "🌍 Comparar 5 Ciudades"],
         "bn": ["📍 একক স্থান (আবহাওয়া)", "🎒 ভ্রমণ প্যাকিং", "🌾 কৃষক পরামর্শ", "🚨 আবহাওয়া সতর্কতা", "🗺️ লাইভ রাডার মানচিত্র", "🌍 ৫টি শহরের তুলনা"],
         "gu": ["📍 એકલ સ્થળ (હવામાન)", "🎒 યાત્રા પેકિંગ", "🌾 ખેડૂત સલાહ", "🚨 હવામાન એલર્ટ", "🗺️ લાઈવ રડાર નકશો", "🌍 5 શહેરોની સરખામણી"],
     }
@@ -1538,7 +1531,6 @@ with st.sidebar:
         "en": "📋 Navigation Menu",
         "hi": "📋 मोड मेनू (Menu)",
         "mr": "📋 मोड मेनू (Navigation)",
-        "es": "📋 Menú de Navegación",
         "bn": "📋 নেভিগেশন মেনু",
         "gu": "📋 નેવિગેશન મેનૂ",
     }

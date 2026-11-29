@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>SkyPlus Weather • 6 Languages • Live Radar • Voice • Auto-Complete</title>
+  <title>SkyPlus Weather • 5 Languages • Live Radar • Voice • Auto-Complete</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon.svg" />
@@ -1106,14 +1106,13 @@
         <button class="close-drawer-btn" onclick="toggleSidebar(false)" aria-label="Close menu">✕</button>
       </div>
 
-      <!-- Section: 6-Language Switcher -->
+      <!-- Section: 5-Language Switcher -->
       <div class="sidebar-section">
         <div class="sidebar-section-title" id="lblLang">🌐 Language / भाषा निवडा</div>
         <div class="lang-grid">
           <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
           <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
           <button class="lang-btn" data-lang="mr" onclick="setLanguage('mr')">🚩 मराठी</button>
-          <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">🇪🇸 ES</button>
           <button class="lang-btn" data-lang="bn" onclick="setLanguage('bn')">🌾 বাংলা</button>
           <button class="lang-btn" data-lang="gu" onclick="setLanguage('gu')">🚜 ગુજરાતી</button>
         </div>
@@ -1153,7 +1152,7 @@
       <!-- Sidebar Footer -->
       <div class="sidebar-footer">
         <button id="unitBtn" class="unit-btn" onclick="toggleUnit()">°C ⇄ °F</button>
-        <div class="sidebar-caption" id="lblPowered">⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 6 Languages</div>
+        <div class="sidebar-caption" id="lblPowered">⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 5 Languages</div>
       </div>
     </aside>
 
@@ -1280,7 +1279,7 @@
       moon_cloud: "radial-gradient(circle at 80% 10%, rgba(129, 140, 248, 0.22), transparent 45%), linear-gradient(160deg, #070b19 0%, #111827 50%, #050814 100%)"
     };
 
-    // Full 6-Language Localization Dictionary
+    // Full 5-Language Localization Dictionary
     const I18N = {
       en: {
         brand: "SkyPlus",
@@ -1298,7 +1297,7 @@
         gpsBtn: "📍 GPS",
         compareBtn: "✨ Compare",
         menuBtn: "Menu",
-        powered: "⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 6 Languages",
+        powered: "⚡ High-Concurrency Resilient Backend<br/>Voice • Radar • WhatsApp • 5 Languages",
         feelsLike: "Feels like",
         upcomingHours: "🕒 Upcoming Hours",
         forecast5Day: "📅 7-Day Forecast",
@@ -1360,7 +1359,7 @@
         gpsBtn: "📍 GPS",
         compareBtn: "✨ तुलना करें",
         menuBtn: "मेनू",
-        powered: "⚡ उच्च-समवर्ती रॉक-सॉलिड बैकएंड<br/>आवाज • रडार • व्हाट्सएप • 6 भाषाएं",
+        powered: "⚡ उच्च-समवर्ती रॉक-सॉलिड बैकएंड<br/>आवाज • रडार • व्हाट्सएप • 5 भाषाएं",
         feelsLike: "महसूस",
         upcomingHours: "🕒 आगामी 6 घंटे का पूर्वानुमान",
         forecast5Day: "📅 7-दिवसीय मौसम पूर्वानुमान",
@@ -1422,7 +1421,7 @@
         gpsBtn: "📍 GPS",
         compareBtn: "✨ तुलना करा",
         menuBtn: "मेनू",
-        powered: "⚡ हाय-कॉन्करन्सी सुरक्षित सिस्टीम<br/>आवाज • रडार • व्हॉट्सअ‍ॅप • ६ भाषा",
+        powered: "⚡ हाय-कॉन्करन्सी सुरक्षित सिस्टीम<br/>आवाज • रडार • व्हॉट्सअ‍ॅप • ५ भाषा",
         feelsLike: "जाणवणारे तापमान",
         upcomingHours: "🕒 पुढील ६ तासांचा अंदाज",
         forecast5Day: "📅 ७-दिवसीय हवामान अंदाज",
@@ -1468,68 +1467,6 @@
         radarSub: "वर्तमान शहरावर थेट अ‍ॅनिमेटेड रडार फ्रेम",
         radarFrame: "📡 थेट रडार वेळ"
       },
-      es: {
-        brand: "SkyPlus Clima",
-        langSection: "🌐 Idioma / Language",
-        modesSection: "📋 Menú de Navegación",
-        mSingle: "Ciudad Única",
-        mRadar: "Mapa de Radar",
-        mPacker: "Empaque de Viaje",
-        mFarmer: "Modo Agricultor",
-        mAlert: "Centro de Alertas",
-        mCompare: "Comparar Ciudades",
-        searchPlaceholder: "Buscar ciudad con autocompletar...",
-        comparePlaceholder: "Hasta 5 ciudades separadas por comas...",
-        searchBtn: "🔎",
-        gpsBtn: "📍 GPS",
-        compareBtn: "✨ Comparar",
-        menuBtn: "Menú",
-        powered: "⚡ Backend Resiliente de Alta Concurrencia<br/>Voz • Radar • WhatsApp • 6 Idiomas",
-        feelsLike: "Sensación",
-        upcomingHours: "🕒 Próximas Horas",
-        forecast5Day: "📅 Pronóstico a 7 Días",
-        humidity: "💧 Humedad",
-        rainChance: "🌧️ Prob. de Lluvia",
-        wind: "💨 Viento",
-        airQuality: "😷 Calidad del Aire",
-        uvIndex: "☀️ Índice UV",
-        sunCycle: "🌅 Ciclo Solar",
-        tripMax: "🔥 Temp. Máxima",
-        tripMin: "❄️ Temp. Mínima",
-        peakRain: "🌧️ Riesgo de Lluvia",
-        quickTip: "💡 <b>Consejo Rápido de Viaje:</b>",
-        packingHeading: "🎒 Lista de Empaque Inteligente",
-        tripOutlook: "Pronóstico de Viaje a 5 Días",
-        kisanHeading: "🌾 Asesoría Agrícola para Cultivos",
-        agriSupport: "Soporte de Decisión Agrícola",
-        tempRange5Day: "🌡️ Rango Térmico a 5 Días",
-        maxRainRisk: "🌧️ Máx. Prob. de Lluvia",
-        irrigTitle: "💧 Asesoría de Riego",
-        sprayTitle: "🚜 Fumigación y Tratamientos",
-        harvestTitle: "🌾 Cosecha y Secado",
-        stressTitle: "⚠️ Riesgos y Estrés Térmico",
-        alertMonitorHeading: "🚨 Monitor de Emergencias Severas",
-        safetyDashboard: "Panel de Seguridad",
-        allClearTitle: "✅ TODO EN ORDEN — Sin Peligros Activos",
-        safetyAction: "🛡️ <b>Acción de Seguridad:</b>",
-        warmest: "🔥 Más Cálido",
-        coolest: "❄️ Más Frío",
-        mostHumid: "💧 Más Húmedo",
-        offlineCache: "📶 Modo sin conexión (Caché)",
-        loading: "Cargando",
-        detectingGps: "📡 Detectando ubicación GPS...",
-        networkError: "❌ Error de conexión con el servidor del clima.",
-        pinCity: "⭐ Fijar Favorita",
-        unpinCity: "★ Fijada",
-        favsTitle: "⭐ CIUDADES FAVORITAS:",
-        recentsTitle: "🕒 RECIENTES:",
-        listenWeather: "Escuchar Clima",
-        listenKisan: "Escuchar Asesoría",
-        shareWhatsApp: "Compartir en WhatsApp",
-        radarTitle: "🗺️ Mapa de Radar de Lluvia y Nubes",
-        radarSub: "Radar meteorológico animado en tiempo real",
-        radarFrame: "📡 Cuadro de Radar en Vivo"
-      },
       bn: {
         brand: "স্কাইপ্লাস আবহাওয়া",
         langSection: "🌐 ভাষা নির্বাচন / Language",
@@ -1546,7 +1483,7 @@
         gpsBtn: "📍 GPS",
         compareBtn: "✨ তুলনা করুন",
         menuBtn: "মেনু",
-        powered: "⚡ হাই-কনকারেন্সি ব্যাকএন্ড<br/>ভয়েস • রাডার • হোয়াটসঅ্যাপ • ৬টি ভাষা",
+        powered: "⚡ হাই-কনকারেন্সি ব্যাকএন্ড<br/>ভয়েস • রাডার • হোয়াটসঅ্যাপ • ৫টি ভাষা",
         feelsLike: "অনুভূত তাপমাত্রা",
         upcomingHours: "🕒 আগামী ৬ ঘণ্টার পূর্বাভাস",
         forecast5Day: "📅 ৭ দিনের আবহাওয়া পূর্বাভাস",
@@ -1608,7 +1545,7 @@
         gpsBtn: "📍 GPS",
         compareBtn: "✨ સરખામણી કરો",
         menuBtn: "મેનૂ",
-        powered: "⚡ ઉચ્ચ કાર્યક્ષમ સિસ્ટમ<br/>અવાજ • રડાર • વોટ્સએપ • 6 ભાષાઓ",
+        powered: "⚡ ઉચ્ચ કાર્યક્ષમ સિસ્ટમ<br/>અવાજ • રડાર • વોટ્સએપ • 5 ભાષાઓ",
         feelsLike: "અનુભવાતું તાપમાન",
         upcomingHours: "🕒 આગામી 6 કલાકનું પૂર્વાનુમાન",
         forecast5Day: "📅 7-દિવસીય હવામાન આગાહી",
@@ -1656,7 +1593,7 @@
       }
     };
 
-    const LANG_ORDER = ["en", "hi", "mr", "es", "bn", "gu"];
+    const LANG_ORDER = ["en", "hi", "mr", "bn", "gu"];
     let unit = localStorage.getItem("sp_unit") || "C";
     let lang = localStorage.getItem("sp_lang") || "en";
     if (!I18N[lang]) lang = "en";
@@ -1689,7 +1626,6 @@
       const meta = {
         hi: [[50, "उत्कृष्ट (Good)", "#22c55e"], [100, "मध्यम (Moderate)", "#eab308"], [150, "संवेदनशील (Sensitive)", "#f97316"], [200, "अस्वस्थ (Unhealthy)", "#ef4444"], [999, "खतरनाक (Hazardous)", "#a855f7"]],
         mr: [[50, "उत्तम (Good)", "#22c55e"], [100, "मध्यम (Moderate)", "#eab308"], [150, "संवेदनशील (Sensitive)", "#f97316"], [200, "अस्वच्छ (Unhealthy)", "#ef4444"], [999, "धोकादायक (Hazardous)", "#a855f7"]],
-        es: [[50, "Buena (Good)", "#22c55e"], [100, "Moderada (Moderate)", "#eab308"], [150, "Sensible (Sensitive)", "#f97316"], [200, "Dañina (Unhealthy)", "#ef4444"], [999, "Peligrosa (Hazardous)", "#a855f7"]],
         bn: [[50, "উত্তম (Good)", "#22c55e"], [100, "মাঝারি (Moderate)", "#eab308"], [150, "সংবেদনশীল (Sensitive)", "#f97316"], [200, "অস্বাস্থ্যকর (Unhealthy)", "#ef4444"], [999, "বিপজ্জনক (Hazardous)", "#a855f7"]],
         gu: [[50, "ઉત્તમ (Good)", "#22c55e"], [100, "મધ્યમ (Moderate)", "#eab308"], [150, "સંવેદનશીલ (Sensitive)", "#f97316"], [200, "અસ્વસ્થ (Unhealthy)", "#ef4444"], [999, "જોખમી (Hazardous)", "#a855f7"]],
         en: [[50, "Good", "#22c55e"], [100, "Moderate", "#eab308"], [150, "Sensitive", "#f97316"], [200, "Unhealthy", "#ef4444"], [999, "Hazardous", "#a855f7"]],
@@ -2173,7 +2109,6 @@
       const voiceLangMap = {
         hi: "hi-IN",
         mr: "mr-IN",
-        es: "es-ES",
         bn: "bn-IN",
         gu: "gu-IN",
         en: "en-US"
@@ -2206,14 +2141,11 @@
       const w = lastSingle;
       const isHi = lang === "hi";
       const isMr = lang === "mr";
-      const isEs = lang === "es";
 
       if (isHi) {
         return `${w.name} में आज तापमान ${Math.round(w.temp)} डिग्री सेल्सियस है। आसमान में ${w.condition} है। ${w.umbrella || ""}`;
       } else if (isMr) {
         return `${w.name} येथे आज तापमान ${Math.round(w.temp)} अंश सेल्सिअस आहे. ${w.condition}. ${w.umbrella || ""}`;
-      } else if (isEs) {
-        return `El clima en ${w.name} es de ${Math.round(w.temp)} grados con ${w.condition}. ${w.umbrella || ""}`;
       }
       return `Weather in ${w.name}: Temperature is ${Math.round(w.temp)} degrees Celsius with ${w.condition}. ${w.umbrella || ""}`;
     }
@@ -2845,7 +2777,7 @@
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
-      const topBadges = { en: "🇬🇧 EN", hi: "🇮🇳 हिंदी", mr: "🚩 मराठी", es: "🇪🇸 ES", bn: "🌾 বাংলা", gu: "🚜 ગુજરાતી" };
+      const topBadges = { en: "🇬🇧 EN", hi: "🇮🇳 हिंदी", mr: "🚩 मराठी", bn: "🌾 বাংলা", gu: "🚜 ગુજરાતી" };
       document.getElementById("topLangBtn").textContent = topBadges[lang] || "🌐 EN";
 
       const t = I18N[lang] || I18N.en;
