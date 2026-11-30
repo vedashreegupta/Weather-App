@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: skypulse-weather
+    name: skyplus-weather
     env: python
     region: oregon
     plan: free

@@ -139,6 +139,7 @@ async def serve_og_image(request):
 
 async def api_weather(request):
     city = request.query_params.get("city", "").strip()
+    country_param = request.query_params.get("country", "").strip()
     lat_str = request.query_params.get("lat")
     lon_str = request.query_params.get("lon")
     lang = request.query_params.get("lang", "en").strip().lower()
@@ -147,14 +148,17 @@ async def api_weather(request):
         if lat_str is not None and lon_str is not None:
             lat = round(float(lat_str), 4)
             lon = round(float(lon_str), 4)
-            key = f"coords:{lat},{lon}:{lang}"
+            key = f"coords:{lat},{lon}:{lang}:{city.lower()}" if city else f"coords:{lat},{lon}:{lang}"
             cached = _cache_get(key)
             if cached:
                 return JSONResponse(cached)
 
             async with _CONCURRENCY_SEMAPHORE:
-                # Use Radar reverse geocoding
-                name, country = await anyio.to_thread.run_sync(radar_client.radar_reverse_geocode, lat, lon)
+                if city:
+                    name, country = city, country_param
+                else:
+                    # Use Radar reverse geocoding when only coordinates are provided (e.g. GPS)
+                    name, country = await anyio.to_thread.run_sync(radar_client.radar_reverse_geocode, lat, lon)
                 w = await anyio.to_thread.run_sync(fetch_weather_by_coords, name, country, lat, lon)
 
             payload = _enrich_weather(w, lang=lang)

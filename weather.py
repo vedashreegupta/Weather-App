@@ -788,9 +788,15 @@ def fetch_city_weather(city):
 
     # Leader thread performs the geocoding and forecast fetch
     try:
-        encoded_city = urllib.parse.quote(city.strip())
+        clean_query = city.strip()
+        encoded_city = urllib.parse.quote(clean_query)
         geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={encoded_city}&count=1"
         geo_data = fetch_json(geo_url)
+        if not geo_data.get("results") and "," in clean_query:
+            primary_city = clean_query.split(",")[0].strip()
+            if primary_city:
+                geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={urllib.parse.quote(primary_city)}&count=1"
+                geo_data = fetch_json(geo_url)
         if not geo_data.get("results"):
             flight.result = None
             return None

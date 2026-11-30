@@ -1,5 +1,5 @@
 @echo off
-title SkyPulse Weather CLI
+title SkyPlus Weather CLI
 chcp 65001 >nul
 echo.
 "C:\Users\Vedashree\AppData\Local\Programs\Python\Python314\python.exe" "%~dp0weather.py" %*

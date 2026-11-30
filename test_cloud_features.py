@@ -162,9 +162,12 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertEqual(status, 200)
         html = raw.decode("utf-8")
         self.assertIn('id="citySearchForm"', html)
+        self.assertIn('id="compareSearchForm"', html)
         self.assertIn('id="clearSearchBtn"', html)
+        self.assertIn('id="mobileBottomNav"', html)
         self.assertIn('enterkeyhint="search"', html)
         self.assertIn('id="topNotifBtn"', html)
+        self.assertIn('aria-expanded="false"', html)
         self.assertIn('SkyPlus', html)
         self.assertNotIn('SkyPulse', html)
         self.assertIn('WA_SHARE_ICON', html)
@@ -173,8 +176,33 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertNotIn('data-lang="es"', html)
         self.assertIn('chooseSuggestion(', html)
         self.assertIn('fetchOpenMeteoDirectWeather', html)
+        self.assertIn('setActiveSuggestion(', html)
         self.assertNotIn('id="topInstallBtn"', html)
         self.assertNotIn('triggerPwaInstall', html)
+
+    def test_api_weather_coords_with_explicit_city(self):
+        from unittest.mock import patch
+        import pwa_app
+        sample = {
+            "name": "London", "country": "Canada", "lat": 42.9849, "lon": -81.2453,
+            "temp": 12.0, "feels_like": 10.0, "humidity": 65, "wind": 12.0,
+            "wind_dir": 210, "wind_cardinal": "SSW", "condition": "Clear sky",
+            "icon": "☀️", "art_key": "sun", "is_day": 1, "rain_prob": 10,
+            "aqi": 35, "uv": 3.0, "sunrise": "07:15 AM", "sunset": "05:30 PM",
+            "hourly": [], "daily": [],
+        }
+        with patch.object(pwa_app, "fetch_weather_by_coords", return_value=sample) as mock_fetch, \
+             patch.object(pwa_app.radar_client, "radar_reverse_geocode") as mock_rev:
+            status, _, raw = run_async(asgi_request(
+                app, "GET", "/api/weather",
+                query="lat=42.9849&lon=-81.2453&city=London&country=Canada&lang=en"
+            ))
+        self.assertEqual(status, 200)
+        mock_rev.assert_not_called()
+        mock_fetch.assert_called_once_with("London", "Canada", 42.9849, -81.2453)
+        data = json.loads(raw.decode("utf-8"))
+        self.assertEqual(data.get("name"), "London")
+        self.assertEqual(data.get("country"), "Canada")
 
     def test_social_and_pwa_metadata(self):
         status, _, raw = run_async(asgi_request(app, "GET", "/"))
@@ -184,13 +212,14 @@ class TestCloudApiRoutes(unittest.TestCase):
             '<meta property="og:site_name" content="SkyPlus"',
             '<meta property="og:title" content="SkyPlus',
             '<meta property="og:description"',
-            '<meta property="og:image" content="https://skypulse-forecast.vercel.app/og-image.png"',
+            '<meta property="og:image" content="https://skyplus-forecast.vercel.app/og-image.png"',
             '<meta name="twitter:card" content="summary_large_image"',
             '<meta name="twitter:title" content="SkyPlus',
             '<meta name="application-name" content="SkyPlus"',
         ):
             self.assertIn(needle, html)
         self.assertNotIn("SkyPulse", html)
+        self.assertNotIn("skypulse", html.lower())
 
         status, _, mraw = run_async(asgi_request(app, "GET", "/manifest.json"))
         self.assertEqual(status, 200)
@@ -198,6 +227,7 @@ class TestCloudApiRoutes(unittest.TestCase):
         self.assertEqual(mjson.get("name"), "SkyPlus Weather")
         self.assertEqual(mjson.get("short_name"), "SkyPlus")
         self.assertNotIn("SkyPulse", mraw.decode("utf-8"))
+        self.assertNotIn("skypulse", mraw.decode("utf-8").lower())
 
         for img_path in ("/og-image.png", "/icon-512.png"):
             st, _, body = run_async(asgi_request(app, "GET", img_path))

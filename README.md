@@ -1,5 +1,7 @@
 # 🌤️ SkyPlus Weather (5 Modes • Mobile PWA • Streamlit • CLI)
 
+Live App: **https://skyplus-forecast.vercel.app/**
+
 A fast, free Python weather application powered by the **Open-Meteo API** — **zero API key required**!
 
 ---

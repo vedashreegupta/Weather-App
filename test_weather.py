@@ -358,6 +358,24 @@ class TestWeatherCore(unittest.TestCase):
         self.assertAlmostEqual(pune["lat"], 18.5204, places=2)
         self.assertAlmostEqual(pune["lon"], 73.8567, places=2)
 
+    def test_fetch_city_weather_comma_fallback(self):
+        calls = []
+
+        def fake_json(url, retries=2):
+            calls.append(url)
+            if "Pune%2C%20India" in url:
+                return {"results": []}
+            return {"results": [{"name": "Pune", "country": "India", "latitude": 18.5204, "longitude": 73.8567}]}
+
+        with weather._WEATHER_MEM_LOCK:
+            weather._WEATHER_MEM_CACHE.pop("pune, india", None)
+        with patch.object(weather, "fetch_json", side_effect=fake_json), \
+             patch.object(weather, "fetch_weather_by_coords", return_value={"name": "Pune", "country": "India", "lat": 18.5204, "lon": 73.8567, "temp": 27.0}):
+            res = weather.fetch_city_weather("Pune, India")
+        self.assertIsNotNone(res)
+        self.assertEqual(res["name"], "Pune")
+        self.assertEqual(len(calls), 2)
+
 
 class TestPWAApp(unittest.TestCase):
     def test_static_assets_exist(self):
